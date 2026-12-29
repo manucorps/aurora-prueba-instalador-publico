@@ -1,0 +1,221 @@
+# Prueba la APP de Aurora en un Windows de verdad: que arranque, que quede viva, que tenga
+# ventana, que cargue el cerebro local y que haga ordenes reales por el mismo camino que usa
+# la app (ultron.aurora_ordenes.probar). Todo queda en un JSON y en capturas.
+#
+# Uso:  pwsh -File probar-app.ps1 -Base "$env:LOCALAPPDATA\Aurora" -Salida "$env:RUNNER_TEMP\app-prueba.json"
+
+param(
+    [string]$Base = "$env:LOCALAPPDATA\Aurora",
+    [string]$Salida = "app-prueba.json",
+    [int]$Espera = 240
+)
+
+$ErrorActionPreference = "Continue"
+Add-Type -Namespace Win -Name Api -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc lpEnumFunc, IntPtr lParam);
+public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowTextW(IntPtr hWnd, System.Text.StringBuilder s, int max);
+[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT r);
+public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+'@
+
+$carpeta = Split-Path -Parent $Salida
+if ($carpeta -and -not (Test-Path $carpeta)) { New-Item -ItemType Directory -Force -Path $carpeta | Out-Null }
+
+$r = [ordered]@{
+    cuando = (Get-Date).ToString("o")
+    base = $Base
+    pasos = @()
+    ventanas = @()
+    registros = @()
+    ordenes = @()
+    app_proceso_id = -1
+    app_viva = $false
+    app_segundos_hasta_ventana = -1
+}
+
+function Anotar($nombre, $ok, $detalle) {
+    $script:r.pasos += [pscustomobject]@{ paso = $nombre; ok = [bool]$ok; detalle = "$detalle" }
+    $marca = "MAL"
+    if ($ok) { $marca = "OK " }
+    Write-Host ("[{0}] {1} :: {2}" -f $marca, $nombre, $detalle)
+}
+
+function Titulo($h) {
+    $t = [System.Text.StringBuilder]::new(512)
+    [Win.Api]::GetWindowTextW($h, $t, 512) | Out-Null
+    return $t.ToString()
+}
+
+function Ventanas-De($pids) {
+    $lista = New-Object System.Collections.ArrayList
+    $cb = [Win.Api+EnumProc] {
+        param($h, $l)
+        $pid2 = 0
+        [Win.Api]::GetWindowThreadProcessId($h, [ref]$pid2) | Out-Null
+        if ($pids -contains [int]$pid2) {
+            $titulo = Titulo $h
+            if ($titulo.Length -gt 0) {
+                $esHija = ([Win.Api]::IsWindowVisible($h) -eq $false)
+                [void]$lista.Add([pscustomobject]@{
+                    titulo = $titulo
+                    pid = $pid2
+                    visible = [Win.Api]::IsWindowVisible($h)
+                    minimizada = [Win.Api]::IsIconic($h)
+                })
+            }
+        }
+        return $true
+    }
+    [Win.Api]::EnumWindows($cb, [IntPtr]::Zero) | Out-Null
+    return @($lista)
+}
+
+function ArbolPids($raiz) {
+    $pids = New-Object System.Collections.ArrayList
+    [void]$pids.Add($raiz)
+    try {
+        $todos = Get-CimInstance Win32_Process -ErrorAction Stop | Select-Object ProcessId, ParentProcessId
+        $cambio = $true
+        while ($cambio) {
+            $cambio = $false
+            foreach ($pr in $todos) {
+                if ($pids -contains [int]$pr.ParentProcessId -and -not ($pids -contains [int]$pr.ProcessId)) {
+                    [void]$pids.Add([int]$pr.ProcessId); $cambio = $true
+                }
+            }
+        }
+    } catch { }
+    return @($pids)
+}
+
+function Foto($ruta) {
+    try {
+        Add-Type -AssemblyName System.Drawing
+        $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+        $bmp = New-Object System.Drawing.Bitmap($b.Width, $b.Height)
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        $g.CopyFromScreen($b.X, $b.Y, 0, 0, $bmp.Size)
+        $g.Dispose()
+        $bmp.Save($ruta, [System.Drawing.Imaging.ImageFormat]::Png)
+        $bmp.Dispose()
+        return $true
+    } catch { return $false }
+}
+try { Add-Type -AssemblyName System.Windows.Forms } catch { }
+
+# ---------------------------------------------------------------- 1) lo instalado
+$py = Join-Path $Base "python.exe"
+$pyw = Join-Path $Base "pythonw.exe"
+$launcher = Join-Path $Base "app\src\ultron\launcher.py"
+$fastapi = Join-Path $Base "Lib\site-packages\fastapi"
+Anotar "python instalado" (Test-Path $py) $py
+Anotar "codigo de la app instalado" (Test-Path $launcher) $launcher
+Anotar "fastapi instalado" (Test-Path $fastapi) $fastapi
+
+# ---------------------------------------------------------------- 2) la app arranca
+$yaCorre = @(Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -and $_.CommandLine -like "*ultron.launcher*" })
+$proceso = $null
+if ($yaCorre.Count -gt 0) {
+    $r.app_proceso_id = [int]$yaCorre[0].ProcessId
+    Anotar "la app ya estaba arrancada (la abre el instalador)" $true ("pid " + $r.app_proceso_id)
+} else {
+    $proceso = Start-Process -FilePath $pyw -ArgumentList "-m", "ultron.launcher" -WorkingDirectory $Base -PassThru
+    $r.app_proceso_id = [int]$proceso.Id
+    Anotar "arranque la app" ($null -ne $proceso) ("pid " + $r.app_proceso_id)
+}
+
+# ---------------------------------------------------------------- 3) ventana y vida
+$reloj = [Diagnostics.Stopwatch]::StartNew()
+$ventanaVista = $null
+while ($reloj.Elapsed.TotalSeconds -lt $Espera -and -not $ventanaVista) {
+    Start-Sleep -Milliseconds 700
+    $pids = ArbolPids $r.app_proceso_id
+    $vs = @(Ventanas-De $pids) | Where-Object { $_.visible -and $_.titulo -match "Aurora|Ultron" }
+    if ($vs) {
+        $ventanaVista = $vs[0]
+        $r.app_segundos_hasta_ventana = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+    }
+}
+$pids = ArbolPids $r.app_proceso_id
+$r.ventanas = @(Ventanas-De $pids)
+$vivo = $false
+try { $vivo = ($null -ne (Get-Process -Id $r.app_proceso_id -ErrorAction Stop)) } catch { $vivo = $false }
+$r.app_viva = $vivo
+Anotar "la app sigue viva" $vivo ("pid " + $r.app_proceso_id)
+Anotar "ventana principal visible" ($null -ne $ventanaVista) (if ($ventanaVista) { "titulo '" + $ventanaVista.titulo + "' a los " + $r.app_segundos_hasta_ventana + " s" } else { "no aparecio en " + $Espera + " s" })
+
+$foto = Join-Path $carpeta "pantalla-app.png"
+$hayFoto = Foto $foto
+Anotar "captura de pantalla" $hayFoto $foto
+
+# ---------------------------------------------------------------- 4) registros
+foreach ($nombre in @("desktop.log", "instalacion.log", "launcher.log", "aurora.log")) {
+    $ruta = Join-Path $Base $nombre
+    if (Test-Path $ruta) {
+        $lineas = @(Get-Content $ruta -Tail 40 -ErrorAction SilentlyContinue)
+        $r.registros += [pscustomobject]@{ archivo = $nombre; lineas = $lineas }
+    }
+}
+$todoLog = ($r.registros | ForEach-Object { $_.lineas }) -join "`n"
+$cerebro = ($todoLog -match "(?i)(modelo|cerebro|brain|llama|gguf|cargad|motor)")
+Anotar "el registro habla del cerebro local" $cerebro "se busca modelo/cerebro/llama/gguf en los registros de la app"
+
+# ---------------------------------------------------------------- 5) ordenes de verdad
+# Se llaman por el MISMO camino que usa la app: ultron.aurora_ordenes.probar(texto).
+$escritorio = [Environment]::GetFolderPath("Desktop")
+$ordenes = @(
+    @{ frase = "abre la calculadora"; efecto = "programa abierto"; comprobar = "calc" },
+    @{ frase = "minimiza la ventana"; efecto = "ventana minimizada"; comprobar = "minimiza" },
+    @{ frase = "crea una carpeta llamada prueba aurora"; efecto = "carpeta creada"; comprobar = "carpeta" },
+    @{ frase = "crea un archivo llamado nota aurora"; efecto = "archivo creado"; comprobar = "archivo" },
+    @{ frase = "busca en google aurora asistente"; efecto = "pestana abierta"; comprobar = "pestana" }
+)
+
+foreach ($o in $ordenes) {
+    $texto = $o.frase
+    $codigo = "import ultron.aurora_ordenes as o; print(o.probar('" + $texto + "'))"
+    $salida = & $py -c $codigo 2>&1 | Out-String
+    $dijo = ($salida -split "`r?`n" | Where-Object { $_ -ne "" } | Select-Object -Last 1)
+    $hecho = $false
+    $detalle = ""
+    switch ($o.comprobar) {
+        "calc" {
+            Start-Sleep -Seconds 3
+            $p = @(Get-Process calc -ErrorAction SilentlyContinue)
+            $hecho = ($p.Count -gt 0); $detalle = "procesos calc: " + $p.Count
+        }
+        "minimiza" {
+            $adelante = [Win.Api]::GetForegroundWindow()
+            $hecho = [Win.Api]::IsIconic($adelante); $detalle = "ventana de adelante minimizada: " + $hecho
+        }
+        "carpeta" {
+            $ruta = Join-Path $escritorio "prueba aurora"
+            $hecho = (Test-Path $ruta); $detalle = $ruta
+        }
+        "archivo" {
+            $encontrado = @(Get-ChildItem -Path $escritorio -Filter "*nota*aurora*" -ErrorAction SilentlyContinue)
+            $hecho = ($encontrado.Count -gt 0); $detalle = ($encontrado | ForEach-Object { $_.FullName }) -join "; "
+        }
+        "pestana" {
+            $navegadores = @(Get-Process msedge, chrome, firefox -ErrorAction SilentlyContinue)
+            $hecho = ($navegadores.Count -gt 0); $detalle = "navegadores abiertos: " + $navegadores.Count
+        }
+    }
+    $r.ordenes += [pscustomobject]@{
+        frase = $texto
+        dijo = "$dijo"
+        salida_completa = "$salida"
+        efecto_esperado = $o.efecto
+        efecto_comprobado = $hecho
+        detalle_efecto = $detalle
+    }
+    Anotar ("orden: " + $texto) $hecho ("dijo: " + $dijo + " | efecto: " + $detalle)
+}
+
+$r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
