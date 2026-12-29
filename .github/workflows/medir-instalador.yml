@@ -64,7 +64,12 @@ jobs:
           git config user.email "medidor@users.noreply.github.com"
           git add resultado
           git commit -m "medicion de la corrida $env:GITHUB_RUN_NUMBER"
+          if ($LASTEXITCODE -ne 0) { "no habia cambios para guardar"; exit 0 }
+          # Otra corrida puede haber dejado su resultado mientras esta medía: se rebobina
+          # antes de subir, si no el push se rechaza y la medición se pierde (corrida 14).
+          git pull --rebase --autostash
           git push
+          if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash; git push }
 
       # El resultado también va al resumen del trabajo: así se lee en la misma página de la
       # corrida, sin bajar el artefacto. Es lo que faltaba para poder leerlo de un vistazo.
