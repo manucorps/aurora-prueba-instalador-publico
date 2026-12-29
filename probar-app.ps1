@@ -148,7 +148,9 @@ $vivo = $false
 try { $vivo = ($null -ne (Get-Process -Id $r.app_proceso_id -ErrorAction Stop)) } catch { $vivo = $false }
 $r.app_viva = $vivo
 Anotar "la app sigue viva" $vivo ("pid " + $r.app_proceso_id)
-Anotar "ventana principal visible" ($null -ne $ventanaVista) (if ($ventanaVista) { "titulo '" + $ventanaVista.titulo + "' a los " + $r.app_segundos_hasta_ventana + " s" } else { "no aparecio en " + $Espera + " s" })
+$detalleVentana = "no aparecio en " + $Espera + " s"
+if ($ventanaVista) { $detalleVentana = "titulo '" + $ventanaVista.titulo + "' a los " + $r.app_segundos_hasta_ventana + " s" }
+Anotar "ventana principal visible" ($null -ne $ventanaVista) $detalleVentana
 
 $foto = Join-Path $carpeta "pantalla-app.png"
 $hayFoto = Foto $foto
@@ -219,3 +221,4 @@ foreach ($o in $ordenes) {
 }
 
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
+Write-Host ("resultado escrito en " + $Salida)
