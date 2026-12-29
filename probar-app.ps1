@@ -283,7 +283,7 @@ Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiert
 
 if ($puerto -gt 0) {
     try {
-        $sano = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/health") -TimeoutSec 20 -ErrorAction Stop
+        $sano = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/health") -TimeoutSec 20 -ErrorAction Stop
         $r.servidor.sano = ($sano.StatusCode -eq 200)
     } catch { $r.servidor.error = "health: " + $_.Exception.Message }
 }
@@ -303,6 +303,21 @@ try {
     if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $r.servidor.respuesta = $_.ErrorDetails.Message.Substring(0, [math]::Min(600, $_.ErrorDetails.Message.Length)) }
 }
 Anotar "el cerebro contesta una pregunta" $r.servidor.contesta ($r.servidor.respuesta + " " + $r.servidor.error)
+
+# La pagina para pegar la clave la primera vez: si el servidor no la sirve, Manu no
+# tiene donde poner su clave de Gemini. Se prueba por localhost, que es como la app
+# le habla a su servidor (Windows resuelve localhost a ::1 y 127.0.0.1 lo rechaza).
+$r.paginaClave = @{ estado = 0; tiene_texto = $false; error = "" }
+if ($puerto -gt 0) {
+    try {
+        $pg = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/setup") -TimeoutSec 20 -ErrorAction Stop
+        $r.paginaClave.estado = [int]$pg.StatusCode
+        $r.paginaClave.tiene_texto = ($pg.Content -match "clave") -and ($pg.Content -match "cifrada")
+    } catch {
+        $r.paginaClave.error = $_.Exception.Message
+    }
+}
+Anotar "la pagina para pegar la clave se abre" (($r.paginaClave.estado -eq 200) -and $r.paginaClave.tiene_texto) ("estado: " + $r.paginaClave.estado + " texto de clave cifrada: " + $r.paginaClave.tiene_texto + " " + $r.paginaClave.error)
 
 # ---------------------------------------------------------------- 7) la clave, cifrada
 # Se prueba con una clave inventada: lo que se mide es que quede cifrada y que se pueda

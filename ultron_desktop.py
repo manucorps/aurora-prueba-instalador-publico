@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HOME_DIR = get_config_dir()
 KEYS = HOME_DIR / "cloud-keys.env"
 SETTINGS = HOME_DIR / "desktop.json"
-API = "http://127.0.0.1:8000"
+API = "http://localhost:8000"   # el servidor se ata a localhost (::1 en Windows); 127.0.0.1 lo rechaza
 HUD_PORT = 5173  # ensure_services moves API/HUD to free ports if other apps hold these
 HUD = "http://localhost:5173/ultron"  # vite binds IPv6 localhost; 127.0.0.1 gives a network error
 SR = 16000
@@ -352,7 +352,7 @@ def ensure_services() -> list[str]:
     if problem:
         problems.append(problem)
     port = _api_port()
-    API = f"http://127.0.0.1:{port}"
+    API = f"http://localhost:{port}"   # igual que arriba: el servidor escucha en localhost
     HUD_PORT = _pick_port(5173, _is_hud, "ULTRON_HUD_PORT")
     HUD = f"http://localhost:{HUD_PORT}/ultron"
     if (port, HUD_PORT) != (8000, 5173):
