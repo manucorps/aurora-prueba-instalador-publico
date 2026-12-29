@@ -12,6 +12,9 @@ on:
       url:
         description: "Enlace directo al instalador (o dejar vacío si está en la raíz del repo)"
         required: false
+      segundos:
+        description: "Cuánto esperar como máximo a que termine el instalador (por defecto 1200)"
+        required: false
 jobs:
   medir:
     runs-on: windows-latest
@@ -33,7 +36,9 @@ jobs:
       - name: Medir
         shell: pwsh
         run: |
-          pwsh -File .\medir-instalador.ps1 -Exe "$env:RUNNER_TEMP\aurora-setup.exe" -Segundos 1200 -Salida "$env:RUNNER_TEMP\medicion.json"
+          $espera = 1200
+          if ("${{ inputs.segundos }}") { $espera = [int]"${{ inputs.segundos }}" }
+          pwsh -File .\medir-instalador.ps1 -Exe "$env:RUNNER_TEMP\aurora-setup.exe" -Segundos $espera -Salida "$env:RUNNER_TEMP\medicion.json"
           # Los registros del instalador se copian al temporal del runner: en las rutas del
           # workflow solo se pueden usar contextos válidos (runner.temp lo es; localappdata no).
           Copy-Item "$env:LOCALAPPDATA\Aurora\instalacion.log" "$env:RUNNER_TEMP\instalacion.log" -ErrorAction SilentlyContinue
