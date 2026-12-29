@@ -47,6 +47,7 @@ jobs:
             ${{ runner.temp }}\medicion.json
             ${{ runner.temp }}\instalacion.log
             ${{ runner.temp }}\desktop.log
+            ${{ runner.temp }}\foto-*.png
 
       # El resultado se deja TAMBIÉN como archivo en el repositorio: así se puede leer sin
       # entrar a la página de Actions (y sin depender de bajar el artefacto a mano).
@@ -58,6 +59,7 @@ jobs:
           Copy-Item "$env:RUNNER_TEMP\medicion.json" "resultado\medicion.json" -ErrorAction SilentlyContinue
           Copy-Item "$env:LOCALAPPDATA\Aurora\instalacion.log" "resultado\instalacion.log" -ErrorAction SilentlyContinue
           Copy-Item "$env:LOCALAPPDATA\Aurora\desktop.log" "resultado\desktop.log" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\foto-*.png" "resultado\" -ErrorAction SilentlyContinue
           git config user.name "medidor"
           git config user.email "medidor@users.noreply.github.com"
           git add resultado
