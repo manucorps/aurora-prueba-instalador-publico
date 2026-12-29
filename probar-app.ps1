@@ -243,5 +243,41 @@ foreach ($o in $ordenes) {
     Anotar ("orden: " + $texto) $hecho ("dijo: " + $dijo + " | efecto: " + $detalle)
 }
 
+# ---------------------------------------------------------------- 6) el cerebro de verdad
+# Dos pruebas que no dependen de creerle a un registro: si hay archivos de modelo, y si el
+# servidor de la app contesta una pregunta. Sin esto, "carga el cerebro" es una suposicion.
+$modelos = @()
+foreach ($d in @($Base, (Join-Path $env:USERPROFILE ".openjarvis"))) {
+    if (Test-Path $d) {
+        $modelos += @(Get-ChildItem -Path $d -Recurse -ErrorAction SilentlyContinue -Include *.gguf, *.safetensors, *.bin |
+            Where-Object { $_.Length -gt 10MB } | Select-Object -First 10 |
+            ForEach-Object { [pscustomobject]@{ archivo = $_.FullName; mb = [math]::Round($_.Length / 1MB, 1) } })
+    }
+}
+$r.modelos = $modelos
+Anotar "hay archivos de modelo" ($modelos.Count -gt 0) (($modelos | ForEach-Object { $_.archivo + " (" + $_.mb + " MB)" }) -join "; ")
+
+$r.servidor = @{ sano = $false; contesta = $false; respuesta = ""; error = "" }
+try {
+    $sano = Invoke-WebRequest -Uri "http://127.0.0.1:8000/health" -TimeoutSec 20 -ErrorAction Stop
+    $r.servidor.sano = ($sano.StatusCode -eq 200)
+} catch { $r.servidor.error = "health: " + $_.Exception.Message }
+Anotar "el servidor de la app responde /health" $r.servidor.sano ("estado: " + $r.servidor.sano + " " + $r.servidor.error)
+
+try {
+    $cuerpo = @{
+        model = "local"
+        messages = @(@{ role = "user"; content = "Contesta en una sola palabra: hola" })
+        max_tokens = 16
+    } | ConvertTo-Json -Depth 5
+    $resp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/chat/completions" -Method POST -Body $cuerpo -ContentType "application/json" -TimeoutSec 120 -ErrorAction Stop
+    $r.servidor.contesta = ($resp.StatusCode -eq 200)
+    $r.servidor.respuesta = $resp.Content.Substring(0, [math]::Min(600, $resp.Content.Length))
+} catch {
+    $r.servidor.error = "chat: " + $_.Exception.Message
+    if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $r.servidor.respuesta = $_.ErrorDetails.Message.Substring(0, [math]::Min(600, $_.ErrorDetails.Message.Length)) }
+}
+Anotar "el cerebro contesta una pregunta" $r.servidor.contesta ($r.servidor.respuesta + " " + $r.servidor.error)
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
