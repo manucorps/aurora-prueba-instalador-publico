@@ -1,11 +1,11 @@
 [OK ] python instalado :: C:\Users\runneradmin\AppData\Local\Aurora\python.exe
 [OK ] codigo de la app instalado :: C:\Users\runneradmin\AppData\Local\Aurora\app\src\ultron\launcher.py
 [OK ] fastapi instalado :: C:\Users\runneradmin\AppData\Local\Aurora\Lib\site-packages\fastapi
-[OK ] la app ya estaba arrancada (la abre el instalador) :: pid 10208
-[OK ] la app sigue viva :: pid 10208
-[OK ] ventana principal visible :: titulo 'Aurora' a los 0.8 s
+[OK ] la app ya estaba arrancada (la abre el instalador) :: pid 8400
+[OK ] la app sigue viva :: pid 8400
+[OK ] ventana principal visible :: titulo 'Aurora' a los 2.8 s
 [OK ] captura de pantalla :: D:\a\_temp\pantalla-app.png
-[OK ] el cerebro local carga :: busque 240 s en los registros; lineas encontradas: 120+0+6+120
+[OK ] el cerebro local carga :: busque 240 s en los registros; lineas encontradas: 120+0+4+120
 [OK ] orden: abre la calculadora :: dijo: Listo, abr� calculadora. | efecto: procesos: ServiceFabricLocalClusterManager,win32calc | ventanas: Calculator
 [OK ] orden: minimiza la ventana :: dijo: Listo, la minimic�. | efecto: ventana de adelante antes de la orden: 'Calculator' | minimizada ahora: True
 [OK ] orden: crea una carpeta llamada prueba aurora :: dijo: Listo, cre� la carpeta prueba aurora en el escritorio. | efecto: C:\Users\runneradmin\Desktop\prueba aurora
@@ -14,8 +14,8 @@
 [MAL] hay archivos de modelo :: 
 [OK ] el puerto de la app :: anotado: 8000 | abiertos por la app: 
 [MAL] el servidor de la app responde /health :: estado: False health: No connection could be made because the target machine actively refused it. (localhost:8000)
-[OK ] el cerebro contesta una pregunta :: {"id":"chatcmpl-fe1a13361d10","object":"chat.completion","created":1798585739,"model":"local","choices":[{"index":0,"message":{"role":"assistant","content":"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.","tool_calls":null,"audio":null},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0},"complexity":null} health: No connection could be made because the target machine actively refused it. (localhost:8000)
-[OK ] la pagina para pegar la clave se abre :: estado: 200 texto de clave cifrada: True 
+[MAL] el cerebro contesta una pregunta :: No connection could be made because the target machine actively refused it. chat: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)
+[MAL] la pagina para pegar la clave se abre :: estado: 0 texto de clave cifrada: False No connection could be made because the target machine actively refused it. (localhost:8000)
 [OK ] la clave se guarda cifrada :: GUARDADA=True
 LEIDA_IGUAL=True
 EN_TEXTO_PLANO=False
@@ -35,8 +35,36 @@ CON_CLAVE_MALA_NO_ROMPE=True
 SIN_RED=True
 ORDEN_SIN_RED=True
 [OK ] sin clave buena se cae a las reglas y no se rompe :: aguanta=True sinred=True orden=True
+[OK ] la pagina lee desde su propio origen :: LEE_PROPIO True
+[OK ] la pagina guarda la voz desde su propio origen (sin Origin not allowed) :: LEE_PROPIO=200
+GUARDA_ESTADO=200
+GUARDA_DETALLE={'enrolled': True}
+GUARDA_ORIGEN_RECHAZADO=False
+AJENO_ESTADO=403
+CLAVE_ESTADO=200
+CLAVE_ORIGEN_OK=True
+SIGUE_VIVO=True
+[OK ] un origen de internet sigue rechazado :: AJENO LEE_PROPIO=200
+GUARDA_ESTADO=200
+GUARDA_DETALLE={'enrolled': True}
+GUARDA_ORIGEN_RECHAZADO=False
+AJENO_ESTADO=403
+CLAVE_ESTADO=200
+CLAVE_ORIGEN_OK=True
+SIGUE_VIVO=True
+
+[OK ] el POST de la clave pasa desde la pagina :: CLAVE LEE_PROPIO=200
+GUARDA_ESTADO=200
+GUARDA_DETALLE={'enrolled': True}
+GUARDA_ORIGEN_RECHAZADO=False
+AJENO_ESTADO=403
+CLAVE_ESTADO=200
+CLAVE_ORIGEN_OK=True
+SIGUE_VIVO=True
+
+[OK ] el servidor sigue vivo despues de todo :: 
 {
-  "cuando": "2026-12-29T23:08:32.1774917+00:00",
+  "cuando": "2026-12-29T23:43:52.1942138+00:00",
   "base": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora",
   "pasos": [
     {
@@ -57,17 +85,17 @@ ORDEN_SIN_RED=True
     {
       "paso": "la app ya estaba arrancada (la abre el instalador)",
       "ok": true,
-      "detalle": "pid 10208"
+      "detalle": "pid 8400"
     },
     {
       "paso": "la app sigue viva",
       "ok": true,
-      "detalle": "pid 10208"
+      "detalle": "pid 8400"
     },
     {
       "paso": "ventana principal visible",
       "ok": true,
-      "detalle": "titulo 'Aurora' a los 0.8 s"
+      "detalle": "titulo 'Aurora' a los 2.8 s"
     },
     {
       "paso": "captura de pantalla",
@@ -77,7 +105,7 @@ ORDEN_SIN_RED=True
     {
       "paso": "el cerebro local carga",
       "ok": true,
-      "detalle": "busque 240 s en los registros; lineas encontradas: 120+0+6+120"
+      "detalle": "busque 240 s en los registros; lineas encontradas: 120+0+4+120"
     },
     {
       "paso": "orden: abre la calculadora",
@@ -121,13 +149,13 @@ ORDEN_SIN_RED=True
     },
     {
       "paso": "el cerebro contesta una pregunta",
-      "ok": true,
-      "detalle": "{\"id\":\"chatcmpl-fe1a13361d10\",\"object\":\"chat.completion\",\"created\":1798585739,\"model\":\"local\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"complexity\":null} health: No connection could be made because the target machine actively refused it. (localhost:8000)"
+      "ok": false,
+      "detalle": "No connection could be made because the target machine actively refused it. chat: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)"
     },
     {
       "paso": "la pagina para pegar la clave se abre",
-      "ok": true,
-      "detalle": "estado: 200 texto de clave cifrada: True "
+      "ok": false,
+      "detalle": "estado: 0 texto de clave cifrada: False No connection could be made because the target machine actively refused it. (localhost:8000)"
     },
     {
       "paso": "la clave se guarda cifrada",
@@ -148,90 +176,55 @@ ORDEN_SIN_RED=True
       "paso": "sin clave buena se cae a las reglas y no se rompe",
       "ok": true,
       "detalle": "aguanta=True sinred=True orden=True"
+    },
+    {
+      "paso": "la pagina lee desde su propio origen",
+      "ok": true,
+      "detalle": "LEE_PROPIO True"
+    },
+    {
+      "paso": "la pagina guarda la voz desde su propio origen (sin Origin not allowed)",
+      "ok": true,
+      "detalle": "LEE_PROPIO=200\r\nGUARDA_ESTADO=200\r\nGUARDA_DETALLE={'enrolled': True}\r\nGUARDA_ORIGEN_RECHAZADO=False\r\nAJENO_ESTADO=403\r\nCLAVE_ESTADO=200\r\nCLAVE_ORIGEN_OK=True\r\nSIGUE_VIVO=True"
+    },
+    {
+      "paso": "un origen de internet sigue rechazado",
+      "ok": true,
+      "detalle": "AJENO LEE_PROPIO=200\r\nGUARDA_ESTADO=200\r\nGUARDA_DETALLE={'enrolled': True}\r\nGUARDA_ORIGEN_RECHAZADO=False\r\nAJENO_ESTADO=403\r\nCLAVE_ESTADO=200\r\nCLAVE_ORIGEN_OK=True\r\nSIGUE_VIVO=True\r\n"
+    },
+    {
+      "paso": "el POST de la clave pasa desde la pagina",
+      "ok": true,
+      "detalle": "CLAVE LEE_PROPIO=200\r\nGUARDA_ESTADO=200\r\nGUARDA_DETALLE={'enrolled': True}\r\nGUARDA_ORIGEN_RECHAZADO=False\r\nAJENO_ESTADO=403\r\nCLAVE_ESTADO=200\r\nCLAVE_ORIGEN_OK=True\r\nSIGUE_VIVO=True\r\n"
+    },
+    {
+      "paso": "el servidor sigue vivo despues de todo",
+      "ok": true,
+      "detalle": ""
     }
   ],
   "ventanas": [
     {
-      "titulo": "tk",
-      "pid": 2656,
-      "visible": true,
-      "minimizada": false
-    },
-    {
-      "titulo": "tk",
-      "pid": 2656,
-      "visible": true,
-      "minimizada": false
-    },
-    {
-      "titulo": "tk",
-      "pid": 2656,
-      "visible": false,
-      "minimizada": false
-    },
-    {
       "titulo": "Aurora",
-      "pid": 10208,
+      "pid": 8400,
       "visible": true,
       "minimizada": false
     },
     {
-      "titulo": "EmbeddedMenuWindow",
-      "pid": 2656,
-      "visible": false,
-      "minimizada": false
-    },
-    {
-      "titulo": "MenuWindow",
-      "pid": 2656,
-      "visible": false,
-      "minimizada": false
-    },
-    {
-      "titulo": "tk",
-      "pid": 2656,
-      "visible": false,
-      "minimizada": false
-    },
-    {
       "titulo": "TtkMonitorWindow",
-      "pid": 2656,
-      "visible": false,
-      "minimizada": false
-    },
-    {
-      "titulo": "TtkMonitorWindow",
-      "pid": 10208,
+      "pid": 8400,
       "visible": false,
       "minimizada": false
     },
     {
       "titulo": "MSCTFIME UI",
-      "pid": 2656,
+      "pid": 8400,
       "visible": false,
       "minimizada": false
     },
     {
       "titulo": "Default IME",
-      "pid": 2656,
-      "visible": false,
-      "minimizada": false
-    },
-    {
-      "titulo": "MSCTFIME UI",
-      "pid": 10208,
-      "visible": false,
-      "minimizada": false
-    },
-    {
-      "titulo": "Default IME",
-      "pid": 10208,
-      "visible": false,
-      "minimizada": false
-    },
-    {
-      "titulo": "Default IME",
-      "pid": 2656,
+      "pid": 8400,
       "visible": false,
       "minimizada": false
     }
@@ -240,126 +233,126 @@ ORDEN_SIN_RED=True
     {
       "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log",
       "lineas": [
-        "[23:08:15] pantalla: voz (51.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (51.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (51.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (51.9 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.1 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.2 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.3 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.4 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.5 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.9 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.1 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.2 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.3 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.4 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.5 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.9 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.1 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.2 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.3 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.4 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.5 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (60 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (60.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (60.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (0 de 0 MB) | ",
-        "[23:08:16] <<< PASO 4: voz local (termino)",
-        "[23:08:16] >>> PASO 5: dejarlo listo (empieza)",
-        "[23:08:16] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[23:08:16] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[23:08:16] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[23:08:16] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[23:08:16] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[23:08:16] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
-        "[23:08:16] acceso directo creado",
-        "[23:08:16] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
-        "[23:08:16] acceso directo para desinstalar creado",
-        "[23:08:16] entrada en Agregar o quitar programas creada",
-        "[23:08:16] revisando que no falte nada",
-        "[23:08:16] OK    el programa base (Python)",
-        "[23:08:16] OK    el programa base (Python)",
-        "[23:08:16] OK    el programa base (Python)",
-        "[23:08:16] OK    la libreria estandar de Python",
-        "[23:08:16] OK    la parte que dibuja la ventana",
-        "[23:08:16] OK    la parte que dibuja la ventana",
-        "[23:08:16] OK    la parte que dibuja la ventana",
-        "[23:08:16] OK    la ruta del codigo de Aurora",
-        "[23:08:16] OK    el codigo de Aurora",
-        "[23:08:16] OK    el que baja los paquetes",
-        "[23:08:16] OK    el servidor de Aurora",
-        "[23:08:16] OK    los oidos (para escucharte)",
-        "[23:08:16] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
-        "[23:08:16] REVISION OK: Aurora quedo completa",
-        "[23:08:16] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[23:08:16] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[23:08:16] instalacion terminada",
-        "[23:08:16] saque la marca de instalacion en curso",
-        "[23:08:17] Aurora lanzada"
+        "[23:43:45] pantalla: voz (51.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (51.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (51.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (51.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (60 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (60.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (60.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (0 de 0 MB) | ",
+        "[23:43:45] <<< PASO 4: voz local (termino)",
+        "[23:43:45] >>> PASO 5: dejarlo listo (empieza)",
+        "[23:43:45] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[23:43:45] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[23:43:45] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[23:43:45] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[23:43:45] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[23:43:45] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
+        "[23:43:46] acceso directo creado",
+        "[23:43:46] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
+        "[23:43:46] acceso directo para desinstalar creado",
+        "[23:43:46] entrada en Agregar o quitar programas creada",
+        "[23:43:46] revisando que no falte nada",
+        "[23:43:46] OK    el programa base (Python)",
+        "[23:43:46] OK    el programa base (Python)",
+        "[23:43:46] OK    el programa base (Python)",
+        "[23:43:46] OK    la libreria estandar de Python",
+        "[23:43:46] OK    la parte que dibuja la ventana",
+        "[23:43:46] OK    la parte que dibuja la ventana",
+        "[23:43:46] OK    la parte que dibuja la ventana",
+        "[23:43:46] OK    la ruta del codigo de Aurora",
+        "[23:43:46] OK    el codigo de Aurora",
+        "[23:43:46] OK    el que baja los paquetes",
+        "[23:43:46] OK    el servidor de Aurora",
+        "[23:43:46] OK    los oidos (para escucharte)",
+        "[23:43:46] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
+        "[23:43:46] REVISION OK: Aurora quedo completa",
+        "[23:43:46] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[23:43:46] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[23:43:46] instalacion terminada",
+        "[23:43:46] saque la marca de instalacion en curso",
+        "[23:43:47] Aurora lanzada"
       ]
     },
     {
@@ -369,137 +362,135 @@ ORDEN_SIN_RED=True
     {
       "archivo": "C:\\Users\\runneradmin\\.openjarvis\\desktop.log",
       "lineas": [
-        "2026-12-29 23:08:29,412 INFO ultron.desktop: audio: micr�fono=False salida=False (no encuentro ningun dispositivo de audio)",
-        "2026-12-29 23:08:29,412 WARNING ultron.desktop: Aurora arranca incompleta: no encuentro ningun dispositivo de audio. El escritorio y las acciones andan igual.",
-        "2026-12-29 23:08:29,435 INFO ultron.desktop: no digo 'Aurora esta lista': no hay salida de sonido",
-        "2026-12-29 23:08:30,790 WARNING ultron.desktop: OmniRoute no est� instalado y no hay ULTRON_PROVIDER configurado, as� que Aurora responde solo con el modelo local. Ejecuta 'Start Aurora.cmd --setup' para elegir un proveedor en la nube, o instala OmniRoute (npm install -g omniroute).",
-        "2026-12-29 23:08:33,835 INFO ultron.desktop: Arrancando el servidor de Aurora",
-        "2026-12-29 23:08:34,239 INFO ultron.desktop: La ventana la sirve el mismo servidor: http://localhost:8000/ultron"
+        "2026-12-29 23:43:56,166 INFO ultron.desktop: audio: micr�fono=False salida=False (no encuentro ningun dispositivo de audio)",
+        "2026-12-29 23:43:56,166 WARNING ultron.desktop: Aurora arranca incompleta: no encuentro ningun dispositivo de audio. El escritorio y las acciones andan igual.",
+        "2026-12-29 23:43:56,185 INFO ultron.desktop: no digo 'Aurora esta lista': no hay salida de sonido",
+        "2026-12-29 23:43:57,369 WARNING ultron.desktop: OmniRoute no est� instalado y no hay ULTRON_PROVIDER configurado, as� que Aurora responde solo con el modelo local. Ejecuta 'Start Aurora.cmd --setup' para elegir un proveedor en la nube, o instala OmniRoute (npm install -g omniroute)."
       ]
     },
     {
       "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log",
       "lineas": [
-        "[23:08:15] pantalla: voz (51.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (51.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (51.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (51.9 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.1 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.2 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.3 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.4 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.5 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (52.9 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.1 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.2 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.3 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.4 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.5 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (53.9 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.1 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.2 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.3 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.4 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.5 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.6 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.7 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.8 de 60.2 MB) | ",
-        "[23:08:15] pantalla: voz (54.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (55.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (56.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (57.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (58.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.3 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.4 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.5 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.6 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.7 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.8 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (59.9 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (60 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (60.1 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (60.2 de 60.2 MB) | ",
-        "[23:08:16] pantalla: voz (0 de 0 MB) | ",
-        "[23:08:16] <<< PASO 4: voz local (termino)",
-        "[23:08:16] >>> PASO 5: dejarlo listo (empieza)",
-        "[23:08:16] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[23:08:16] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[23:08:16] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[23:08:16] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[23:08:16] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[23:08:16] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
-        "[23:08:16] acceso directo creado",
-        "[23:08:16] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
-        "[23:08:16] acceso directo para desinstalar creado",
-        "[23:08:16] entrada en Agregar o quitar programas creada",
-        "[23:08:16] revisando que no falte nada",
-        "[23:08:16] OK    el programa base (Python)",
-        "[23:08:16] OK    el programa base (Python)",
-        "[23:08:16] OK    el programa base (Python)",
-        "[23:08:16] OK    la libreria estandar de Python",
-        "[23:08:16] OK    la parte que dibuja la ventana",
-        "[23:08:16] OK    la parte que dibuja la ventana",
-        "[23:08:16] OK    la parte que dibuja la ventana",
-        "[23:08:16] OK    la ruta del codigo de Aurora",
-        "[23:08:16] OK    el codigo de Aurora",
-        "[23:08:16] OK    el que baja los paquetes",
-        "[23:08:16] OK    el servidor de Aurora",
-        "[23:08:16] OK    los oidos (para escucharte)",
-        "[23:08:16] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
-        "[23:08:16] REVISION OK: Aurora quedo completa",
-        "[23:08:16] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[23:08:16] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[23:08:16] instalacion terminada",
-        "[23:08:16] saque la marca de instalacion en curso",
-        "[23:08:17] Aurora lanzada"
+        "[23:43:45] pantalla: voz (51.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (51.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (51.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (51.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (52.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (53.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (54.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (55.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (56.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (57.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (58.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.3 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.4 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.5 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.6 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.7 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.8 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (59.9 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (60 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (60.1 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (60.2 de 60.2 MB) | ",
+        "[23:43:45] pantalla: voz (0 de 0 MB) | ",
+        "[23:43:45] <<< PASO 4: voz local (termino)",
+        "[23:43:45] >>> PASO 5: dejarlo listo (empieza)",
+        "[23:43:45] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[23:43:45] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[23:43:45] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[23:43:45] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[23:43:45] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[23:43:45] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
+        "[23:43:46] acceso directo creado",
+        "[23:43:46] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
+        "[23:43:46] acceso directo para desinstalar creado",
+        "[23:43:46] entrada en Agregar o quitar programas creada",
+        "[23:43:46] revisando que no falte nada",
+        "[23:43:46] OK    el programa base (Python)",
+        "[23:43:46] OK    el programa base (Python)",
+        "[23:43:46] OK    el programa base (Python)",
+        "[23:43:46] OK    la libreria estandar de Python",
+        "[23:43:46] OK    la parte que dibuja la ventana",
+        "[23:43:46] OK    la parte que dibuja la ventana",
+        "[23:43:46] OK    la parte que dibuja la ventana",
+        "[23:43:46] OK    la ruta del codigo de Aurora",
+        "[23:43:46] OK    el codigo de Aurora",
+        "[23:43:46] OK    el que baja los paquetes",
+        "[23:43:46] OK    el servidor de Aurora",
+        "[23:43:46] OK    los oidos (para escucharte)",
+        "[23:43:46] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
+        "[23:43:46] REVISION OK: Aurora quedo completa",
+        "[23:43:46] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[23:43:46] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[23:43:46] instalacion terminada",
+        "[23:43:46] saque la marca de instalacion en curso",
+        "[23:43:47] Aurora lanzada"
       ]
     }
   ],
@@ -545,29 +536,32 @@ ORDEN_SIN_RED=True
       "detalle_efecto": "navegadores abiertos: 1"
     }
   ],
-  "app_proceso_id": 10208,
+  "app_proceso_id": 8400,
   "app_viva": true,
-  "app_segundos_hasta_ventana": 0.8,
-  "cerebro_segundos": 1.3,
+  "app_segundos_hasta_ventana": 2.8,
+  "cerebro_segundos": 1.0,
   "modelos": [],
   "servidor": {
-    "respuesta": "{\"id\":\"chatcmpl-fe1a13361d10\",\"object\":\"chat.completion\",\"created\":1798585739,\"model\":\"local\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"complexity\":null}",
+    "error": "chat: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)",
     "puertos_abiertos": [],
+    "sano": false,
+    "respuesta": "No connection could be made because the target machine actively refused it.",
     "puerto": 8000,
-    "contesta": true,
-    "error": "health: No connection could be made because the target machine actively refused it. (localhost:8000)",
-    "sano": false
+    "contesta": false
   },
   "paginaClave": {
-    "error": "",
-    "estado": 200,
-    "tiene_texto": true
+    "tiene_texto": false,
+    "error": "No connection could be made because the target machine actively refused it. (localhost:8000)",
+    "estado": 0
   },
   "clave": {
     "salida": "GUARDADA=True\r\nLEIDA_IGUAL=True\r\nEN_TEXTO_PLANO=False"
   },
   "hibrido": {
     "salida": "Gemini contesto 400: {\r\n  \"error\": {\r\n    \"code\": 400,\r\n    \"message\": \"API key not valid. Please pass a valid API key.\",\r\n    \"status\": \"INVALID_ARGUMENT\",\r\n    \"details\": [\r\n      {\r\n        \"@type\": \"type.googleapis.com/googl\r\nNo se pudo hablar con Gemini (gemini-3.8-flash): Client error '400 Bad Request' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\r\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400\r\nGOOGLE_ESTADO=400\r\nCON_CLAVE_MALA_NO_ROMPE=True\r\nSIN_RED=True\r\nORDEN_SIN_RED=True"
+  },
+  "puedeEscribir": {
+    "salida": "LEE_PROPIO=200\r\nGUARDA_ESTADO=200\r\nGUARDA_DETALLE={'enrolled': True}\r\nGUARDA_ORIGEN_RECHAZADO=False\r\nAJENO_ESTADO=403\r\nCLAVE_ESTADO=200\r\nCLAVE_ORIGEN_OK=True\r\nSIGUE_VIVO=True"
   }
 }
 resultado escrito en D:\a\_temp\app-prueba.json
