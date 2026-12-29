@@ -1,29 +1,3 @@
-banco 1: aciertos 40 de 56 (71.4%), no entiende 16, entiende mal 0, pide aclaracion 1
-   NO ENTIENDE | ábreme la calculadora pues | 
-   NO ENTIENDE | abre la calculadora porfa | 
-   NO ENTIENDE | cierra esa vaina | 
-   NO ENTIENDE | cierra eso | 
-   NO ENTIENDE | quita esa ventana | 
-   NO ENTIENDE | quítame esta ventana de encima | 
-   NO ENTIENDE | búscame en internet recetas de arepas | 
-   NO ENTIENDE | búscame en internet cómo hacer arepas | 
-   NO ENTIENDE | muéstrame la hora | 
-   NO ENTIENDE | trae la ventana de chrome | 
-   NO ENTIENDE | abreme la calculadora pues ome | 
-   NO ENTIENDE | cierra esta vaina ya | 
-   NO ENTIENDE | quítame eso de encima | 
-   NO ENTIENDE | buscame en internet el precio del dolar | 
-   NO ENTIENDE | traeme la ventana de word adelante | 
-   NO ENTIENDE | ponme musica ya | 
-banco 2 (nuevo): aciertos 12 de 15 (80.0%), no entiende 3, entiende mal 0, pide aclaracion 0
-   NO ENTIENDE | quiero abrir el bloc de notas | 
-   NO ENTIENDE | cierra la ventana esta | 
-   NO ENTIENDE | escribime un archivo que se llame pendientes | 
-banco 3 (nuevo): aciertos 3 de 10 (30.0%), no entiende 7, entiende mal 0, pide aclaracion 0
-   NO ENTIENDE | abreme el word pues | 
-   NO ENTIENDE | abre el excel porfa | 
-   NO ENTIENDE | necesito abrir la calculadora | 
-   NO ENTIENDE | cierrame esta ventana ya | 
-   NO ENTIENDE | quitame esa vaina de encima | 
-   NO ENTIENDE | buscame en internet recetas de sancocho | 
-   NO ENTIENDE | dime la hora porfa | 
+banco 1: aciertos 56 de 56 (100.0%), no entiende 0, entiende mal 0, pide aclaracion 1
+banco 2 (nuevo): aciertos 15 de 15 (100.0%), no entiende 0, entiende mal 0, pide aclaracion 0
+banco 3 (nuevo): aciertos 10 de 10 (100.0%), no entiende 0, entiende mal 0, pide aclaracion 0
