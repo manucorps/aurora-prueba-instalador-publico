@@ -1,24 +1,24 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "exe_bytes": 6161125,
-  "exe_sha256": "9c53a159a60294cec6f9ba1fba00580a57a605c743dba8f109131c58f4157a8f",
-  "empezo": "2026-12-29T21:39:31.3591890+00:00",
-  "segundos_hasta_ventana": 0.37,
+  "exe_bytes": 6153957,
+  "exe_sha256": "9fadabdea1ff30fbdeb8d3a14ba3db8b97de808e62f0788693cf08fa59d31f99",
+  "empezo": "2026-12-29T22:00:33.2872941+00:00",
+  "segundos_hasta_ventana": 0.42,
   "titulo": "Aurora",
-  "segundos_hasta_ventana_aurora": 1.1,
+  "segundos_hasta_ventana_aurora": 1.2,
   "titulo_aurora": "Instalando Aurora",
   "tiene_minimizar": true,
   "tiene_barra_titulo": true,
   "latencias_ms": [
     {
       "a_los_s": 1,
-      "ms": 6,
+      "ms": 8,
       "titulo": "Instalando Aurora"
     },
     {
       "a_los_s": 5,
-      "ms": 63,
-      "titulo": "Aurora"
+      "ms": 0,
+      "titulo": "Instalando Aurora"
     },
     {
       "a_los_s": 15,
@@ -76,320 +76,324 @@
   ],
   "carteles": [],
   "fase": {
-    "lineas": 1694,
-    "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log",
-    "retrocesos": [],
     "pasos": [
       {
         "paso": 1,
-        "linea": "[21:39:36] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora."
+        "linea": "[22:00:40] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora."
       },
       {
         "paso": 1,
-        "linea": "[21:39:36] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora."
+        "linea": "[22:00:40] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora."
       },
       {
         "paso": 1,
-        "linea": "[21:39:38] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco."
+        "linea": "[22:00:41] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco."
       },
       {
         "paso": 1,
-        "linea": "[21:39:38] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco."
+        "linea": "[22:00:41] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco."
       },
       {
         "paso": 2,
-        "linea": "[21:39:42] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta."
+        "linea": "[22:00:46] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta."
       },
       {
         "paso": 2,
-        "linea": "[21:39:42] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta."
+        "linea": "[22:00:46] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta."
       },
       {
         "paso": 3,
-        "linea": "[21:39:43] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos."
+        "linea": "[22:00:47] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos."
       },
       {
         "paso": 3,
-        "linea": "[21:39:44] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos."
+        "linea": "[22:00:47] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos."
       },
       {
         "paso": 3,
-        "linea": "[21:39:44] pantalla: Paso 3 de 5: bajando las piezas | Llevo 0 min 0 s. Ya vinieron 0 de 152 piezas."
+        "linea": "[22:00:47] pantalla: Paso 3 de 5: bajando las piezas | Llevo 0 min 0 s. Ya vinieron 0 de 152 piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:01] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando."
+        "linea": "[22:01:09] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando."
       },
       {
         "paso": 3,
-        "linea": "[21:40:01] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando."
+        "linea": "[22:01:09] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando."
       },
       {
         "paso": 3,
-        "linea": "[21:40:02] pantalla: Paso 3 de 5: armando | Llevo 0 min 18 s armando las piezas."
+        "linea": "[22:01:10] pantalla: Paso 3 de 5: armando | Llevo 0 min 22 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:04] pantalla: Paso 3 de 5: armando | Llevo 0 min 20 s armando las piezas."
+        "linea": "[22:01:12] pantalla: Paso 3 de 5: armando | Llevo 0 min 24 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:06] pantalla: Paso 3 de 5: armando | Llevo 0 min 22 s armando las piezas."
+        "linea": "[22:01:14] pantalla: Paso 3 de 5: armando | Llevo 0 min 26 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:08] pantalla: Paso 3 de 5: armando | Llevo 0 min 24 s armando las piezas."
+        "linea": "[22:01:16] pantalla: Paso 3 de 5: armando | Llevo 0 min 28 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:10] pantalla: Paso 3 de 5: armando | Llevo 0 min 26 s armando las piezas."
+        "linea": "[22:01:18] pantalla: Paso 3 de 5: armando | Llevo 0 min 30 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:12] pantalla: Paso 3 de 5: armando | Llevo 0 min 28 s armando las piezas."
+        "linea": "[22:01:20] pantalla: Paso 3 de 5: armando | Llevo 0 min 32 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:14] pantalla: Paso 3 de 5: armando | Llevo 0 min 30 s armando las piezas."
+        "linea": "[22:01:22] pantalla: Paso 3 de 5: armando | Llevo 0 min 35 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:16] pantalla: Paso 3 de 5: armando | Llevo 0 min 32 s armando las piezas."
+        "linea": "[22:01:24] pantalla: Paso 3 de 5: armando | Llevo 0 min 37 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:19] pantalla: Paso 3 de 5: armando | Llevo 0 min 35 s armando las piezas."
+        "linea": "[22:01:26] pantalla: Paso 3 de 5: armando | Llevo 0 min 39 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:21] pantalla: Paso 3 de 5: armando | Llevo 0 min 37 s armando las piezas."
+        "linea": "[22:01:29] pantalla: Paso 3 de 5: armando | Llevo 0 min 41 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:23] pantalla: Paso 3 de 5: armando | Llevo 0 min 39 s armando las piezas."
+        "linea": "[22:01:31] pantalla: Paso 3 de 5: armando | Llevo 0 min 43 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:25] pantalla: Paso 3 de 5: armando | Llevo 0 min 41 s armando las piezas."
+        "linea": "[22:01:33] pantalla: Paso 3 de 5: armando | Llevo 0 min 45 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:27] pantalla: Paso 3 de 5: armando | Llevo 0 min 43 s armando las piezas."
+        "linea": "[22:01:35] pantalla: Paso 3 de 5: armando | Llevo 0 min 47 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:29] pantalla: Paso 3 de 5: armando | Llevo 0 min 45 s armando las piezas."
+        "linea": "[22:01:37] pantalla: Paso 3 de 5: armando | Llevo 0 min 49 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:31] pantalla: Paso 3 de 5: armando | Llevo 0 min 47 s armando las piezas."
+        "linea": "[22:01:39] pantalla: Paso 3 de 5: armando | Llevo 0 min 51 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:33] pantalla: Paso 3 de 5: armando | Llevo 0 min 49 s armando las piezas."
+        "linea": "[22:01:41] pantalla: Paso 3 de 5: armando | Llevo 0 min 53 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:35] pantalla: Paso 3 de 5: armando | Llevo 0 min 51 s armando las piezas."
+        "linea": "[22:01:43] pantalla: Paso 3 de 5: armando | Llevo 0 min 55 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:37] pantalla: Paso 3 de 5: armando | Llevo 0 min 53 s armando las piezas."
+        "linea": "[22:01:45] pantalla: Paso 3 de 5: armando | Llevo 0 min 57 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:39] pantalla: Paso 3 de 5: armando | Llevo 0 min 55 s armando las piezas."
+        "linea": "[22:01:47] pantalla: Paso 3 de 5: armando | Llevo 0 min 59 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:41] pantalla: Paso 3 de 5: armando | Llevo 0 min 57 s armando las piezas."
+        "linea": "[22:01:49] pantalla: Paso 3 de 5: armando | Llevo 1 min 2 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:43] pantalla: Paso 3 de 5: armando | Llevo 0 min 59 s armando las piezas."
+        "linea": "[22:01:51] pantalla: Paso 3 de 5: armando | Llevo 1 min 4 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:46] pantalla: Paso 3 de 5: armando | Llevo 1 min 2 s armando las piezas."
+        "linea": "[22:01:53] pantalla: Paso 3 de 5: armando | Llevo 1 min 6 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:48] pantalla: Paso 3 de 5: armando | Llevo 1 min 4 s armando las piezas."
+        "linea": "[22:01:55] pantalla: Paso 3 de 5: armando | Llevo 1 min 8 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:50] pantalla: Paso 3 de 5: armando | Llevo 1 min 6 s armando las piezas."
+        "linea": "[22:01:57] pantalla: Paso 3 de 5: armando | Llevo 1 min 10 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:52] pantalla: Paso 3 de 5: armando | Llevo 1 min 8 s armando las piezas."
+        "linea": "[22:01:59] pantalla: Paso 3 de 5: armando | Llevo 1 min 12 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:54] pantalla: Paso 3 de 5: armando | Llevo 1 min 10 s armando las piezas."
+        "linea": "[22:02:02] pantalla: Paso 3 de 5: armando | Llevo 1 min 14 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:56] pantalla: Paso 3 de 5: armando | Llevo 1 min 12 s armando las piezas."
+        "linea": "[22:02:04] pantalla: Paso 3 de 5: armando | Llevo 1 min 16 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:40:58] pantalla: Paso 3 de 5: armando | Llevo 1 min 14 s armando las piezas."
+        "linea": "[22:02:06] pantalla: Paso 3 de 5: armando | Llevo 1 min 18 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:00] pantalla: Paso 3 de 5: armando | Llevo 1 min 16 s armando las piezas."
+        "linea": "[22:02:08] pantalla: Paso 3 de 5: armando | Llevo 1 min 20 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:02] pantalla: Paso 3 de 5: armando | Llevo 1 min 18 s armando las piezas."
+        "linea": "[22:02:10] pantalla: Paso 3 de 5: armando | Llevo 1 min 22 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:04] pantalla: Paso 3 de 5: armando | Llevo 1 min 20 s armando las piezas."
+        "linea": "[22:02:12] pantalla: Paso 3 de 5: armando | Llevo 1 min 24 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:06] pantalla: Paso 3 de 5: armando | Llevo 1 min 22 s armando las piezas."
+        "linea": "[22:02:14] pantalla: Paso 3 de 5: armando | Llevo 1 min 26 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:08] pantalla: Paso 3 de 5: armando | Llevo 1 min 24 s armando las piezas."
+        "linea": "[22:02:16] pantalla: Paso 3 de 5: armando | Llevo 1 min 28 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:11] pantalla: Paso 3 de 5: armando | Llevo 1 min 27 s armando las piezas."
+        "linea": "[22:02:18] pantalla: Paso 3 de 5: armando | Llevo 1 min 31 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:13] pantalla: Paso 3 de 5: armando | Llevo 1 min 29 s armando las piezas."
+        "linea": "[22:02:20] pantalla: Paso 3 de 5: armando | Llevo 1 min 33 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:15] pantalla: Paso 3 de 5: armando | Llevo 1 min 31 s armando las piezas."
+        "linea": "[22:02:22] pantalla: Paso 3 de 5: armando | Llevo 1 min 35 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:17] pantalla: Paso 3 de 5: armando | Llevo 1 min 33 s armando las piezas."
+        "linea": "[22:02:24] pantalla: Paso 3 de 5: armando | Llevo 1 min 37 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:19] pantalla: Paso 3 de 5: armando | Llevo 1 min 35 s armando las piezas."
+        "linea": "[22:02:27] pantalla: Paso 3 de 5: armando | Llevo 1 min 39 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:21] pantalla: Paso 3 de 5: armando | Llevo 1 min 37 s armando las piezas."
+        "linea": "[22:02:29] pantalla: Paso 3 de 5: armando | Llevo 1 min 41 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:23] pantalla: Paso 3 de 5: armando | Llevo 1 min 39 s armando las piezas."
+        "linea": "[22:02:31] pantalla: Paso 3 de 5: armando | Llevo 1 min 43 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:25] pantalla: Paso 3 de 5: armando | Llevo 1 min 41 s armando las piezas."
+        "linea": "[22:02:33] pantalla: Paso 3 de 5: armando | Llevo 1 min 45 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:27] pantalla: Paso 3 de 5: armando | Llevo 1 min 43 s armando las piezas."
+        "linea": "[22:02:35] pantalla: Paso 3 de 5: armando | Llevo 1 min 47 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:29] pantalla: Paso 3 de 5: armando | Llevo 1 min 45 s armando las piezas."
+        "linea": "[22:02:37] pantalla: Paso 3 de 5: armando | Llevo 1 min 49 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:31] pantalla: Paso 3 de 5: armando | Llevo 1 min 47 s armando las piezas."
+        "linea": "[22:02:39] pantalla: Paso 3 de 5: armando | Llevo 1 min 51 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:33] pantalla: Paso 3 de 5: armando | Llevo 1 min 49 s armando las piezas."
+        "linea": "[22:02:41] pantalla: Paso 3 de 5: armando | Llevo 1 min 53 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:35] pantalla: Paso 3 de 5: armando | Llevo 1 min 51 s armando las piezas."
+        "linea": "[22:02:43] pantalla: Paso 3 de 5: armando | Llevo 1 min 56 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:37] pantalla: Paso 3 de 5: armando | Llevo 1 min 53 s armando las piezas."
+        "linea": "[22:02:45] pantalla: Paso 3 de 5: armando | Llevo 1 min 58 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:40] pantalla: Paso 3 de 5: armando | Llevo 1 min 56 s armando las piezas."
+        "linea": "[22:02:47] pantalla: Paso 3 de 5: armando | Llevo 2 min 0 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:42] pantalla: Paso 3 de 5: armando | Llevo 1 min 58 s armando las piezas."
+        "linea": "[22:02:49] pantalla: Paso 3 de 5: armando | Llevo 2 min 2 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:44] pantalla: Paso 3 de 5: armando | Llevo 2 min 0 s armando las piezas."
+        "linea": "[22:02:52] pantalla: Paso 3 de 5: armando | Llevo 2 min 4 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:46] pantalla: Paso 3 de 5: armando | Llevo 2 min 2 s armando las piezas."
+        "linea": "[22:02:54] pantalla: Paso 3 de 5: armando | Llevo 2 min 6 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:48] pantalla: Paso 3 de 5: armando | Llevo 2 min 4 s armando las piezas."
+        "linea": "[22:02:56] pantalla: Paso 3 de 5: armando | Llevo 2 min 8 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:50] pantalla: Paso 3 de 5: armando | Llevo 2 min 6 s armando las piezas."
+        "linea": "[22:02:58] pantalla: Paso 3 de 5: armando | Llevo 2 min 10 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:52] pantalla: Paso 3 de 5: armando | Llevo 2 min 8 s armando las piezas."
+        "linea": "[22:03:00] pantalla: Paso 3 de 5: armando | Llevo 2 min 12 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:54] pantalla: Paso 3 de 5: armando | Llevo 2 min 10 s armando las piezas."
+        "linea": "[22:03:02] pantalla: Paso 3 de 5: armando | Llevo 2 min 14 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:57] pantalla: Paso 3 de 5: armando | Llevo 2 min 13 s armando las piezas."
+        "linea": "[22:03:04] pantalla: Paso 3 de 5: armando | Llevo 2 min 16 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:41:59] pantalla: Paso 3 de 5: armando | Llevo 2 min 15 s armando las piezas."
+        "linea": "[22:03:06] pantalla: Paso 3 de 5: armando | Llevo 2 min 18 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:42:01] pantalla: Paso 3 de 5: armando | Llevo 2 min 17 s armando las piezas."
+        "linea": "[22:03:08] pantalla: Paso 3 de 5: armando | Llevo 2 min 20 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:42:03] pantalla: Paso 3 de 5: armando | Llevo 2 min 19 s armando las piezas."
+        "linea": "[22:03:10] pantalla: Paso 3 de 5: armando | Llevo 2 min 23 s armando las piezas."
       },
       {
         "paso": 3,
-        "linea": "[21:42:06] pantalla: Paso 3 de 5: armando | Llevo 2 min 22 s armando las piezas."
+        "linea": "[22:03:12] pantalla: Paso 3 de 5: armando | Llevo 2 min 25 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[22:03:14] pantalla: Paso 3 de 5: armando | Llevo 2 min 27 s armando las piezas."
       },
       {
         "paso": 4,
-        "linea": "[21:42:07] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet."
+        "linea": "[22:03:15] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet."
       },
       {
         "paso": 4,
-        "linea": "[21:42:07] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet."
+        "linea": "[22:03:15] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet."
       },
       {
         "paso": 4,
-        "linea": "[21:42:09] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana."
+        "linea": "[22:03:18] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana."
       },
       {
         "paso": 4,
-        "linea": "[21:42:09] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana."
+        "linea": "[22:03:18] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana."
       },
       {
         "paso": 5,
-        "linea": "[21:42:11] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles."
+        "linea": "[22:03:21] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles."
       },
       {
         "paso": 5,
-        "linea": "[21:42:11] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles."
+        "linea": "[22:03:21] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles."
       }
     ],
-    "bajando_despues_de_armando": true
+    "retrocesos": [],
+    "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log",
+    "lineas": 1692,
+    "bajando_despues_de_armando": false
   },
   "se_minimiza": true,
   "se_minimiza_por_posicion": true,
@@ -441,47 +445,80 @@
     },
     {
       "s": 2,
-      "ventanas": []
+      "ventanas": [
+        {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": true
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
+          "visible": false
+        }
+      ]
     },
     {
       "s": 3,
-      "ventanas": []
+      "ventanas": [
+        {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": true
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
+          "visible": false
+        }
+      ]
     },
     {
       "s": 4,
-      "ventanas": []
+      "ventanas": [
+        {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": true
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
+          "visible": false
+        }
+      ]
     },
     {
       "s": 5,
       "ventanas": [
         {
-          "titulo": "Aurora",
-          "proceso": "powershell",
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
           "visible": true
         },
         {
-          "titulo": "GDI+ Window (powershell.exe)",
-          "proceso": "powershell",
-          "visible": false
-        },
-        {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
-          "proceso": "powershell",
-          "visible": false
-        },
-        {
           "titulo": "MSCTFIME UI",
-          "proceso": "powershell",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
           "titulo": "Default IME",
-          "proceso": "powershell",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "powershell",
+          "proceso": "aurora-setup",
           "visible": false
         }
       ]
@@ -495,6 +532,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": true
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -512,6 +554,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -530,6 +582,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -547,6 +604,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -565,6 +632,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -582,6 +654,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -600,6 +682,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -617,6 +704,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -635,6 +732,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -652,6 +754,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -670,6 +782,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -687,6 +804,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -705,6 +832,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -722,6 +854,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -740,6 +882,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -757,6 +904,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -775,6 +932,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -792,6 +954,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -810,6 +982,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -827,6 +1004,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -845,6 +1032,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -862,6 +1054,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -880,6 +1082,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -897,6 +1104,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -915,6 +1132,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -932,6 +1154,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -950,6 +1182,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -967,6 +1204,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -985,6 +1232,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -1002,6 +1254,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -1020,6 +1282,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -1037,6 +1304,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -1055,6 +1332,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -1072,6 +1354,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -1090,6 +1382,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -1107,6 +1404,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -1125,6 +1432,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -1142,6 +1454,16 @@
         {
           "titulo": "Default IME",
           "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
           "visible": false
         },
         {
@@ -1160,6 +1482,11 @@
           "visible": true
         },
         {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
@@ -1180,6 +1507,16 @@
           "visible": false
         },
         {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
           "titulo": "Default IME",
           "proceso": "powershell",
           "visible": false
@@ -1189,5 +1526,5 @@
   ],
   "termino": true,
   "codigo_salida": 0,
-  "segundos_totales": 162.3
+  "segundos_totales": 169.9
 }
