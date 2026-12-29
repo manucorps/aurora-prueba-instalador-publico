@@ -37,8 +37,12 @@ jobs:
       - name: Probar la app
         shell: pwsh
         run: |
-          pwsh -File .\probar-app.ps1 -Base "$env:LOCALAPPDATA\Aurora" -Salida "$env:RUNNER_TEMP\app-prueba.json" -Espera 240
-          Copy-Item "$env:LOCALAPPDATA\Aurora\*.log" "$env:RUNNER_TEMP\" -ErrorAction SilentlyContinue
+          # La salida de la prueba se guarda tal cual: es la evidencia de qué pasó.
+          pwsh -File .\probar-app.ps1 -Base "$env:LOCALAPPDATA\Aurora" -Salida "$env:RUNNER_TEMP\app-prueba.json" -Espera 240 *>&1 |
+            Tee-Object -FilePath "$env:RUNNER_TEMP\app-prueba-salida.txt"
+          Get-ChildItem "$env:LOCALAPPDATA\Aurora\*.log" -ErrorAction SilentlyContinue | ForEach-Object {
+            Copy-Item $_.FullName ("$env:RUNNER_TEMP\app-" + $_.Name) -Force
+          }
       - name: Guardar la prueba y las capturas
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,6 +52,7 @@ jobs:
             ${{ runner.temp }}\app-prueba.json
             ${{ runner.temp }}\pantalla-app.png
             ${{ runner.temp }}\*.log
+            ${{ runner.temp }}\app-prueba-salida.txt
       - name: Dejar el resultado en el repositorio
         if: always()
         shell: pwsh
@@ -55,12 +60,16 @@ jobs:
           New-Item -ItemType Directory -Force resultado | Out-Null
           Copy-Item "$env:RUNNER_TEMP\app-prueba.json" "resultado\app-prueba.json" -ErrorAction SilentlyContinue
           Copy-Item "$env:RUNNER_TEMP\pantalla-app.png" "resultado\pantalla-app.png" -ErrorAction SilentlyContinue
-          Copy-Item "$env:RUNNER_TEMP\*.log" "resultado\" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\app-*.log" "resultado\" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\app-prueba-salida.txt" "resultado\app-prueba-salida.txt" -ErrorAction SilentlyContinue
           git config user.name "probador"
           git config user.email "probador@users.noreply.github.com"
           git add resultado
           git commit -m "prueba de la app, corrida $env:GITHUB_RUN_NUMBER"
-          if ($LASTEXITCODE -ne 0) { "no habia cambios para guardar" } else { git push }
+          if ($LASTEXITCODE -ne 0) { "no habia cambios para guardar"; exit 0 }
+          git pull --rebase --autostash
+          git push
+          if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash; git push }
       - name: Poner el resultado en el resumen
         if: always()
         shell: pwsh
