@@ -384,5 +384,91 @@ $ordenSinRed = $salidaHibrido -match "ORDEN_SIN_RED=True"
 Anotar "la app llega a Gemini (Google contesta 400/403 con clave mala)" $llega $salidaHibrido.Trim()
 Anotar "sin clave buena se cae a las reglas y no se rompe" ($aguanta -and $sinRed -and $ordenSinRed) ("aguanta=$aguanta sinred=$sinRed orden=$ordenSinRed")
 
+# ---------------------------------------------------------------- 9) la pagina puede escribir
+# El error que vio Manu: "Couldn't save it: Origin not allowed" al guardar su voz. El POST
+# de la pagina se rechazaba porque el origen del propio servidor no estaba en la lista.
+# Aca se prueba con el origen real de la pagina, que el POST de la voz pasa, que un origen
+# de internet sigue rechazado, que el POST de la clave tambien pasa, y que el servidor
+# sigue vivo despues de todo.
+$puedeEscribir = @"
+import io, json, wave, math, struct
+import httpx
+
+BASE = "http://localhost:8000"
+PROPIO = {"Origin": "http://localhost:8000"}
+AJENO = {"Origin": "http://evil.example"}
+
+def wav(seg=1.8, sr=16000, hz=440.0):
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<h", int(12000 * math.sin(2 * math.pi * hz * i / sr)))
+                               for i in range(int(sr * seg))))
+    return b.getvalue()
+
+def linea(nombre, valor):
+    print(nombre + "=" + str(valor))
+
+# A) el origen propio de la pagina lee
+try:
+    r = httpx.get(BASE + "/v1/ultron/voice", headers=PROPIO, timeout=30)
+    linea("LEE_PROPIO", r.status_code)
+except Exception as e:
+    linea("LEE_PROPIO", "no llego: " + type(e).__name__)
+
+# B) el origen propio guarda la voz (3 muestras de 1,8 s)
+archivos = [(f"clip{i}", (f"clip{i}.wav", wav(hz=440 + 60 * i), "audio/wav")) for i in range(3)]
+try:
+    r = httpx.post(BASE + "/v1/ultron/voice", headers=PROPIO, files=archivos, timeout=300)
+    detalle = ""
+    try:
+        detalle = str(r.json().get("detail") or r.json())[:160]
+    except Exception:
+        detalle = r.text[:160]
+    linea("GUARDA_ESTADO", r.status_code)
+    linea("GUARDA_DETALLE", detalle.replace("\n", " "))
+    linea("GUARDA_ORIGEN_RECHAZADO", "Origin not allowed" in detalle)
+except Exception as e:
+    linea("GUARDA_ESTADO", "no llego: " + type(e).__name__)
+
+# C) un origen de internet sigue rechazado
+try:
+    r = httpx.post(BASE + "/v1/ultron/voice", headers=AJENO, files=archivos, timeout=60)
+    linea("AJENO_ESTADO", r.status_code)
+except Exception as e:
+    linea("AJENO_ESTADO", "no llego: " + type(e).__name__)
+
+# D) el POST de la clave, desde el origen de la pagina
+try:
+    r = httpx.post(BASE + "/setup/key", headers=PROPIO, data={"clave": "clave-inventada"}, timeout=60)
+    texto = r.text.lower()
+    linea("CLAVE_ESTADO", r.status_code)
+    linea("CLAVE_ORIGEN_OK", ("no vino de la ventana" not in texto))
+except Exception as e:
+    linea("CLAVE_ESTADO", "no llego: " + type(e).__name__)
+
+# E) el servidor sigue vivo despues de todo
+try:
+    r = httpx.get(BASE + "/v1/ultron/voice", headers=PROPIO, timeout=30)
+    linea("SIGUE_VIVO", r.status_code == 200)
+except Exception as e:
+    linea("SIGUE_VIVO", "no llego: " + type(e).__name__)
+"@
+$archivoEscribir = Join-Path $env:TEMP "puede_escribir.py"
+[System.IO.File]::WriteAllText($archivoEscribir, $puedeEscribir, (New-Object System.Text.UTF8Encoding($false)))
+$salidaEscribir = & $py $archivoEscribir 2>&1 | Out-String
+$r.puedeEscribir = @{ salida = $salidaEscribir.Trim() }
+$leePropio = $salidaEscribir -match "LEE_PROPIO=200"
+$guarda = $salidaEscribir -match "GUARDA_ESTADO=(200|400|500|503)"
+$guardaOrigen = -not ($salidaEscribir -match "GUARDA_ORIGEN_RECHAZADO=True")
+$ajeno = $salidaEscribir -match "AJENO_ESTADO=403"
+$claveOk = $salidaEscribir -match "CLAVE_ORIGEN_OK=True"
+$vivo = $salidaEscribir -match "SIGUE_VIVO=True"
+Anotar "la pagina lee desde su propio origen" $leePropio ("LEE_PROPIO " + ($salidaEscribir -match "LEE_PROPIO=(\d+)") )
+Anotar "la pagina guarda la voz desde su propio origen (sin Origin not allowed)" ($guarda -and $guardaOrigen) $salidaEscribir.Trim()
+Anotar "un origen de internet sigue rechazado" $ajeno ("AJENO " + $salidaEscribir)
+Anotar "el POST de la clave pasa desde la pagina" $claveOk ("CLAVE " + $salidaEscribir)
+Anotar "el servidor sigue vivo despues de todo" $vivo ""
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
