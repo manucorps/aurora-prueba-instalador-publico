@@ -1,21 +1,224 @@
 [OK ] python instalado :: C:\Users\runneradmin\AppData\Local\Aurora\python.exe
 [OK ] codigo de la app instalado :: C:\Users\runneradmin\AppData\Local\Aurora\app\src\ultron\launcher.py
 [OK ] fastapi instalado :: C:\Users\runneradmin\AppData\Local\Aurora\Lib\site-packages\fastapi
-[OK ] la app ya estaba arrancada (la abre el instalador) :: pid 6232
-[OK ] la app sigue viva :: pid 6232
-[OK ] ventana principal visible :: titulo 'Aurora' a los 0.8 s
+[OK ] la app ya estaba arrancada (la abre el instalador) :: pid 3524
+[OK ] la app sigue viva :: pid 3524
+[OK ] ventana principal visible :: titulo 'Aurora' a los 3.1 s
 [OK ] captura de pantalla :: D:\a\_temp\pantalla-app.png
-[MAL] el registro habla del cerebro local :: se busca modelo/cerebro/llama/gguf en los registros de la app
-[MAL] orden: abre la calculadora :: dijo: Listo, abr� calculadora. | efecto: procesos calc: 0
-[MAL] orden: minimiza la ventana :: dijo: Listo, la minimic�. | efecto: ventana de adelante minimizada: False
+[MAL] el cerebro local carga :: busque 240 s en los registros; lineas encontradas: 60
+[OK ] orden: abre la calculadora :: dijo: Listo, abr� calculadora. | efecto: procesos: ServiceFabricLocalClusterManager,win32calc | ventanas: Calculator
+[OK ] orden: minimiza la ventana :: dijo: Listo, la minimic�. | efecto: ventana de adelante antes de la orden: 'Calculator' | minimizada ahora: True
 [OK ] orden: crea una carpeta llamada prueba aurora :: dijo: Listo, cre� la carpeta prueba aurora en el escritorio. | efecto: C:\Users\runneradmin\Desktop\prueba aurora
 [OK ] orden: crea un archivo llamado nota aurora :: dijo: Listo, cre� el archivo nota aurora.txt en el escritorio. | efecto: C:\Users\runneradmin\Desktop\nota aurora.txt
-[OK ] orden: busca en google aurora asistente :: dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 1
-out-file: D:\a\aurora-prueba-instalador-publico\aurora-prueba-instalador-publico\probar-app.ps1:223
-Line |
- 223 |  $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
-     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | The filename, directory name, or volume label syntax is incorrect. :
-     | 'D:\a\aurora-prueba-instalador-publico\aurora-prueba-instalador-publico\Listo, abr� una pesta�a con eso. '.
-resultado escrito en Listo, abr� una pesta�a con eso.
-
+[OK ] orden: busca en google aurora asistente :: dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 8
+{
+  "cuando": "2026-12-29T21:49:49.8844501+00:00",
+  "base": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora",
+  "pasos": [
+    {
+      "paso": "python instalado",
+      "ok": true,
+      "detalle": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\python.exe"
+    },
+    {
+      "paso": "codigo de la app instalado",
+      "ok": true,
+      "detalle": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src\\ultron\\launcher.py"
+    },
+    {
+      "paso": "fastapi instalado",
+      "ok": true,
+      "detalle": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\Lib\\site-packages\\fastapi"
+    },
+    {
+      "paso": "la app ya estaba arrancada (la abre el instalador)",
+      "ok": true,
+      "detalle": "pid 3524"
+    },
+    {
+      "paso": "la app sigue viva",
+      "ok": true,
+      "detalle": "pid 3524"
+    },
+    {
+      "paso": "ventana principal visible",
+      "ok": true,
+      "detalle": "titulo 'Aurora' a los 3.1 s"
+    },
+    {
+      "paso": "captura de pantalla",
+      "ok": true,
+      "detalle": "D:\\a\\_temp\\pantalla-app.png"
+    },
+    {
+      "paso": "el cerebro local carga",
+      "ok": false,
+      "detalle": "busque 240 s en los registros; lineas encontradas: 60"
+    },
+    {
+      "paso": "orden: abre la calculadora",
+      "ok": true,
+      "detalle": "dijo: Listo, abr� calculadora. | efecto: procesos: ServiceFabricLocalClusterManager,win32calc | ventanas: Calculator"
+    },
+    {
+      "paso": "orden: minimiza la ventana",
+      "ok": true,
+      "detalle": "dijo: Listo, la minimic�. | efecto: ventana de adelante antes de la orden: 'Calculator' | minimizada ahora: True"
+    },
+    {
+      "paso": "orden: crea una carpeta llamada prueba aurora",
+      "ok": true,
+      "detalle": "dijo: Listo, cre� la carpeta prueba aurora en el escritorio. | efecto: C:\\Users\\runneradmin\\Desktop\\prueba aurora"
+    },
+    {
+      "paso": "orden: crea un archivo llamado nota aurora",
+      "ok": true,
+      "detalle": "dijo: Listo, cre� el archivo nota aurora.txt en el escritorio. | efecto: C:\\Users\\runneradmin\\Desktop\\nota aurora.txt"
+    },
+    {
+      "paso": "orden: busca en google aurora asistente",
+      "ok": true,
+      "detalle": "dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 8"
+    }
+  ],
+  "ventanas": [
+    {
+      "titulo": "Aurora",
+      "pid": 3524,
+      "visible": true,
+      "minimizada": false
+    },
+    {
+      "titulo": "TtkMonitorWindow",
+      "pid": 3524,
+      "visible": false,
+      "minimizada": false
+    },
+    {
+      "titulo": "MSCTFIME UI",
+      "pid": 3524,
+      "visible": false,
+      "minimizada": false
+    },
+    {
+      "titulo": "Default IME",
+      "pid": 3524,
+      "visible": false,
+      "minimizada": false
+    }
+  ],
+  "registros": [
+    {
+      "archivo": ".\\instalacion.log",
+      "lineas": [
+        "Downloading starlette-1.11.2-py3-none-any.whl (81 kB)",
+        "Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)",
+        "   ---------------------------------------- 6.3/6.3 MB 402.5 MB/s  0:00:00",
+        "Downloading termcolor-3.4.0-py3-none-any.whl (11 kB)",
+        "Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)",
+        "Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)",
+        "Downloading torch-2.16.0-cp311-cp311-win_amd64.whl (132.1 MB)",
+        "   ---------------------------------------- 132.1/132.1 MB 281.2 MB/s  0:00:00",
+        "Downloading transformers-5.27.1-py3-none-any.whl (14.0 MB)",
+        "   ---------------------------------------- 14.0/14.0 MB 917.5 MB/s  0:00:00",
+        "Downloading truststore-0.10.5-py3-none-any.whl (19 kB)",
+        "Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)",
+        "Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)",
+        "Downloading uiautomation-2.0.29-py3-none-any.whl (198 kB)",
+        "Downloading uritemplate-4.2.0-py3-none-any.whl (11 kB)",
+        "Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)",
+        "Downloading websockets-17.4-cp311-cp311-win_amd64.whl (219 kB)",
+        "Downloading win32_setctime-1.2.1-py3-none-any.whl (4.2 kB)",
+        "Downloading wrapt-2.5.2-cp311-cp311-win_amd64.whl (106 kB)",
+        "Downloading x_wr_timezone-3.0.0-py3-none-any.whl (12 kB)",
+        "Downloading xxhash-4.1.0-cp311-cp311-win_amd64.whl (48 kB)",
+        "Installing collected packages: rfc3986, nvidia-ml-py, num2words, mpmath, flatbuffers, addict, xxhash, wrapt, win32-setctime, websockets, urllib3, uritemplate, tzdata, typing-extensions, truststore, tomlkit, threadpoolctl, termcolor, tabulate, sympy, spacy-loggers, spacy-legacy, sniffio, six, shellingham, safetensors, rpds-py, regex, pyyaml, python-multipart, pypdf, pyparsing, pygments, pycparser, pyarrow, psutil, protobuf, propcache, primp, pillow, packaging, numpy, networkx, narwhals, murmurhash, multidict, mdurl, markupsafe, lxml, language-tags, jiter, isodate, idna, hf-xet, h11, greenlet, fsspec, frozenlist, filelock, espeakng-loader, dlinfo, distro, dill, cymem, confection, comtypes, colorama, cloudpickle, cloudpathlib, click, charset-normalizer, certifi, catalogue, babel, av, attrs, annotated-types, annotated-doc, aiohappyeyeballs, yarl, wasabi, uvicorn, uiautomation, typing-inspection, tqdm, srsly, smart-open, scipy, requests, referencing, rdflib, python-docx, python-dateutil, pystray, pydantic-core, preshed, playwright, opentelemetry-api, onnxruntime, multiprocess, misaki, markdown-it-py, loguru, joblib, jinja2, httpcore2, httpcore, ddgs, curated-tokenizers, ctranslate2, cffi, blis, anyio, aiosignal, torch, starlette, soundfile, sounddevice, scikit-learn, rich, pydantic, posthog, pandas, jsonschema-specifications, icalendar, httpx2, httpx, croniter, aiohttp, x-wr-timezone, typer, thinc, python-telegram-bot, openwakeword, openai, jsonschema, huggingface-hub, fastapi, edge-tts, curated-transformers, weasel, tokenizers, spacy-curated-transformers, recurring-ical-events, kernels, datasets, csvw, transformers, spacy, segments, faster-whisper, phonemizer-fork, kokoro",
+        "",
+        "Successfully installed addict-2.4.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 av-18.1.1 babel-2.19.0 blis-1.3.4 catalogue-2.0.10 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cloudpathlib-0.26.0 cloudpickle-3.1.3 colorama-0.4.6 comtypes-1.5.1 confection-1.3.4 croniter-8.0.1 csvw-4.2.0 ctranslate2-4.9.5 curated-tokenizers-0.0.10 curated-transformers-0.1.1 cymem-2.0.16 datasets-5.2.0 ddgs-9.16.1 dill-0.4.1 distro-1.9.0 dlinfo-2.0.0 edge-tts-7.4.3 espeakng-loader-0.2.4 fastapi-0.169.0 faster-whisper-1.2.1 filelock-4.7.0 flatbuffers-26.12.11 frozenlist-1.8.0 fsspec-2026.9.0 greenlet-3.5.6 h11-0.16.0 hf-xet-1.8.2 httpcore-1.0.9 httpcore2-2.18.2 httpx-0.28.1 httpx2-2.18.2 huggingface-hub-2.8.0 icalendar-7.3.3 idna-3.22 isodate-0.7.2 jinja2-3.1.6 jiter-0.21.0 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kernels-0.19.3 kokoro-0.9.4 language-tags-1.3.2 loguru-0.8.0 lxml-6.2.1 markdown-it-py-4.4.0 markupsafe-3.0.4 mdurl-0.1.2 misaki-0.9.4 mpmath-1.3.0 multidict-7.3.0 multiprocess-0.70.19 murmurhash-1.0.16 narwhals-2.31.0 networkx-3.6.1 num2words-0.5.6 numpy-2.4.6 nvidia-ml-py-13.620.70 onnxruntime-1.32.0 openai-3.76.1 opentelemetry-api-1.46.2 openwakeword-0.6.0 packaging-26.4 pandas-3.1.2 phonemizer-fork-3.3.2 pillow-13.0.0 playwright-1.66.1 posthog-8.20.1 preshed-3.0.16 primp-2.0.3 propcache-0.5.4 protobuf-7.37.1 psutil-7.2.2 pyarrow-27.0.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 pyparsing-3.3.4 pypdf-7.2.0 pystray-0.19.5 python-dateutil-4.0.0 python-docx-1.2.0 python-multipart-0.0.37 python-telegram-bot-22.8 pyyaml-6.0.5 rdflib-7.6.0 recurring-ical-events-3.10.3 referencing-0.37.0 regex-2026.12.28 requests-2.34.2 rfc3986-1.5.0 rich-15.0.0 rpds-py-2026.9.1 safetensors-0.8.0 scikit-learn-1.9.1 scipy-1.17.1 segments-2.4.0 shellingham-1.5.4 six-1.17.0 smart-open-10.1.0 sniffio-1.3.1 sounddevice-0.5.6 soundfile-0.14.0 spacy-3.8.21 spacy-curated-transformers-0.3.1 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.6 starlette-1.11.2 sympy-1.14.0 tabulate-0.10.0 termcolor-3.4.0 thinc-10.0.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.16.0 tqdm-4.70.2 transformers-5.27.1 truststore-0.10.5 typer-0.30.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uiautomation-2.0.29 uritemplate-4.2.0 urllib3-2.8.1 uvicorn-0.58.0 wasabi-1.1.3 weasel-1.1.0 websockets-17.4 win32-setctime-1.2.1 wrapt-2.5.2 x-wr-timezone-3.0.0 xxhash-4.1.0 yarl-1.25.1",
+        "[21:49:39] <<< PASO 3: paquetes (termino)",
+        "[21:49:39] >>> PASO 4: voz local (empieza)",
+        "[21:49:39] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet.",
+        "[21:49:40] piper bajado. Descomprimiendo.",
+        "[21:49:42] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana.",
+        "[21:49:43] <<< PASO 4: voz local (termino)",
+        "[21:49:43] >>> PASO 5: dejarlo listo (empieza)",
+        "[21:49:43] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[21:49:43] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[21:49:43] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[21:49:43] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[21:49:43] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
+        "[21:49:44] acceso directo creado",
+        "[21:49:44] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
+        "[21:49:44] acceso directo para desinstalar creado",
+        "[21:49:44] entrada en Agregar o quitar programas creada",
+        "[21:49:44] revisando que no falte nada",
+        "[21:49:44] OK    el programa base (Python)",
+        "[21:49:44] OK    el programa base (Python)",
+        "[21:49:44] OK    el programa base (Python)",
+        "[21:49:44] OK    la libreria estandar de Python",
+        "[21:49:44] OK    la parte que dibuja la ventana",
+        "[21:49:44] OK    la parte que dibuja la ventana",
+        "[21:49:44] OK    la parte que dibuja la ventana",
+        "[21:49:44] OK    la ruta del codigo de Aurora",
+        "[21:49:44] OK    el codigo de Aurora",
+        "[21:49:44] OK    el que baja los paquetes",
+        "[21:49:44] OK    el servidor de Aurora",
+        "[21:49:44] OK    los oidos (para escucharte)",
+        "[21:49:44] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
+        "[21:49:44] REVISION OK: Aurora quedo completa",
+        "[21:49:44] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[21:49:44] instalacion terminada",
+        "[21:49:44] saque la marca de instalacion en curso",
+        "[21:49:45] Aurora lanzada",
+        "el script termino con codigo 0 (0x00000000)"
+      ]
+    }
+  ],
+  "ordenes": [
+    {
+      "frase": "abre la calculadora",
+      "dijo": "Listo, abr� calculadora.",
+      "salida_completa": "Listo, abr� calculadora.\r\n",
+      "efecto_esperado": "programa abierto",
+      "efecto_comprobado": true,
+      "detalle_efecto": "procesos: ServiceFabricLocalClusterManager,win32calc | ventanas: Calculator"
+    },
+    {
+      "frase": "minimiza la ventana",
+      "dijo": "Listo, la minimic�.",
+      "salida_completa": "Listo, la minimic�.\r\n",
+      "efecto_esperado": "ventana minimizada",
+      "efecto_comprobado": true,
+      "detalle_efecto": "ventana de adelante antes de la orden: 'Calculator' | minimizada ahora: True"
+    },
+    {
+      "frase": "crea una carpeta llamada prueba aurora",
+      "dijo": "Listo, cre� la carpeta prueba aurora en el escritorio.",
+      "salida_completa": "Listo, cre� la carpeta prueba aurora en el escritorio.\r\n",
+      "efecto_esperado": "carpeta creada",
+      "efecto_comprobado": true,
+      "detalle_efecto": "C:\\Users\\runneradmin\\Desktop\\prueba aurora"
+    },
+    {
+      "frase": "crea un archivo llamado nota aurora",
+      "dijo": "Listo, cre� el archivo nota aurora.txt en el escritorio.",
+      "salida_completa": "Listo, cre� el archivo nota aurora.txt en el escritorio.\r\n",
+      "efecto_esperado": "archivo creado",
+      "efecto_comprobado": true,
+      "detalle_efecto": "C:\\Users\\runneradmin\\Desktop\\nota aurora.txt"
+    },
+    {
+      "frase": "busca en google aurora asistente",
+      "dijo": "Listo, abr� una pesta�a con eso.",
+      "salida_completa": "Listo, abr� una pesta�a con eso.\r\n",
+      "efecto_esperado": "pestana abierta",
+      "efecto_comprobado": true,
+      "detalle_efecto": "navegadores abiertos: 8"
+    }
+  ],
+  "app_proceso_id": 3524,
+  "app_viva": true,
+  "app_segundos_hasta_ventana": 3.1,
+  "cerebro_segundos": 246.2
+}
+resultado escrito en D:\a\_temp\app-prueba.json
