@@ -1,0 +1,21 @@
+[OK ] python instalado :: C:\Users\runneradmin\AppData\Local\Aurora\python.exe
+[OK ] codigo de la app instalado :: C:\Users\runneradmin\AppData\Local\Aurora\app\src\ultron\launcher.py
+[OK ] fastapi instalado :: C:\Users\runneradmin\AppData\Local\Aurora\Lib\site-packages\fastapi
+[OK ] la app ya estaba arrancada (la abre el instalador) :: pid 6232
+[OK ] la app sigue viva :: pid 6232
+[OK ] ventana principal visible :: titulo 'Aurora' a los 0.8 s
+[OK ] captura de pantalla :: D:\a\_temp\pantalla-app.png
+[MAL] el registro habla del cerebro local :: se busca modelo/cerebro/llama/gguf en los registros de la app
+[MAL] orden: abre la calculadora :: dijo: Listo, abr� calculadora. | efecto: procesos calc: 0
+[MAL] orden: minimiza la ventana :: dijo: Listo, la minimic�. | efecto: ventana de adelante minimizada: False
+[OK ] orden: crea una carpeta llamada prueba aurora :: dijo: Listo, cre� la carpeta prueba aurora en el escritorio. | efecto: C:\Users\runneradmin\Desktop\prueba aurora
+[OK ] orden: crea un archivo llamado nota aurora :: dijo: Listo, cre� el archivo nota aurora.txt en el escritorio. | efecto: C:\Users\runneradmin\Desktop\nota aurora.txt
+[OK ] orden: busca en google aurora asistente :: dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 1
+out-file: D:\a\aurora-prueba-instalador-publico\aurora-prueba-instalador-publico\probar-app.ps1:223
+Line |
+ 223 |  $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The filename, directory name, or volume label syntax is incorrect. :
+     | 'D:\a\aurora-prueba-instalador-publico\aurora-prueba-instalador-publico\Listo, abr� una pesta�a con eso. '.
+resultado escrito en Listo, abr� una pesta�a con eso.
+
