@@ -189,6 +189,9 @@ function Latencia($h) {
 
 $medicion = [ordered]@{
     exe = $Exe
+    exe_bytes = -1
+    exe_sha256 = ""
+
     empezo = (Get-Date).ToString("o")
     segundos_hasta_ventana = -1
     titulo = ""
@@ -212,6 +215,14 @@ $medicion = [ordered]@{
     codigo_salida = -1
     segundos_totales = -1
 }
+
+# Huella del archivo que se mide: asi la medicion dice QUE archivo midio y no hay que
+# creerle a nadie de palabra (29 dic 2026).
+try {
+    $info = Get-Item $Exe -ErrorAction Stop
+    $medicion.exe_bytes = [int64]$info.Length
+    $medicion.exe_sha256 = (Get-FileHash -Path $Exe -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower()
+} catch { }
 
 $reloj = [Diagnostics.Stopwatch]::StartNew()
 $p = Start-Process -FilePath $Exe -PassThru
