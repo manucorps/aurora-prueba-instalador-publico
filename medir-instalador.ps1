@@ -27,6 +27,16 @@ public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
 [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr hWnd, uint msg, IntPtr w, IntPtr l);
 '@
 
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public struct WinRect { public int Left; public int Top; public int Right; public int Bottom; }
+public class FotoApi {
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out WinRect r);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+}
+'@
+
 $WS_MINIMIZEBOX = 0x00020000
 $WS_CAPTION = 0x00C00000
 $WM_NULL = 0x0000
@@ -117,6 +127,27 @@ function Ventanas-DelArbol($raiz) {
     return @($lista)
 }
 
+function Foto($h, $ruta) {
+    # Una foto de la ventana: lo que ve el usuario, no lo que creemos que ve.
+    try {
+        Add-Type -AssemblyName System.Drawing
+        $r = New-Object WinRect
+        [FotoApi]::GetWindowRect($h, [ref]$r) | Out-Null
+        $ancho = $r.Right - $r.Left
+        $alto = $r.Bottom - $r.Top
+        if ($ancho -le 0 -or $alto -le 0) { return $false }
+        $bmp = New-Object System.Drawing.Bitmap($ancho, $alto)
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        $hdc = $g.GetHdc()
+        $ok = [FotoApi]::PrintWindow($h, $hdc, 2)
+        $g.ReleaseHdc($hdc)
+        $g.Dispose()
+        $bmp.Save($ruta, [System.Drawing.Imaging.ImageFormat]::Png)
+        $bmp.Dispose()
+        return [bool]$ok
+    } catch { return $false }
+}
+
 function Latencia($h) {
     $r = [IntPtr]::Zero
     $t0 = [Diagnostics.Stopwatch]::StartNew()
@@ -137,6 +168,7 @@ $medicion = [ordered]@{
     tiene_barra_titulo = $false
     latencias_ms = @()
     arbol = @()
+    fotos = @()
     se_minimiza = $false
     se_restaura = $false
     termino = $false
@@ -157,7 +189,7 @@ while ($reloj.Elapsed.TotalSeconds -lt 60 -and -not $ventana) {
     }
 }
 
-$puntos = 1, 5, 15, 30, 40, 60, 90, 120
+$puntos = 1, 5, 15, 20, 30, 40, 60, 90, 120
 $yaAviso = @{}
 foreach ($espera in $puntos) {
     while ($reloj.Elapsed.TotalSeconds -lt $espera) { Start-Sleep -Milliseconds 200 }
@@ -180,6 +212,11 @@ foreach ($espera in $puntos) {
     }
     $ventana = $viva
     $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = (Latencia $viva.H); titulo = $viva.Titulo }
+    if ($espera -eq 20 -or $espera -eq 60 -or $espera -eq 120) {
+        $foto = Join-Path (Split-Path -Parent $Salida) ("foto-" + $espera + "s.png")
+        $bien = Foto $viva.H $foto
+        $medicion.fotos += [pscustomobject]@{ a_los_s = $espera; archivo = (Split-Path -Leaf $foto); salio = $bien }
+    }
 }
 
 $viva = @(Ventanas-Aurora) | Select-Object -First 1
