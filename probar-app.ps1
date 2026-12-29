@@ -447,6 +447,15 @@ try:
 except Exception as e:
     linea("CLAVE_ESTADO", "no llego: " + type(e).__name__)
 
+# D2) el endpoint que usa el asistente de la ventana para guardar la clave (JSON)
+try:
+    r = httpx.post(BASE + "/setup/key.json", headers={**PROPIO, "Content-Type": "application/json"},
+                   json={"clave": "clave-inventada"}, timeout=60)
+    linea("CLAVE_JSON_ESTADO", r.status_code)
+    linea("CLAVE_JSON_DETALLE", str((r.json() or {}).get("detail") or "")[:120].replace("\n", " "))
+except Exception as e:
+    linea("CLAVE_JSON_ESTADO", "no llego: " + type(e).__name__)
+
 # E) el servidor sigue vivo despues de todo
 try:
     r = httpx.get(BASE + "/v1/ultron/voice", headers=PROPIO, timeout=30)
@@ -468,7 +477,77 @@ Anotar "la pagina lee desde su propio origen" $leePropio ("LEE_PROPIO " + ($sali
 Anotar "la pagina guarda la voz desde su propio origen (sin Origin not allowed)" ($guarda -and $guardaOrigen) $salidaEscribir.Trim()
 Anotar "un origen de internet sigue rechazado" $ajeno ("AJENO " + $salidaEscribir)
 Anotar "el POST de la clave pasa desde la pagina" $claveOk ("CLAVE " + $salidaEscribir)
+$claveJson = $salidaEscribir -match "CLAVE_JSON_ESTADO=400"
+Anotar "el asistente de la ventana puede guardar la clave (endpoint JSON contesta, no 403)" $claveJson ($salidaEscribir -split "`n" | Select-String "CLAVE_JSON" | Out-String)
 Anotar "el servidor sigue vivo despues de todo" $vivo ""
+
+# ---------------------------------------------------------------- 10) memoria, medida
+# Manu tiene 8 GB y la app le tumbo el equipo. Aca se mide de verdad: RAM del sistema,
+# RAM de la app en reposo (la app y su servidor) y RAM despues de mandar el POST de la
+# voz, que es la parte pesada (decodifica audio y puede bajar el modelo del oido).
+$memoria = @"
+import io, math, struct, time, wave
+import httpx, psutil
+
+BASE = "http://localhost:8000"
+PROPIO = {"Origin": "http://localhost:8000"}
+
+def wav(seg=1.8, sr=16000, hz=440.0):
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<h", int(12000 * math.sin(2 * math.pi * hz * i / sr)))
+                               for i in range(int(sr * seg))))
+    return b.getvalue()
+
+def aurora_mb():
+    total = 0.0
+    nombres = ("python.exe", "pythonw.exe")
+    for p in psutil.process_iter(["name", "memory_info", "cmdline"]):
+        nombre = (p.info.get("name") or "").lower()
+        if nombre not in nombres:
+            continue
+        cmd = " ".join(p.info.get("cmdline") or []).lower()
+        if "ultron" in cmd or "aurora" in cmd or "serve" in cmd:
+            info = p.info.get("memory_info")
+            if info:
+                total += info.rss / (1024 * 1024)
+    return round(total, 1)
+
+vm = psutil.virtual_memory()
+print("SISTEMA_TOTAL_MB=" + str(round(vm.total / (1024 * 1024))))
+print("SISTEMA_LIBRE_MB=" + str(round(vm.available / (1024 * 1024))))
+print("AURORA_REPOSO_MB=" + str(aurora_mb()))
+archivos = [(f"clip{i}", (f"clip{i}.wav", wav(hz=440 + 60 * i), "audio/wav")) for i in range(3)]
+try:
+    httpx.post(BASE + "/v1/ultron/voice", headers=PROPIO, files=archivos, timeout=300)
+except Exception as e:
+    print("VOZ_ERROR=" + type(e).__name__)
+time.sleep(2)
+vm2 = psutil.virtual_memory()
+print("AURORA_TRAS_VOZ_MB=" + str(aurora_mb()))
+print("SISTEMA_LIBRE_TRAS_MB=" + str(round(vm2.available / (1024 * 1024))))
+"@
+$archivoMemoria = Join-Path $env:TEMP "memoria_aurora.py"
+[System.IO.File]::WriteAllText($archivoMemoria, $memoria, (New-Object System.Text.UTF8Encoding($false)))
+$salidaMemoria = & $py $archivoMemoria 2>&1 | Out-String
+$r.memoria = @{ salida = $salidaMemoria.Trim() }
+function NumeroDe($texto, $clave) {
+    $m = [regex]::Match($texto, $clave + "=([0-9.]+)")
+    if ($m.Success) { return [double]$m.Groups[1].Value }
+    return -1
+}
+$total = NumeroDe $salidaMemoria "SISTEMA_TOTAL_MB"
+$libre = NumeroDe $salidaMemoria "SISTEMA_LIBRE_MB"
+$reposo = NumeroDe $salidaMemoria "AURORA_REPOSO_MB"
+$trasVoz = NumeroDe $salidaMemoria "AURORA_TRAS_VOZ_MB"
+$libreTras = NumeroDe $salidaMemoria "SISTEMA_LIBRE_TRAS_MB"
+# Techos con margen para un equipo de 8 GB: en reposo no mas de 1,5 GB; despues de la
+# voz no mas de 3,5 GB; y al sistema le tienen que quedar al menos 800 MB libres.
+Anotar "RAM del sistema medida" ($total -gt 0) ("total: $total MB, libre: $libre MB")
+Anotar "la app en reposo no pasa de 1500 MB" (($reposo -gt 0) -and ($reposo -le 1500)) ("Aurora en reposo: $reposo MB")
+Anotar "la app despues de la voz no pasa de 3500 MB" (($trasVoz -gt 0) -and ($trasVoz -le 3500)) ("Aurora tras la voz: $trasVoz MB")
+Anotar "al sistema le quedan 800 MB o mas" (($libreTras -gt 800)) ("libre tras la voz: $libreTras MB")
 
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
