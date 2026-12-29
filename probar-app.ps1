@@ -303,5 +303,32 @@ try {
 }
 Anotar "el cerebro contesta una pregunta" $r.servidor.contesta ($r.servidor.respuesta + " " + $r.servidor.error)
 
+# ---------------------------------------------------------------- 7) la clave, cifrada
+# Se prueba con una clave inventada: lo que se mide es que quede cifrada y que se pueda
+# volver a leer, no que Gemini conteste.
+$prueba = @"
+import os, pathlib
+from ultron import aurora_clave as c
+inventada = "prueba-aurora-123"
+ok = c.guardar(inventada)
+leida = c.leer()
+archivo = pathlib.Path(os.path.expanduser("~")) / ".openjarvis" / "cloud-keys.env"
+texto = archivo.read_text(encoding="utf-8") if archivo.exists() else ""
+en_texto = inventada in texto
+c.borrar()
+print("GUARDADA=" + str(ok))
+print("LEIDA_IGUAL=" + str(leida == inventada))
+print("EN_TEXTO_PLANO=" + str(en_texto))
+"@
+$archivoPrueba = Join-Path $env:TEMP "clave_prueba.py"
+[System.IO.File]::WriteAllText($archivoPrueba, $prueba, (New-Object System.Text.UTF8Encoding($false)))
+$salidaClave = & $py $archivoPrueba 2>&1 | Out-String
+$r.clave = @{ salida = $salidaClave.Trim() }
+$guardo = $salidaClave -match "GUARDADA=True"
+$leyo = $salidaClave -match "LEIDA_IGUAL=True"
+$plano = $salidaClave -match "EN_TEXTO_PLANO=True"
+Anotar "la clave se guarda cifrada" ($guardo -and $leyo) $salidaClave.Trim()
+Anotar "la clave NO queda en texto plano" (-not $plano) ("en cloud-keys.env: " + $plano)
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
