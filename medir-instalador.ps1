@@ -354,8 +354,11 @@ if (Test-Path $logInst) {
             $medicion.fase.pasos += [pscustomobject]@{ paso = $n; linea = $l }
             if ($n -lt $pasoMax) { $medicion.fase.retrocesos += $l }
             if ($n -gt $pasoMax) { $pasoMax = $n }
-            if ($l -match "armando") { $yaArmando = $true }
-            elseif ($yaArmando -and $l -match "bajando") { $medicion.fase.bajando_despues_de_armando = $true }
+            # Solo dentro del paso 3: el paso 4 dice "bajando la voz" y no es un retroceso.
+            if ($n -eq 3) {
+                if ($l -match "armando") { $yaArmando = $true }
+                elseif ($yaArmando -and $l -match "bajando las piezas") { $medicion.fase.bajando_despues_de_armando = $true }
+            }
         }
     }
 }
