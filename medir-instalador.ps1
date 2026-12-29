@@ -34,6 +34,7 @@ public struct WinRect { public int Left; public int Top; public int Right; publi
 public class FotoApi {
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out WinRect r);
   [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
 }
 '@
 
@@ -200,7 +201,13 @@ $medicion = [ordered]@{
     fotos = @()
     carteles = @()
     se_minimiza = $false
+    se_minimiza_por_posicion = $false
+    rect_minimizada = ""
     se_restaura = $false
+    se_restaura_por_posicion = $false
+    rect_restaurada = ""
+    responde_despues = -9
+    linea = @()
     termino = $false
     codigo_salida = -1
     segundos_totales = -1
@@ -221,8 +228,23 @@ while ($reloj.Elapsed.TotalSeconds -lt 60 -and -not $ventana) {
 
 $puntos = 1, 5, 15, 20, 30, 40, 60, 90, 120
 $yaAviso = @{}
+$ultimaMuestra = -1
 foreach ($espera in $puntos) {
-    while ($reloj.Elapsed.TotalSeconds -lt $espera) { Start-Sleep -Milliseconds 200 }
+    while ($reloj.Elapsed.TotalSeconds -lt $espera) {
+        # Inventario segundo por segundo de los primeros 25 s: asi se ve EXACTO cuando se
+        # cierra el cartel del lanzador y cuando aparece la ventana del instalador, sin
+        # deducirlo de los puntos sueltos (29 dic 2026).
+        $seg = [int][math]::Floor($reloj.Elapsed.TotalSeconds)
+        if ($seg -le 25 -and $seg -ne $ultimaMuestra) {
+            $ultimaMuestra = $seg
+            $arbolSeg = @(Ventanas-DelArbol $p.Id)
+            $medicion.linea += [pscustomobject]@{
+                s = $seg
+                ventanas = @($arbolSeg | ForEach-Object { [pscustomobject]@{ titulo = $_.Titulo; proceso = $_.Proceso; visible = $_.Visible } })
+            }
+        }
+        Start-Sleep -Milliseconds 200
+    }
     $viva = @(Ventanas-Aurora) | Select-Object -First 1
     if (-not $viva) {
         $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = -2; nota = "no hay ventana de Aurora en ese momento" }
@@ -258,12 +280,26 @@ if ($ventana) {
         $medicion.tiene_minimizar = (($estilo -band $WS_MINIMIZEBOX) -ne 0)
         $medicion.tiene_barra_titulo = (($estilo -band $WS_CAPTION) -eq $WS_CAPTION)
     }
-    [Win.Api]::PostMessageW($ventana.H, $WM_SYSCOMMAND, [IntPtr]$SC_MINIMIZE, [IntPtr]::Zero) | Out-Null
-    Start-Sleep -Milliseconds 800
+    # Minimizar por la via directa (ShowWindow), que no depende del bucle de mensajes de la
+    # aplicacion, y comprobarlo por DOS caminos independientes: IsIconic y la posicion de la
+    # ventana (una ventana minimizada se va a -32000). Con un solo camino no se puede afirmar
+    # nada: el 29 dic 2026 el mismo instalador "se minimizaba" en una corrida y no en otra.
+    [void][FotoApi]::ShowWindow($ventana.H, 6)   # SW_MINIMIZE
+    Start-Sleep -Milliseconds 900
     $medicion.se_minimiza = [Win.Api]::IsIconic($ventana.H)
-    [Win.Api]::PostMessageW($ventana.H, $WM_SYSCOMMAND, [IntPtr]$SC_RESTORE, [IntPtr]::Zero) | Out-Null
-    Start-Sleep -Milliseconds 800
+    $r1 = New-Object WinRect
+    [void][FotoApi]::GetWindowRect($ventana.H, [ref]$r1)
+    $medicion.se_minimiza_por_posicion = ($r1.Left -le -30000)
+    $medicion.rect_minimizada = ("" + $r1.Left + "," + $r1.Top)
+    [void][FotoApi]::ShowWindow($ventana.H, 9)   # SW_RESTORE
+    Start-Sleep -Milliseconds 900
     $medicion.se_restaura = (-not [Win.Api]::IsIconic($ventana.H))
+    $r2 = New-Object WinRect
+    [void][FotoApi]::GetWindowRect($ventana.H, [ref]$r2)
+    $medicion.se_restaura_por_posicion = ($r2.Left -gt -30000)
+    $medicion.rect_restaurada = ("" + $r2.Left + "," + $r2.Top + "," + $r2.Right + "," + $r2.Bottom)
+    $medicion.responde_despues = (Latencia $ventana.H)
+    Foto $ventana.H (Join-Path (Split-Path -Parent $Salida) "despues-de-restaurar.png") | Out-Null
 }
 
 # Se espera a que termine sola, con tope. Mientras espera, vigila si aparecio un cartel:
