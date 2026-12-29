@@ -257,11 +257,35 @@ foreach ($d in @($Base, (Join-Path $env:USERPROFILE ".openjarvis"))) {
 $r.modelos = $modelos
 Anotar "hay archivos de modelo" ($modelos.Count -gt 0) (($modelos | ForEach-Object { $_.archivo + " (" + $_.mb + " MB)" }) -join "; ")
 
-$r.servidor = @{ sano = $false; contesta = $false; respuesta = ""; error = "" }
+$r.servidor = @{ puerto = 0; puertos_abiertos = @(); sano = $false; contesta = $false; respuesta = ""; error = "" }
+
+# El puerto no se adivina: la app deja anotado en que puerto quedo (server.pid), y ademas se
+# miran los puertos que tiene abiertos su propio proceso. Si se mira un puerto al azar, un
+# "no contesta" puede ser mentira (29 dic 2026).
+$puerto = 0
+$pidFile = Join-Path (Join-Path $env:USERPROFILE ".openjarvis") "server.pid"
+if (Test-Path $pidFile) {
+    try {
+        $info = Get-Content $pidFile -Raw | ConvertFrom-Json
+        if ($info.port) { $puerto = [int]$info.port }
+    } catch { }
+}
 try {
-    $sano = Invoke-WebRequest -Uri "http://127.0.0.1:8000/health" -TimeoutSec 20 -ErrorAction Stop
-    $r.servidor.sano = ($sano.StatusCode -eq 200)
-} catch { $r.servidor.error = "health: " + $_.Exception.Message }
+    $pidsApp = ArbolPids $r.app_proceso_id
+    $abiertos = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |
+        Where-Object { $pidsApp -contains [int]$_.OwningProcess } | ForEach-Object { [int]$_.LocalPort })
+    $r.servidor.puertos_abiertos = $abiertos
+    if (-not $puerto -and $abiertos.Count -gt 0) { $puerto = $abiertos[0] }
+} catch { }
+$r.servidor.puerto = $puerto
+Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiertos por la app: " + (($r.servidor.puertos_abiertos) -join ","))
+
+if ($puerto -gt 0) {
+    try {
+        $sano = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/health") -TimeoutSec 20 -ErrorAction Stop
+        $r.servidor.sano = ($sano.StatusCode -eq 200)
+    } catch { $r.servidor.error = "health: " + $_.Exception.Message }
+}
 Anotar "el servidor de la app responde /health" $r.servidor.sano ("estado: " + $r.servidor.sano + " " + $r.servidor.error)
 
 try {
@@ -270,7 +294,7 @@ try {
         messages = @(@{ role = "user"; content = "Contesta en una sola palabra: hola" })
         max_tokens = 16
     } | ConvertTo-Json -Depth 5
-    $resp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/chat/completions" -Method POST -Body $cuerpo -ContentType "application/json" -TimeoutSec 120 -ErrorAction Stop
+    $resp = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/v1/chat/completions") -Method POST -Body $cuerpo -ContentType "application/json" -TimeoutSec 120 -ErrorAction Stop
     $r.servidor.contesta = ($resp.StatusCode -eq 200)
     $r.servidor.respuesta = $resp.Content.Substring(0, [math]::Min(600, $resp.Content.Length))
 } catch {
