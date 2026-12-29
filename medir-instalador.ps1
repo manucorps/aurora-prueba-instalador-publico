@@ -1,7 +1,8 @@
 # Mide el instalador de Aurora en un Windows de verdad, sin mirarlo a ojo.
-# Devuelve un JSON con: cuánto tarda en aparecer la ventana, si tiene botón de minimizar,
-# cuánto tarda en contestar (WM_NULL con tope), si se deja minimizar y restaurar, y si la
-# instalación termina. Pensado para correr en un runner de Windows.
+# Devuelve un JSON con: cuánto tarda en aparecer cada ventana, si tiene botón de minimizar,
+# cuánto tarda en contestar (WM_NULL con tope), si se deja minimizar y restaurar, si la
+# instalación termina, y -cuando no hay ventana de Aurora- qué ventanas hay en su lugar.
+# Pensado para correr en un runner de Windows.
 #
 # Uso:  pwsh -File medir-instalador.ps1 -Exe "C:\ruta\AURORA-SETUP.exe" -Segundos 900
 
@@ -34,51 +35,86 @@ $SC_MINIMIZE = 0xF020
 $SC_RESTORE = 0xF120
 $SMTO_ABORTIFHUNG = 0x0002
 
+function Info-Ventana($h) {
+    $t = New-Object System.Text.StringBuilder 256
+    [Win.Api]::GetWindowTextW($h, $t, 256) | Out-Null
+    $c = New-Object System.Text.StringBuilder 256
+    [Win.Api]::GetClassNameW($h, $c, 256) | Out-Null
+    $pid2 = 0
+    [Win.Api]::GetWindowThreadProcessId($h, [ref]$pid2) | Out-Null
+    $nombre = "?"
+    try { $nombre = (Get-Process -Id $pid2 -ErrorAction Stop).ProcessName } catch { $nombre = "?" }
+    $titulo = $t.ToString()
+    if ($titulo.Length -gt 60) { $titulo = $titulo.Substring(0, 60) }
+    [pscustomobject]@{
+        H = $h
+        Titulo = $titulo
+        Clase = $c.ToString()
+        Proceso = $nombre
+        ProcesoId = $pid2
+        Visible = [Win.Api]::IsWindowVisible($h)
+        Estilo = [Win.Api]::GetWindowLongW($h, -16)
+        EsHija = (([Win.Api]::GetWindowLongW($h, -20) -band 0x40000000) -ne 0)
+    }
+}
+
 function Ventanas-Aurora {
-    # Las ventanas visibles del escritorio cuyo titulo habla de Aurora.
-    # El lanzador abre un cartel ("Instalando Aurora") y lo cierra enseguida; despues la
-    # ventana de verdad es la de PowerShell, titulada "Aurora". Antes se tomaba la primera
-    # ventana del proceso y se medía el cartel, que ya no existía: eso daba -1 en las
-    # mediciones siguientes y parecía un cuelgue (29 dic 2026).
+    # La ventana de verdad del instalador. El cartel del lanzador también dice "Instalando",
+    # pero se cierra enseguida; por eso primero va la que se llama exactamente "Aurora".
     $lista = New-Object System.Collections.ArrayList
     $cb = [Win.Api+EnumProc] {
         param($h, $l)
         if ([Win.Api]::IsWindowVisible($h)) {
-            $t = New-Object System.Text.StringBuilder 256
-            [Win.Api]::GetWindowTextW($h, $t, 256) | Out-Null
-            $titulo = $t.ToString()
-            if ($titulo -match "aurora|instalando") {
-                $estilo = [Win.Api]::GetWindowLongW($h, -16)
-                $esHija = ([Win.Api]::GetWindowLongW($h, -20) -band 0x40000000) -ne 0
-                if (-not $esHija -and (($estilo -band 0x10000000) -ne 0)) {   # WS_VISIBLE
-                    [void]$lista.Add([pscustomobject]@{ H = $h; Titulo = $titulo; Estilo = $estilo })
-                }
+            $i = Info-Ventana $h
+            if (-not $i.EsHija -and ($i.Estilo -band 0x10000000) -and ($i.Titulo -match "aurora|instalando")) {
+                [void]$lista.Add($i)
             }
         }
         return $true
     }
     [Win.Api]::EnumWindows($cb, [IntPtr]::Zero) | Out-Null
-    # primero la ventana del instalador ("Aurora"), despues el cartel del lanzador
     $ordenada = $lista | Sort-Object @{ Expression = { if ($_.Titulo -match "^Aurora$") { 0 } else { 1 } } }
     return @($ordenada)
 }
-
 
 function Ventanas-De($procesoId) {
     $lista = New-Object System.Collections.ArrayList
     $cb = [Win.Api+EnumProc] {
         param($h, $l)
-        $pid2 = 0
-        [Win.Api]::GetWindowThreadProcessId($h, [ref]$pid2) | Out-Null
-        if ($pid2 -eq $procesoId -and [Win.Api]::IsWindowVisible($h)) {
-            $t = New-Object System.Text.StringBuilder 256
-            [Win.Api]::GetWindowTextW($h, $t, 256) | Out-Null
-            if ($t.Length -gt 0) { [void]$lista.Add([pscustomobject]@{ H = $h; Titulo = $t.ToString() }) }
-        }
+        $i = Info-Ventana $h
+        if ($i.ProcesoId -eq $procesoId -and $i.Visible -and $i.Titulo.Length -gt 0) { [void]$lista.Add($i) }
         return $true
     }
     [Win.Api]::EnumWindows($cb, [IntPtr]::Zero) | Out-Null
-    return $lista
+    return @($lista)
+}
+
+function Ventanas-DelArbol($raiz) {
+    # Todas las ventanas (aunque estén ocultas) de los procesos del instalador y sus hijos.
+    # Sirve para saber si la ventana existe pero está escondida, que fue el problema del 27 dic.
+    $pids = New-Object System.Collections.ArrayList
+    [void]$pids.Add($raiz)
+    try {
+        $todos = Get-CimInstance Win32_Process -ErrorAction Stop | Select-Object ProcessId, ParentProcessId, Name
+        $cambio = $true
+        while ($cambio) {
+            $cambio = $false
+            foreach ($pr in $todos) {
+                if ($pids -contains [int]$pr.ParentProcessId -and -not ($pids -contains [int]$pr.ProcessId)) {
+                    [void]$pids.Add([int]$pr.ProcessId); $cambio = $true
+                }
+            }
+        }
+    } catch { }
+    $lista = New-Object System.Collections.ArrayList
+    $cb = [Win.Api+EnumProc] {
+        param($h, $l)
+        $i = Info-Ventana $h
+        if (($pids -contains $i.ProcesoId) -and (-not $i.EsHija) -and $i.Titulo.Length -gt 0) { [void]$lista.Add($i) }
+        return $true
+    }
+    [Win.Api]::EnumWindows($cb, [IntPtr]::Zero) | Out-Null
+    return @($lista)
 }
 
 function Latencia($h) {
@@ -95,9 +131,12 @@ $medicion = [ordered]@{
     empezo = (Get-Date).ToString("o")
     segundos_hasta_ventana = -1
     titulo = ""
+    segundos_hasta_ventana_aurora = -1
+    titulo_aurora = ""
     tiene_minimizar = $false
     tiene_barra_titulo = $false
     latencias_ms = @()
+    arbol = @()
     se_minimiza = $false
     se_restaura = $false
     termino = $false
@@ -118,27 +157,40 @@ while ($reloj.Elapsed.TotalSeconds -lt 60 -and -not $ventana) {
     }
 }
 
-if ($ventana) {
-    $estilo = [Win.Api]::GetWindowLongW($ventana.H, -16)   # GWL_STYLE
-    $medicion.tiene_minimizar = (($estilo -band $WS_MINIMIZEBOX) -ne 0)
-    $medicion.tiene_barra_titulo = (($estilo -band $WS_CAPTION) -eq $WS_CAPTION)
-
-    # Late en varios momentos de la instalación: al segundo, a los 5 s, a los 15 s y a los 30 s.
-    foreach ($espera in 1, 5, 15, 30) {
-        while ($reloj.Elapsed.TotalSeconds -lt $espera) { Start-Sleep -Milliseconds 200 }
-        # Se vuelve a buscar: el cartel del lanzador se cierra y la ventana buena es otra.
-        $viva = @(Ventanas-Aurora) | Select-Object -First 1
-        if (-not $viva) {
-            $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = -2; nota = "no hay ventana de Aurora en ese momento" }
-            continue
-        }
-        $ventana = $viva
-        $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = (Latencia $viva.H); titulo = $viva.Titulo }
-    }
-
+$puntos = 1, 5, 15, 30, 40, 60, 90, 120
+$yaAviso = @{}
+foreach ($espera in $puntos) {
+    while ($reloj.Elapsed.TotalSeconds -lt $espera) { Start-Sleep -Milliseconds 200 }
     $viva = @(Ventanas-Aurora) | Select-Object -First 1
-    if ($viva) { $ventana = $viva }
+    if (-not $viva) {
+        $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = -2; nota = "no hay ventana de Aurora en ese momento" }
+        $arbol = @(Ventanas-DelArbol $p.Id)
+        $medicion.arbol += [pscustomobject]@{
+            a_los_s = $espera
+            ventanas = @($arbol | ForEach-Object { [pscustomobject]@{ titulo = $_.Titulo; proceso = $_.Proceso; visible = $_.Visible; clase = $_.Clase } })
+        }
+        continue
+    }
+    if ($medicion.segundos_hasta_ventana_aurora -lt 0) {
+        $medicion.segundos_hasta_ventana_aurora = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+        $medicion.titulo_aurora = $viva.Titulo
+        $estilo = $viva.Estilo
+        $medicion.tiene_minimizar = (($estilo -band $WS_MINIMIZEBOX) -ne 0)
+        $medicion.tiene_barra_titulo = (($estilo -band $WS_CAPTION) -eq $WS_CAPTION)
+    }
+    $ventana = $viva
+    $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = (Latencia $viva.H); titulo = $viva.Titulo }
+}
+
+$viva = @(Ventanas-Aurora) | Select-Object -First 1
+if ($viva) { $ventana = $viva }
+if ($ventana) {
     $medicion.titulo = $ventana.Titulo
+    $estilo = $ventana.Estilo
+    if (-not $medicion.tiene_minimizar) {
+        $medicion.tiene_minimizar = (($estilo -band $WS_MINIMIZEBOX) -ne 0)
+        $medicion.tiene_barra_titulo = (($estilo -band $WS_CAPTION) -eq $WS_CAPTION)
+    }
     [Win.Api]::PostMessageW($ventana.H, $WM_SYSCOMMAND, [IntPtr]$SC_MINIMIZE, [IntPtr]::Zero) | Out-Null
     Start-Sleep -Milliseconds 800
     $medicion.se_minimiza = [Win.Api]::IsIconic($ventana.H)
@@ -153,4 +205,4 @@ $medicion.termino = $p.HasExited
 if ($p.HasExited) { $medicion.codigo_salida = $p.ExitCode }
 $medicion.segundos_totales = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
 
-$medicion | ConvertTo-Json -Depth 4 | Tee-Object -FilePath $Salida
+$medicion | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
