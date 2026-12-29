@@ -34,6 +34,10 @@ jobs:
         shell: pwsh
         run: |
           pwsh -File .\prueba-windows\medir-instalador.ps1 -Exe "$env:RUNNER_TEMP\aurora-setup.exe" -Segundos 1200 -Salida "$env:RUNNER_TEMP\medicion.json"
+          # Los registros del instalador se copian al temporal del runner: en las rutas del
+          # workflow solo se pueden usar contextos válidos (runner.temp lo es; localappdata no).
+          Copy-Item "$env:LOCALAPPDATA\Aurora\instalacion.log" "$env:RUNNER_TEMP\instalacion.log" -ErrorAction SilentlyContinue
+          Copy-Item "$env:LOCALAPPDATA\Aurora\desktop.log" "$env:RUNNER_TEMP\desktop.log" -ErrorAction SilentlyContinue
       - name: Guardar la medición y el registro
         if: always()
         uses: actions/upload-artifact@v4
@@ -41,8 +45,8 @@ jobs:
           name: medicion
           path: |
             ${{ runner.temp }}\medicion.json
-            ${{ localappdata }}\Aurora\instalacion.log
-            ${{ localappdata }}\Aurora\desktop.log
+            ${{ runner.temp }}\instalacion.log
+            ${{ runner.temp }}\desktop.log
 
       # El resultado se deja TAMBIÉN como archivo en el repositorio: así se puede leer sin
       # entrar a la página de Actions (y sin depender de bajar el artefacto a mano).
