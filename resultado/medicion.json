@@ -1,7 +1,7 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "empezo": "2026-12-29T20:25:33.3879819+00:00",
-  "segundos_hasta_ventana": 0.45,
+  "empezo": "2026-12-29T20:31:42.3093536+00:00",
+  "segundos_hasta_ventana": 0.44,
   "titulo": "I",
   "segundos_hasta_ventana_aurora": -1,
   "titulo_aurora": "",
@@ -52,30 +52,17 @@
   "arbol": [
     {
       "a_los_s": 1,
-      "ventanas": [
-        {
-          "titulo": "I",
-          "proceso": "aurora-setup",
-          "visible": true,
-          "clase": "A"
-        },
-        {
-          "titulo": "M",
-          "proceso": "aurora-setup",
-          "visible": false,
-          "clase": "M"
-        },
-        {
-          "titulo": "D",
-          "proceso": "aurora-setup",
-          "visible": false,
-          "clase": "I"
-        }
-      ]
+      "ventanas": []
     },
     {
       "a_los_s": 5,
       "ventanas": [
+        {
+          "titulo": "A",
+          "proceso": "powershell",
+          "visible": true,
+          "clase": "W"
+        },
         {
           "titulo": "G",
           "proceso": "powershell",
@@ -87,6 +74,12 @@
           "proceso": "powershell",
           "visible": false,
           "clase": "."
+        },
+        {
+          "titulo": "M",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "M"
         },
         {
           "titulo": "D",
@@ -353,5 +346,5 @@
   "se_restaura": true,
   "termino": true,
   "codigo_salida": 0,
-  "segundos_totales": 187.7
+  "segundos_totales": 167.4
 }
