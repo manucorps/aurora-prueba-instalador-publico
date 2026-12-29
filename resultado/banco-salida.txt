@@ -1,0 +1,3 @@
+banco 1: aciertos 56 de 56 (100.0%), no entiende 0, entiende mal 0, pide aclaracion 1
+banco 2 (nuevo): aciertos 15 de 15 (100.0%), no entiende 0, entiende mal 0, pide aclaracion 0
+banco 3 (nuevo): aciertos 10 de 10 (100.0%), no entiende 0, entiende mal 0, pide aclaracion 0
