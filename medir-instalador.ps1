@@ -36,9 +36,9 @@ $SC_RESTORE = 0xF120
 $SMTO_ABORTIFHUNG = 0x0002
 
 function Info-Ventana($h) {
-    $t = New-Object System.Text.StringBuilder 256
+    $t = [System.Text.StringBuilder]::new(256)
     [Win.Api]::GetWindowTextW($h, $t, 256) | Out-Null
-    $c = New-Object System.Text.StringBuilder 256
+    $c = [System.Text.StringBuilder]::new(256)
     [Win.Api]::GetClassNameW($h, $c, 256) | Out-Null
     $pid2 = 0
     [Win.Api]::GetWindowThreadProcessId($h, [ref]$pid2) | Out-Null
