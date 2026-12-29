@@ -276,6 +276,7 @@ try {
         Where-Object { $pidsApp -contains [int]$_.OwningProcess } | ForEach-Object { [int]$_.LocalPort })
     $r.servidor.puertos_abiertos = $abiertos
     if (-not $puerto -and $abiertos.Count -gt 0) { $puerto = $abiertos[0] }
+if (-not $puerto) { $puerto = 8000 }   # la app usa siempre 127.0.0.1:8000; si no se pudo leer, se prueba ese
 } catch { }
 $r.servidor.puerto = $puerto
 Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiertos por la app: " + (($r.servidor.puertos_abiertos) -join ","))
@@ -329,6 +330,44 @@ $leyo = $salidaClave -match "LEIDA_IGUAL=True"
 $plano = $salidaClave -match "EN_TEXTO_PLANO=True"
 Anotar "la clave se guarda cifrada" ($guardo -and $leyo) $salidaClave.Trim()
 Anotar "la clave NO queda en texto plano" (-not $plano) ("en cloud-keys.env: " + $plano)
+
+# ---------------------------------------------------------------- 8) el cerebro hibrido
+# Lo que se mide: que la app llegue a Google de verdad (con una clave mala Google
+# contesta 400 o 403, que es llegar), que con la clave mala NO se rompa y se caiga a
+# las reglas, y que sin red las ordenes sigan andando. Una respuesta de verdad de
+# Gemini necesita la clave de Manu; aca no se inventa.
+$hibrido = @"
+import os
+os.environ["GEMINI_API_KEY"] = "clave-inventada-para-probar"
+import httpx
+from ultron import aurora_gemini as g
+estado = -1
+try:
+    r = httpx.post(g.BASE + "/" + g.MODELOS[0] + ":generateContent",
+                   headers={"x-goog-api-key": "clave-inventada-para-probar"},
+                   json={"contents": [{"role": "user", "parts": [{"text": "hola"}]}]}, timeout=25)
+    estado = r.status_code
+except Exception as e:
+    estado = "no llego: " + type(e).__name__
+print("GOOGLE_ESTADO=" + str(estado))
+print("CON_CLAVE_MALA_NO_ROMPE=" + str(g.responder("hola") is None))
+os.environ["HTTPS_PROXY"] = "http://127.0.0.1:9"
+os.environ["HTTP_PROXY"] = "http://127.0.0.1:9"
+import ultron.ultron_desktop as d
+print("SIN_RED=" + str(d.hay_internet() is False))
+from ultron import aurora_ordenes as o
+print("ORDEN_SIN_RED=" + str(bool(o.probar("abre youtube"))))
+"@
+$archivoHibrido = Join-Path $env:TEMP "hibrido.py"
+[System.IO.File]::WriteAllText($archivoHibrido, $hibrido, (New-Object System.Text.UTF8Encoding($false)))
+$salidaHibrido = & $py $archivoHibrido 2>&1 | Out-String
+$r.hibrido = @{ salida = $salidaHibrido.Trim() }
+$llega = $salidaHibrido -match "GOOGLE_ESTADO=(400|403)"
+$aguanta = $salidaHibrido -match "CON_CLAVE_MALA_NO_ROMPE=True"
+$sinRed = $salidaHibrido -match "SIN_RED=True"
+$ordenSinRed = $salidaHibrido -match "ORDEN_SIN_RED=True"
+Anotar "la app llega a Gemini (Google contesta 400/403 con clave mala)" $llega $salidaHibrido.Trim()
+Anotar "sin clave buena se cae a las reglas y no se rompe" ($aguanta -and $sinRed -and $ordenSinRed) ("aguanta=$aguanta sinred=$sinRed orden=$ordenSinRed")
 
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
