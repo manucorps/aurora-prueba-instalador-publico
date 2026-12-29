@@ -1,26 +1,26 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "empezo": "2026-12-29T20:52:35.3256176+00:00",
-  "segundos_hasta_ventana": 0.38,
+  "empezo": "2026-12-29T21:15:48.0102997+00:00",
+  "segundos_hasta_ventana": 0.44,
   "titulo": "Aurora",
-  "segundos_hasta_ventana_aurora": 1.2,
-  "titulo_aurora": "Aurora",
-  "tiene_minimizar": false,
+  "segundos_hasta_ventana_aurora": 1.1,
+  "titulo_aurora": "Instalando Aurora",
+  "tiene_minimizar": true,
   "tiene_barra_titulo": true,
   "latencias_ms": [
     {
       "a_los_s": 1,
-      "ms": 5,
-      "titulo": "Aurora"
+      "ms": 8,
+      "titulo": "Instalando Aurora"
     },
     {
       "a_los_s": 5,
-      "ms": 0,
-      "titulo": "Aurora"
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
     },
     {
       "a_los_s": 15,
-      "ms": 0,
+      "ms": 739,
       "titulo": "Aurora"
     },
     {
@@ -54,7 +54,37 @@
       "titulo": "Aurora"
     }
   ],
-  "arbol": [],
+  "arbol": [
+    {
+      "a_los_s": 5,
+      "ventanas": [
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "GDI+ Hook Window Class"
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.3943398.0",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": ".NET-BroadcastEventWindow.4.0.0.0.3943398.0"
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "IME"
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "IME"
+        }
+      ]
+    }
+  ],
   "fotos": [
     {
       "a_los_s": 20,
@@ -72,9 +102,10 @@
       "salio": true
     }
   ],
-  "se_minimiza": true,
+  "carteles": [],
+  "se_minimiza": false,
   "se_restaura": true,
-  "termino": false,
-  "codigo_salida": -1,
-  "segundos_totales": 1200.2
+  "termino": true,
+  "codigo_salida": 0,
+  "segundos_totales": 176.9
 }
