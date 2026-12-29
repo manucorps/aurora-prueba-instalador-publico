@@ -157,16 +157,22 @@ $hayFoto = Foto $foto
 Anotar "captura de pantalla" $hayFoto $foto
 
 # ---------------------------------------------------------------- 4) registros
-foreach ($nombre in @("desktop.log", "instalacion.log", "launcher.log", "aurora.log")) {
-    $ruta = Join-Path $Base $nombre
-    if (Test-Path $ruta) {
-        $lineas = @(Get-Content $ruta -Tail 40 -ErrorAction SilentlyContinue)
-        $r.registros += [pscustomobject]@{ archivo = $nombre; lineas = $lineas }
+# La primera vez la app avisa que carga la voz y los modelos: hay que darle tiempo y leer
+# TODOS los registros que deje, no solo los que yo esperaba.
+$relojCarga = [Diagnostics.Stopwatch]::StartNew()
+$cerebro = $false
+while ($relojCarga.Elapsed.TotalSeconds -lt 240 -and -not $cerebro) {
+    $r.registros = @()
+    foreach ($arch in @(Get-ChildItem -Path $Base -Filter "*.log" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20)) {
+        $lineas = @(Get-Content $arch.FullName -Tail 60 -ErrorAction SilentlyContinue)
+        $r.registros += [pscustomobject]@{ archivo = $arch.FullName.Replace($Base, "."); lineas = $lineas }
     }
+    $todoLog = ($r.registros | ForEach-Object { $_.lineas }) -join "`n"
+    if ($todoLog -match "(?i)(modelo|gguf|llama|motor local|brain|cargando el cerebro|cerebro)") { $cerebro = $true }
+    if (-not $cerebro) { Start-Sleep -Seconds 10 }
 }
-$todoLog = ($r.registros | ForEach-Object { $_.lineas }) -join "`n"
-$cerebro = ($todoLog -match "(?i)(modelo|cerebro|brain|llama|gguf|cargad|motor)")
-Anotar "el registro habla del cerebro local" $cerebro "se busca modelo/cerebro/llama/gguf en los registros de la app"
+$r.cerebro_segundos = [math]::Round($relojCarga.Elapsed.TotalSeconds, 1)
+Anotar "el cerebro local carga" $cerebro ("busque 240 s en los registros; lineas encontradas: " + (($r.registros | ForEach-Object { $_.lineas.Count }) -join "+"))
 
 # ---------------------------------------------------------------- 5) ordenes de verdad
 # Se llaman por el MISMO camino que usa la app: ultron.aurora_ordenes.probar(texto).
@@ -181,20 +187,28 @@ $ordenes = @(
 
 foreach ($o in $ordenes) {
     $texto = $o.frase
+    $adelanteAntes = [Win.Api]::GetForegroundWindow()
+    $tituloAntes = Titulo $adelanteAntes
     $codigo = "import ultron.aurora_ordenes as o; print(o.probar('" + $texto + "'))"
-    $salida = & $py -c $codigo 2>&1 | Out-String
-    $dijo = ($salida -split "`r?`n" | Where-Object { $_ -ne "" } | Select-Object -Last 1)
+    $respuestaOrden = & $py -c $codigo 2>&1 | Out-String
+    $dijo = ($respuestaOrden -split "`r?`n" | Where-Object { $_ -ne "" } | Select-Object -Last 1)
     $hecho = $false
     $detalle = ""
     switch ($o.comprobar) {
         "calc" {
-            Start-Sleep -Seconds 3
-            $p = @(Get-Process calc -ErrorAction SilentlyContinue)
-            $hecho = ($p.Count -gt 0); $detalle = "procesos calc: " + $p.Count
+            # En Windows 11 la Calculadora es una app de la tienda: el proceso NO se llama
+            # "calc". Se mira por nombre de proceso y tambien por ventana con ese titulo.
+            Start-Sleep -Seconds 4
+            $p = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match "(?i)calc" })
+            $ventanasCalc = @(Ventanas-De @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match "(?i)calc" } | ForEach-Object { $_.Id }) |
+                Where-Object { $_.titulo -match "(?i)calcul" })
+            $hecho = (($p.Count -gt 0) -or ($ventanasCalc.Count -gt 0))
+            $detalle = "procesos: " + (($p | ForEach-Object { $_.ProcessName }) -join ",") + " | ventanas: " + (($ventanasCalc | ForEach-Object { $_.titulo }) -join ",")
         }
         "minimiza" {
-            $adelante = [Win.Api]::GetForegroundWindow()
-            $hecho = [Win.Api]::IsIconic($adelante); $detalle = "ventana de adelante minimizada: " + $hecho
+            Start-Sleep -Milliseconds 800
+            $hecho = [Win.Api]::IsIconic($adelanteAntes)
+            $detalle = "ventana de adelante antes de la orden: '" + $tituloAntes + "' | minimizada ahora: " + $hecho
         }
         "carpeta" {
             $ruta = Join-Path $escritorio "prueba aurora"
@@ -212,7 +226,7 @@ foreach ($o in $ordenes) {
     $r.ordenes += [pscustomobject]@{
         frase = $texto
         dijo = "$dijo"
-        salida_completa = "$salida"
+        salida_completa = "$respuestaOrden"
         efecto_esperado = $o.efecto
         efecto_comprobado = $hecho
         detalle_efecto = $detalle
