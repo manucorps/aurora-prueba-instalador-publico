@@ -61,5 +61,29 @@ jobs:
           git config user.name "medidor"
           git config user.email "medidor@users.noreply.github.com"
           git add resultado
-          git commit -m "medicion de la corrida $env:GITHUB_RUN_NUMBER" -ErrorAction SilentlyContinue
+          git commit -m "medicion de la corrida $env:GITHUB_RUN_NUMBER"
           git push
+
+      # El resultado también va al resumen del trabajo: así se lee en la misma página de la
+      # corrida, sin bajar el artefacto. Es lo que faltaba para poder leerlo de un vistazo.
+      - name: Poner el resultado en el resumen
+        if: always()
+        shell: pwsh
+        run: |
+          "## Medición de la corrida $env:GITHUB_RUN_NUMBER" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          if (Test-Path "$env:RUNNER_TEMP\medicion.json") {
+            '```json' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            Get-Content "$env:RUNNER_TEMP\medicion.json" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            '```' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          } else {
+            "No hay medicion.json" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          }
+          foreach ($n in @("instalacion.log", "desktop.log")) {
+            $r = Join-Path "$env:RUNNER_TEMP" $n
+            if (Test-Path $r) {
+              "### $n (últimas 60 líneas)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+              '```' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+              Get-Content $r -Tail 60 | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+              '```' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            }
+          }
