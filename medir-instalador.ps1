@@ -34,6 +34,36 @@ $SC_MINIMIZE = 0xF020
 $SC_RESTORE = 0xF120
 $SMTO_ABORTIFHUNG = 0x0002
 
+function Ventanas-Aurora {
+    # Las ventanas visibles del escritorio cuyo titulo habla de Aurora.
+    # El lanzador abre un cartel ("Instalando Aurora") y lo cierra enseguida; despues la
+    # ventana de verdad es la de PowerShell, titulada "Aurora". Antes se tomaba la primera
+    # ventana del proceso y se medía el cartel, que ya no existía: eso daba -1 en las
+    # mediciones siguientes y parecía un cuelgue (29 dic 2026).
+    $lista = New-Object System.Collections.ArrayList
+    $cb = [Win.Api+EnumProc] {
+        param($h, $l)
+        if ([Win.Api]::IsWindowVisible($h)) {
+            $t = New-Object System.Text.StringBuilder 256
+            [Win.Api]::GetWindowTextW($h, $t, 256) | Out-Null
+            $titulo = $t.ToString()
+            if ($titulo -match "aurora|instalando") {
+                $estilo = [Win.Api]::GetWindowLongW($h, -16)
+                $esHija = ([Win.Api]::GetWindowLongW($h, -20) -band 0x40000000) -ne 0
+                if (-not $esHija -and (($estilo -band 0x10000000) -ne 0)) {   # WS_VISIBLE
+                    [void]$lista.Add([pscustomobject]@{ H = $h; Titulo = $titulo; Estilo = $estilo })
+                }
+            }
+        }
+        return $true
+    }
+    [Win.Api]::EnumWindows($cb, [IntPtr]::Zero) | Out-Null
+    # primero la ventana del instalador ("Aurora"), despues el cartel del lanzador
+    $ordenada = $lista | Sort-Object @{ Expression = { if ($_.Titulo -match "^Aurora$") { 0 } else { 1 } } }
+    return @($ordenada)
+}
+
+
 function Ventanas-De($procesoId) {
     $lista = New-Object System.Collections.ArrayList
     $cb = [Win.Api+EnumProc] {
@@ -96,9 +126,19 @@ if ($ventana) {
     # Late en varios momentos de la instalación: al segundo, a los 5 s, a los 15 s y a los 30 s.
     foreach ($espera in 1, 5, 15, 30) {
         while ($reloj.Elapsed.TotalSeconds -lt $espera) { Start-Sleep -Milliseconds 200 }
-        $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = (Latencia $ventana.H) }
+        # Se vuelve a buscar: el cartel del lanzador se cierra y la ventana buena es otra.
+        $viva = @(Ventanas-Aurora) | Select-Object -First 1
+        if (-not $viva) {
+            $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = -2; nota = "no hay ventana de Aurora en ese momento" }
+            continue
+        }
+        $ventana = $viva
+        $medicion.latencias_ms += [pscustomobject]@{ a_los_s = $espera; ms = (Latencia $viva.H); titulo = $viva.Titulo }
     }
 
+    $viva = @(Ventanas-Aurora) | Select-Object -First 1
+    if ($viva) { $ventana = $viva }
+    $medicion.titulo = $ventana.Titulo
     [Win.Api]::PostMessageW($ventana.H, $WM_SYSCOMMAND, [IntPtr]$SC_MINIMIZE, [IntPtr]::Zero) | Out-Null
     Start-Sleep -Milliseconds 800
     $medicion.se_minimiza = [Win.Api]::IsIconic($ventana.H)
