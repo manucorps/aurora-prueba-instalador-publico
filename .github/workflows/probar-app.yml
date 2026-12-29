@@ -43,6 +43,11 @@ jobs:
           Get-ChildItem "$env:LOCALAPPDATA\Aurora\*.log" -ErrorAction SilentlyContinue | ForEach-Object {
             Copy-Item $_.FullName ("$env:RUNNER_TEMP\app-" + $_.Name) -Force
           }
+      - name: Pasar el banco de frases
+        shell: pwsh
+        run: |
+          pwsh -File .\banco-frases.ps1 -Base "$env:LOCALAPPDATA\Aurora" -Salida "$env:RUNNER_TEMP\banco-frases.txt" *>&1 |
+            Tee-Object -FilePath "$env:RUNNER_TEMP\banco-salida.txt"
       - name: Guardar la prueba y las capturas
         if: always()
         uses: actions/upload-artifact@v4
@@ -53,6 +58,8 @@ jobs:
             ${{ runner.temp }}\pantalla-app.png
             ${{ runner.temp }}\*.log
             ${{ runner.temp }}\app-prueba-salida.txt
+            ${{ runner.temp }}\banco-frases.txt
+            ${{ runner.temp }}\banco-salida.txt
       - name: Dejar el resultado en el repositorio
         if: always()
         shell: pwsh
@@ -62,6 +69,8 @@ jobs:
           Copy-Item "$env:RUNNER_TEMP\pantalla-app.png" "resultado\pantalla-app.png" -ErrorAction SilentlyContinue
           Copy-Item "$env:RUNNER_TEMP\app-*.log" "resultado\" -ErrorAction SilentlyContinue
           Copy-Item "$env:RUNNER_TEMP\app-prueba-salida.txt" "resultado\app-prueba-salida.txt" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\banco-frases.txt" "resultado\banco-frases.txt" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\banco-salida.txt" "resultado\banco-salida.txt" -ErrorAction SilentlyContinue
           git config user.name "probador"
           git config user.email "probador@users.noreply.github.com"
           git add resultado
