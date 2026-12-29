@@ -1,6 +1,6 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "empezo": "2026-12-29T20:00:57.9035501+00:00",
+  "empezo": "2026-12-29T20:12:32.1039028+00:00",
   "segundos_hasta_ventana": 0.39,
   "titulo": "I",
   "tiene_minimizar": true,
@@ -8,24 +8,28 @@
   "latencias_ms": [
     {
       "a_los_s": 1,
-      "ms": 9
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
     },
     {
       "a_los_s": 5,
-      "ms": -1
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
     },
     {
       "a_los_s": 15,
-      "ms": -1
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
     },
     {
       "a_los_s": 30,
-      "ms": -1
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
     }
   ],
   "se_minimiza": false,
   "se_restaura": true,
   "termino": true,
   "codigo_salida": 0,
-  "segundos_totales": 182.5
+  "segundos_totales": 179.3
 }
