@@ -1,0 +1,553 @@
+# Prueba la APP de Aurora en un Windows de verdad: que arranque, que quede viva, que tenga
+# ventana, que cargue el cerebro local y que haga ordenes reales por el mismo camino que usa
+# la app (ultron.aurora_ordenes.probar). Todo queda en un JSON y en capturas.
+#
+# Uso:  pwsh -File probar-app.ps1 -Base "$env:LOCALAPPDATA\Aurora" -Salida "$env:RUNNER_TEMP\app-prueba.json"
+
+param(
+    [string]$Base = "$env:LOCALAPPDATA\Aurora",
+    [string]$Salida = "app-prueba.json",
+    [int]$Espera = 240
+)
+
+$ErrorActionPreference = "Continue"
+Add-Type -Namespace Win -Name Api -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc lpEnumFunc, IntPtr lParam);
+public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowTextW(IntPtr hWnd, System.Text.StringBuilder s, int max);
+[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT r);
+public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+'@
+
+$carpeta = Split-Path -Parent $Salida
+if ($carpeta -and -not (Test-Path $carpeta)) { New-Item -ItemType Directory -Force -Path $carpeta | Out-Null }
+
+$r = [ordered]@{
+    cuando = (Get-Date).ToString("o")
+    base = $Base
+    pasos = @()
+    ventanas = @()
+    registros = @()
+    ordenes = @()
+    app_proceso_id = -1
+    app_viva = $false
+    app_segundos_hasta_ventana = -1
+}
+
+function Anotar($nombre, $ok, $detalle) {
+    $script:r.pasos += [pscustomobject]@{ paso = $nombre; ok = [bool]$ok; detalle = "$detalle" }
+    $marca = "MAL"
+    if ($ok) { $marca = "OK " }
+    Write-Host ("[{0}] {1} :: {2}" -f $marca, $nombre, $detalle)
+}
+
+function Titulo($h) {
+    $t = [System.Text.StringBuilder]::new(512)
+    [Win.Api]::GetWindowTextW($h, $t, 512) | Out-Null
+    return $t.ToString()
+}
+
+function Ventanas-De($pids) {
+    $lista = New-Object System.Collections.ArrayList
+    $cb = [Win.Api+EnumProc] {
+        param($h, $l)
+        $pid2 = 0
+        [Win.Api]::GetWindowThreadProcessId($h, [ref]$pid2) | Out-Null
+        if ($pids -contains [int]$pid2) {
+            $titulo = Titulo $h
+            if ($titulo.Length -gt 0) {
+                $esHija = ([Win.Api]::IsWindowVisible($h) -eq $false)
+                [void]$lista.Add([pscustomobject]@{
+                    titulo = $titulo
+                    pid = $pid2
+                    visible = [Win.Api]::IsWindowVisible($h)
+                    minimizada = [Win.Api]::IsIconic($h)
+                })
+            }
+        }
+        return $true
+    }
+    [Win.Api]::EnumWindows($cb, [IntPtr]::Zero) | Out-Null
+    return @($lista)
+}
+
+function ArbolPids($raiz) {
+    $pids = New-Object System.Collections.ArrayList
+    [void]$pids.Add($raiz)
+    try {
+        $todos = Get-CimInstance Win32_Process -ErrorAction Stop | Select-Object ProcessId, ParentProcessId
+        $cambio = $true
+        while ($cambio) {
+            $cambio = $false
+            foreach ($pr in $todos) {
+                if ($pids -contains [int]$pr.ParentProcessId -and -not ($pids -contains [int]$pr.ProcessId)) {
+                    [void]$pids.Add([int]$pr.ProcessId); $cambio = $true
+                }
+            }
+        }
+    } catch { }
+    return @($pids)
+}
+
+function Foto($ruta) {
+    try {
+        Add-Type -AssemblyName System.Drawing
+        $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+        $bmp = New-Object System.Drawing.Bitmap($b.Width, $b.Height)
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        $g.CopyFromScreen($b.X, $b.Y, 0, 0, $bmp.Size)
+        $g.Dispose()
+        $bmp.Save($ruta, [System.Drawing.Imaging.ImageFormat]::Png)
+        $bmp.Dispose()
+        return $true
+    } catch { return $false }
+}
+try { Add-Type -AssemblyName System.Windows.Forms } catch { }
+
+# ---------------------------------------------------------------- 1) lo instalado
+$py = Join-Path $Base "python.exe"
+$pyw = Join-Path $Base "pythonw.exe"
+$launcher = Join-Path $Base "app\src\ultron\launcher.py"
+$fastapi = Join-Path $Base "Lib\site-packages\fastapi"
+Anotar "python instalado" (Test-Path $py) $py
+Anotar "codigo de la app instalado" (Test-Path $launcher) $launcher
+Anotar "fastapi instalado" (Test-Path $fastapi) $fastapi
+
+# ---------------------------------------------------------------- 2) la app arranca
+$yaCorre = @(Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -and $_.CommandLine -like "*ultron.launcher*" })
+$proceso = $null
+if ($yaCorre.Count -gt 0) {
+    $r.app_proceso_id = [int]$yaCorre[0].ProcessId
+    Anotar "la app ya estaba arrancada (la abre el instalador)" $true ("pid " + $r.app_proceso_id)
+} else {
+    $proceso = Start-Process -FilePath $pyw -ArgumentList "-m", "ultron.launcher" -WorkingDirectory $Base -PassThru
+    $r.app_proceso_id = [int]$proceso.Id
+    Anotar "arranque la app" ($null -ne $proceso) ("pid " + $r.app_proceso_id)
+}
+
+# ---------------------------------------------------------------- 3) ventana y vida
+$reloj = [Diagnostics.Stopwatch]::StartNew()
+$ventanaVista = $null
+while ($reloj.Elapsed.TotalSeconds -lt $Espera -and -not $ventanaVista) {
+    Start-Sleep -Milliseconds 700
+    $pids = ArbolPids $r.app_proceso_id
+    $vs = @(Ventanas-De $pids) | Where-Object { $_.visible -and $_.titulo -match "Aurora|Ultron" }
+    if ($vs) {
+        $ventanaVista = $vs[0]
+        $r.app_segundos_hasta_ventana = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+    }
+}
+$pids = ArbolPids $r.app_proceso_id
+$r.ventanas = @(Ventanas-De $pids)
+$vivo = $false
+try { $vivo = ($null -ne (Get-Process -Id $r.app_proceso_id -ErrorAction Stop)) } catch { $vivo = $false }
+$r.app_viva = $vivo
+Anotar "la app sigue viva" $vivo ("pid " + $r.app_proceso_id)
+$detalleVentana = "no aparecio en " + $Espera + " s"
+if ($ventanaVista) { $detalleVentana = "titulo '" + $ventanaVista.titulo + "' a los " + $r.app_segundos_hasta_ventana + " s" }
+Anotar "ventana principal visible" ($null -ne $ventanaVista) $detalleVentana
+
+$foto = Join-Path $carpeta "pantalla-app.png"
+$hayFoto = Foto $foto
+Anotar "captura de pantalla" $hayFoto $foto
+
+# ---------------------------------------------------------------- 4) registros
+# La primera vez la app avisa que carga la voz y los modelos: hay que darle tiempo y leer
+# TODOS los registros que deje, no solo los que yo esperaba.
+$relojCarga = [Diagnostics.Stopwatch]::StartNew()
+$cerebro = $false
+while ($relojCarga.Elapsed.TotalSeconds -lt 240 -and -not $cerebro) {
+    $r.registros = @()
+    # La app NO escribe en la carpeta del instalador: su carpeta es %USERPROFILE%\.openjarvis
+    # (asi lo resuelve core/paths.py). Por eso antes no encontraba nada (29 dic 2026).
+    $donde = @($Base, (Join-Path $env:USERPROFILE ".openjarvis"), (Join-Path $env:LOCALAPPDATA "Aurora"))
+    $archivos = @()
+    foreach ($d in $donde) {
+        if (Test-Path $d) {
+            $archivos += @(Get-ChildItem -Path $d -Filter "*.log" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20)
+        }
+    }
+    foreach ($arch in $archivos) {
+        $lineas = @(Get-Content $arch.FullName -Tail 120 -ErrorAction SilentlyContinue)
+        $r.registros += [pscustomobject]@{ archivo = $arch.FullName; lineas = $lineas }
+    }
+    $todoLog = ($r.registros | ForEach-Object { $_.lineas }) -join "`n"
+    if ($todoLog -match "(?i)(modelo|gguf|llama|motor|cerebro|brain|voz lista|listo para escuchar)") { $cerebro = $true }
+    if (-not $cerebro) { Start-Sleep -Seconds 10 }
+}
+$r.cerebro_segundos = [math]::Round($relojCarga.Elapsed.TotalSeconds, 1)
+Anotar "el cerebro local carga" $cerebro ("busque 240 s en los registros; lineas encontradas: " + (($r.registros | ForEach-Object { $_.lineas.Count }) -join "+"))
+
+# ---------------------------------------------------------------- 5) ordenes de verdad
+# Se llaman por el MISMO camino que usa la app: ultron.aurora_ordenes.probar(texto).
+$escritorio = [Environment]::GetFolderPath("Desktop")
+$ordenes = @(
+    @{ frase = "abre la calculadora"; efecto = "programa abierto"; comprobar = "calc" },
+    @{ frase = "minimiza la ventana"; efecto = "ventana minimizada"; comprobar = "minimiza" },
+    @{ frase = "crea una carpeta llamada prueba aurora"; efecto = "carpeta creada"; comprobar = "carpeta" },
+    @{ frase = "crea un archivo llamado nota aurora"; efecto = "archivo creado"; comprobar = "archivo" },
+    @{ frase = "busca en google aurora asistente"; efecto = "pestana abierta"; comprobar = "pestana" }
+)
+
+foreach ($o in $ordenes) {
+    $texto = $o.frase
+    $adelanteAntes = [Win.Api]::GetForegroundWindow()
+    $tituloAntes = Titulo $adelanteAntes
+    $codigo = "import ultron.aurora_ordenes as o; print(o.probar('" + $texto + "'))"
+    $respuestaOrden = & $py -c $codigo 2>&1 | Out-String
+    $dijo = ($respuestaOrden -split "`r?`n" | Where-Object { $_ -ne "" } | Select-Object -Last 1)
+    $hecho = $false
+    $detalle = ""
+    switch ($o.comprobar) {
+        "calc" {
+            # En Windows 11 la Calculadora es una app de la tienda: el proceso NO se llama
+            # "calc". Se mira por nombre de proceso y tambien por ventana con ese titulo.
+            Start-Sleep -Seconds 4
+            $p = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match "(?i)calc" })
+            $ventanasCalc = @(Ventanas-De @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match "(?i)calc" } | ForEach-Object { $_.Id }) |
+                Where-Object { $_.titulo -match "(?i)calcul" })
+            $hecho = (($p.Count -gt 0) -or ($ventanasCalc.Count -gt 0))
+            $detalle = "procesos: " + (($p | ForEach-Object { $_.ProcessName }) -join ",") + " | ventanas: " + (($ventanasCalc | ForEach-Object { $_.titulo }) -join ",")
+        }
+        "minimiza" {
+            Start-Sleep -Milliseconds 800
+            $hecho = [Win.Api]::IsIconic($adelanteAntes)
+            $detalle = "ventana de adelante antes de la orden: '" + $tituloAntes + "' | minimizada ahora: " + $hecho
+        }
+        "carpeta" {
+            $ruta = Join-Path $escritorio "prueba aurora"
+            $hecho = (Test-Path $ruta); $detalle = $ruta
+        }
+        "archivo" {
+            $encontrado = @(Get-ChildItem -Path $escritorio -Filter "*nota*aurora*" -ErrorAction SilentlyContinue)
+            $hecho = ($encontrado.Count -gt 0); $detalle = ($encontrado | ForEach-Object { $_.FullName }) -join "; "
+        }
+        "pestana" {
+            $navegadores = @(Get-Process msedge, chrome, firefox -ErrorAction SilentlyContinue)
+            $hecho = ($navegadores.Count -gt 0); $detalle = "navegadores abiertos: " + $navegadores.Count
+        }
+    }
+    $r.ordenes += [pscustomobject]@{
+        frase = $texto
+        dijo = "$dijo"
+        salida_completa = "$respuestaOrden"
+        efecto_esperado = $o.efecto
+        efecto_comprobado = $hecho
+        detalle_efecto = $detalle
+    }
+    Anotar ("orden: " + $texto) $hecho ("dijo: " + $dijo + " | efecto: " + $detalle)
+}
+
+# ---------------------------------------------------------------- 6) el cerebro de verdad
+# Dos pruebas que no dependen de creerle a un registro: si hay archivos de modelo, y si el
+# servidor de la app contesta una pregunta. Sin esto, "carga el cerebro" es una suposicion.
+$modelos = @()
+foreach ($d in @($Base, (Join-Path $env:USERPROFILE ".openjarvis"))) {
+    if (Test-Path $d) {
+        $modelos += @(Get-ChildItem -Path $d -Recurse -ErrorAction SilentlyContinue -Include *.gguf, *.safetensors, *.bin |
+            Where-Object { $_.Length -gt 10MB } | Select-Object -First 10 |
+            ForEach-Object { [pscustomobject]@{ archivo = $_.FullName; mb = [math]::Round($_.Length / 1MB, 1) } })
+    }
+}
+$r.modelos = $modelos
+Anotar "hay archivos de modelo" ($modelos.Count -gt 0) (($modelos | ForEach-Object { $_.archivo + " (" + $_.mb + " MB)" }) -join "; ")
+
+$r.servidor = @{ puerto = 0; puertos_abiertos = @(); sano = $false; contesta = $false; respuesta = ""; error = "" }
+
+# El puerto no se adivina: la app deja anotado en que puerto quedo (server.pid), y ademas se
+# miran los puertos que tiene abiertos su propio proceso. Si se mira un puerto al azar, un
+# "no contesta" puede ser mentira (29 dic 2026).
+$puerto = 0
+$pidFile = Join-Path (Join-Path $env:USERPROFILE ".openjarvis") "server.pid"
+if (Test-Path $pidFile) {
+    try {
+        $info = Get-Content $pidFile -Raw | ConvertFrom-Json
+        if ($info.port) { $puerto = [int]$info.port }
+    } catch { }
+}
+try {
+    $pidsApp = ArbolPids $r.app_proceso_id
+    $abiertos = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |
+        Where-Object { $pidsApp -contains [int]$_.OwningProcess } | ForEach-Object { [int]$_.LocalPort })
+    $r.servidor.puertos_abiertos = $abiertos
+    if (-not $puerto -and $abiertos.Count -gt 0) { $puerto = $abiertos[0] }
+if (-not $puerto) { $puerto = 8000 }   # la app usa siempre 127.0.0.1:8000; si no se pudo leer, se prueba ese
+} catch { }
+$r.servidor.puerto = $puerto
+Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiertos por la app: " + (($r.servidor.puertos_abiertos) -join ","))
+
+if ($puerto -gt 0) {
+    try {
+        $sano = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/health") -TimeoutSec 20 -ErrorAction Stop
+        $r.servidor.sano = ($sano.StatusCode -eq 200)
+    } catch { $r.servidor.error = "health: " + $_.Exception.Message }
+}
+Anotar "el servidor de la app responde /health" $r.servidor.sano ("estado: " + $r.servidor.sano + " " + $r.servidor.error)
+
+try {
+    $cuerpo = @{
+        model = "local"
+        messages = @(@{ role = "user"; content = "Contesta en una sola palabra: hola" })
+        max_tokens = 16
+    } | ConvertTo-Json -Depth 5
+    $resp = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/v1/chat/completions") -Method POST -Body $cuerpo -ContentType "application/json" -TimeoutSec 120 -ErrorAction Stop
+    $r.servidor.contesta = ($resp.StatusCode -eq 200)
+    $r.servidor.respuesta = $resp.Content.Substring(0, [math]::Min(600, $resp.Content.Length))
+} catch {
+    $r.servidor.error = "chat: " + $_.Exception.Message
+    if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $r.servidor.respuesta = $_.ErrorDetails.Message.Substring(0, [math]::Min(600, $_.ErrorDetails.Message.Length)) }
+}
+Anotar "el cerebro contesta una pregunta" $r.servidor.contesta ($r.servidor.respuesta + " " + $r.servidor.error)
+
+# La pagina para pegar la clave la primera vez: si el servidor no la sirve, Manu no
+# tiene donde poner su clave de Gemini. Se prueba por localhost, que es como la app
+# le habla a su servidor (Windows resuelve localhost a ::1 y 127.0.0.1 lo rechaza).
+$r.paginaClave = @{ estado = 0; tiene_texto = $false; error = "" }
+if ($puerto -gt 0) {
+    try {
+        $pg = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/setup") -TimeoutSec 20 -ErrorAction Stop
+        $r.paginaClave.estado = [int]$pg.StatusCode
+        $r.paginaClave.tiene_texto = ($pg.Content -match "clave") -and ($pg.Content -match "cifrada")
+    } catch {
+        $r.paginaClave.error = $_.Exception.Message
+    }
+}
+Anotar "la pagina para pegar la clave se abre" (($r.paginaClave.estado -eq 200) -and $r.paginaClave.tiene_texto) ("estado: " + $r.paginaClave.estado + " texto de clave cifrada: " + $r.paginaClave.tiene_texto + " " + $r.paginaClave.error)
+
+# ---------------------------------------------------------------- 7) la clave, cifrada
+# Se prueba con una clave inventada: lo que se mide es que quede cifrada y que se pueda
+# volver a leer, no que Gemini conteste.
+$prueba = @"
+import os, pathlib
+from ultron import aurora_clave as c
+inventada = "prueba-aurora-123"
+ok = c.guardar(inventada)
+leida = c.leer()
+archivo = pathlib.Path(os.path.expanduser("~")) / ".openjarvis" / "cloud-keys.env"
+texto = archivo.read_text(encoding="utf-8") if archivo.exists() else ""
+en_texto = inventada in texto
+c.borrar()
+print("GUARDADA=" + str(ok))
+print("LEIDA_IGUAL=" + str(leida == inventada))
+print("EN_TEXTO_PLANO=" + str(en_texto))
+"@
+$archivoPrueba = Join-Path $env:TEMP "clave_prueba.py"
+[System.IO.File]::WriteAllText($archivoPrueba, $prueba, (New-Object System.Text.UTF8Encoding($false)))
+$salidaClave = & $py $archivoPrueba 2>&1 | Out-String
+$r.clave = @{ salida = $salidaClave.Trim() }
+$guardo = $salidaClave -match "GUARDADA=True"
+$leyo = $salidaClave -match "LEIDA_IGUAL=True"
+$plano = $salidaClave -match "EN_TEXTO_PLANO=True"
+Anotar "la clave se guarda cifrada" ($guardo -and $leyo) $salidaClave.Trim()
+Anotar "la clave NO queda en texto plano" (-not $plano) ("en cloud-keys.env: " + $plano)
+
+# ---------------------------------------------------------------- 8) el cerebro hibrido
+# Lo que se mide: que la app llegue a Google de verdad (con una clave mala Google
+# contesta 400 o 403, que es llegar), que con la clave mala NO se rompa y se caiga a
+# las reglas, y que sin red las ordenes sigan andando. Una respuesta de verdad de
+# Gemini necesita la clave de Manu; aca no se inventa.
+$hibrido = @"
+import os
+os.environ["GEMINI_API_KEY"] = "clave-inventada-para-probar"
+import httpx
+from ultron import aurora_gemini as g
+estado = -1
+try:
+    r = httpx.post(g.BASE + "/" + g.MODELOS[0] + ":generateContent",
+                   headers={"x-goog-api-key": "clave-inventada-para-probar"},
+                   json={"contents": [{"role": "user", "parts": [{"text": "hola"}]}]}, timeout=25)
+    estado = r.status_code
+except Exception as e:
+    estado = "no llego: " + type(e).__name__
+print("GOOGLE_ESTADO=" + str(estado))
+print("CON_CLAVE_MALA_NO_ROMPE=" + str(g.responder("hola") is None))
+os.environ["HTTPS_PROXY"] = "http://127.0.0.1:9"
+os.environ["HTTP_PROXY"] = "http://127.0.0.1:9"
+import ultron.ultron_desktop as d
+print("SIN_RED=" + str(d.hay_internet() is False))
+from ultron import aurora_ordenes as o
+print("ORDEN_SIN_RED=" + str(bool(o.probar("abre youtube"))))
+"@
+$archivoHibrido = Join-Path $env:TEMP "hibrido.py"
+[System.IO.File]::WriteAllText($archivoHibrido, $hibrido, (New-Object System.Text.UTF8Encoding($false)))
+$salidaHibrido = & $py $archivoHibrido 2>&1 | Out-String
+$r.hibrido = @{ salida = $salidaHibrido.Trim() }
+$llega = $salidaHibrido -match "GOOGLE_ESTADO=(400|403)"
+$aguanta = $salidaHibrido -match "CON_CLAVE_MALA_NO_ROMPE=True"
+$sinRed = $salidaHibrido -match "SIN_RED=True"
+$ordenSinRed = $salidaHibrido -match "ORDEN_SIN_RED=True"
+Anotar "la app llega a Gemini (Google contesta 400/403 con clave mala)" $llega $salidaHibrido.Trim()
+Anotar "sin clave buena se cae a las reglas y no se rompe" ($aguanta -and $sinRed -and $ordenSinRed) ("aguanta=$aguanta sinred=$sinRed orden=$ordenSinRed")
+
+# ---------------------------------------------------------------- 9) la pagina puede escribir
+# El error que vio Manu: "Couldn't save it: Origin not allowed" al guardar su voz. El POST
+# de la pagina se rechazaba porque el origen del propio servidor no estaba en la lista.
+# Aca se prueba con el origen real de la pagina, que el POST de la voz pasa, que un origen
+# de internet sigue rechazado, que el POST de la clave tambien pasa, y que el servidor
+# sigue vivo despues de todo.
+$puedeEscribir = @"
+import io, json, wave, math, struct
+import httpx
+
+BASE = "http://localhost:8000"
+PROPIO = {"Origin": "http://localhost:8000"}
+AJENO = {"Origin": "http://evil.example"}
+
+def wav(seg=1.8, sr=16000, hz=440.0):
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<h", int(12000 * math.sin(2 * math.pi * hz * i / sr)))
+                               for i in range(int(sr * seg))))
+    return b.getvalue()
+
+def linea(nombre, valor):
+    print(nombre + "=" + str(valor))
+
+# A) el origen propio de la pagina lee
+try:
+    r = httpx.get(BASE + "/v1/ultron/voice", headers=PROPIO, timeout=30)
+    linea("LEE_PROPIO", r.status_code)
+except Exception as e:
+    linea("LEE_PROPIO", "no llego: " + type(e).__name__)
+
+# B) el origen propio guarda la voz (3 muestras de 1,8 s)
+archivos = [(f"clip{i}", (f"clip{i}.wav", wav(hz=440 + 60 * i), "audio/wav")) for i in range(3)]
+try:
+    r = httpx.post(BASE + "/v1/ultron/voice", headers=PROPIO, files=archivos, timeout=300)
+    detalle = ""
+    try:
+        detalle = str(r.json().get("detail") or r.json())[:160]
+    except Exception:
+        detalle = r.text[:160]
+    linea("GUARDA_ESTADO", r.status_code)
+    linea("GUARDA_DETALLE", detalle.replace("\n", " "))
+    linea("GUARDA_ORIGEN_RECHAZADO", "Origin not allowed" in detalle)
+except Exception as e:
+    linea("GUARDA_ESTADO", "no llego: " + type(e).__name__)
+
+# C) un origen de internet sigue rechazado
+try:
+    r = httpx.post(BASE + "/v1/ultron/voice", headers=AJENO, files=archivos, timeout=60)
+    linea("AJENO_ESTADO", r.status_code)
+except Exception as e:
+    linea("AJENO_ESTADO", "no llego: " + type(e).__name__)
+
+# D) el POST de la clave, desde el origen de la pagina
+try:
+    r = httpx.post(BASE + "/setup/key", headers=PROPIO, data={"clave": "clave-inventada"}, timeout=60)
+    texto = r.text.lower()
+    linea("CLAVE_ESTADO", r.status_code)
+    linea("CLAVE_ORIGEN_OK", ("no vino de la ventana" not in texto))
+except Exception as e:
+    linea("CLAVE_ESTADO", "no llego: " + type(e).__name__)
+
+# D2) el endpoint que usa el asistente de la ventana para guardar la clave (JSON)
+try:
+    r = httpx.post(BASE + "/setup/key.json", headers={**PROPIO, "Content-Type": "application/json"},
+                   json={"clave": "clave-inventada"}, timeout=60)
+    linea("CLAVE_JSON_ESTADO", r.status_code)
+    linea("CLAVE_JSON_DETALLE", str((r.json() or {}).get("detail") or "")[:120].replace("\n", " "))
+except Exception as e:
+    linea("CLAVE_JSON_ESTADO", "no llego: " + type(e).__name__)
+
+# E) el servidor sigue vivo despues de todo
+try:
+    r = httpx.get(BASE + "/v1/ultron/voice", headers=PROPIO, timeout=30)
+    linea("SIGUE_VIVO", r.status_code == 200)
+except Exception as e:
+    linea("SIGUE_VIVO", "no llego: " + type(e).__name__)
+"@
+$archivoEscribir = Join-Path $env:TEMP "puede_escribir.py"
+[System.IO.File]::WriteAllText($archivoEscribir, $puedeEscribir, (New-Object System.Text.UTF8Encoding($false)))
+$salidaEscribir = & $py $archivoEscribir 2>&1 | Out-String
+$r.puedeEscribir = @{ salida = $salidaEscribir.Trim() }
+$leePropio = $salidaEscribir -match "LEE_PROPIO=200"
+$guarda = $salidaEscribir -match "GUARDA_ESTADO=(200|400|500|503)"
+$guardaOrigen = -not ($salidaEscribir -match "GUARDA_ORIGEN_RECHAZADO=True")
+$ajeno = $salidaEscribir -match "AJENO_ESTADO=403"
+$claveOk = $salidaEscribir -match "CLAVE_ORIGEN_OK=True"
+$vivo = $salidaEscribir -match "SIGUE_VIVO=True"
+Anotar "la pagina lee desde su propio origen" $leePropio ("LEE_PROPIO " + ($salidaEscribir -match "LEE_PROPIO=(\d+)") )
+Anotar "la pagina guarda la voz desde su propio origen (sin Origin not allowed)" ($guarda -and $guardaOrigen) $salidaEscribir.Trim()
+Anotar "un origen de internet sigue rechazado" $ajeno ("AJENO " + $salidaEscribir)
+Anotar "el POST de la clave pasa desde la pagina" $claveOk ("CLAVE " + $salidaEscribir)
+$claveJson = $salidaEscribir -match "CLAVE_JSON_ESTADO=400"
+Anotar "el asistente de la ventana puede guardar la clave (endpoint JSON contesta, no 403)" $claveJson ($salidaEscribir -split "`n" | Select-String "CLAVE_JSON" | Out-String)
+Anotar "el servidor sigue vivo despues de todo" $vivo ""
+
+# ---------------------------------------------------------------- 10) memoria, medida
+# Manu tiene 8 GB y la app le tumbo el equipo. Aca se mide de verdad: RAM del sistema,
+# RAM de la app en reposo (la app y su servidor) y RAM despues de mandar el POST de la
+# voz, que es la parte pesada (decodifica audio y puede bajar el modelo del oido).
+$memoria = @"
+import io, math, struct, time, wave
+import httpx, psutil
+
+BASE = "http://localhost:8000"
+PROPIO = {"Origin": "http://localhost:8000"}
+
+def wav(seg=1.8, sr=16000, hz=440.0):
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<h", int(12000 * math.sin(2 * math.pi * hz * i / sr)))
+                               for i in range(int(sr * seg))))
+    return b.getvalue()
+
+def aurora_mb():
+    total = 0.0
+    nombres = ("python.exe", "pythonw.exe")
+    for p in psutil.process_iter(["name", "memory_info", "cmdline"]):
+        nombre = (p.info.get("name") or "").lower()
+        if nombre not in nombres:
+            continue
+        cmd = " ".join(p.info.get("cmdline") or []).lower()
+        if "ultron" in cmd or "aurora" in cmd or "serve" in cmd:
+            info = p.info.get("memory_info")
+            if info:
+                total += info.rss / (1024 * 1024)
+    return round(total, 1)
+
+vm = psutil.virtual_memory()
+print("SISTEMA_TOTAL_MB=" + str(round(vm.total / (1024 * 1024))))
+print("SISTEMA_LIBRE_MB=" + str(round(vm.available / (1024 * 1024))))
+print("AURORA_REPOSO_MB=" + str(aurora_mb()))
+archivos = [(f"clip{i}", (f"clip{i}.wav", wav(hz=440 + 60 * i), "audio/wav")) for i in range(3)]
+try:
+    httpx.post(BASE + "/v1/ultron/voice", headers=PROPIO, files=archivos, timeout=300)
+except Exception as e:
+    print("VOZ_ERROR=" + type(e).__name__)
+time.sleep(2)
+vm2 = psutil.virtual_memory()
+print("AURORA_TRAS_VOZ_MB=" + str(aurora_mb()))
+print("SISTEMA_LIBRE_TRAS_MB=" + str(round(vm2.available / (1024 * 1024))))
+"@
+$archivoMemoria = Join-Path $env:TEMP "memoria_aurora.py"
+[System.IO.File]::WriteAllText($archivoMemoria, $memoria, (New-Object System.Text.UTF8Encoding($false)))
+$salidaMemoria = & $py $archivoMemoria 2>&1 | Out-String
+$r.memoria = @{ salida = $salidaMemoria.Trim() }
+function NumeroDe($texto, $clave) {
+    $m = [regex]::Match($texto, $clave + "=([0-9.]+)")
+    if ($m.Success) { return [double]$m.Groups[1].Value }
+    return -1
+}
+$total = NumeroDe $salidaMemoria "SISTEMA_TOTAL_MB"
+$libre = NumeroDe $salidaMemoria "SISTEMA_LIBRE_MB"
+$reposo = NumeroDe $salidaMemoria "AURORA_REPOSO_MB"
+$trasVoz = NumeroDe $salidaMemoria "AURORA_TRAS_VOZ_MB"
+$libreTras = NumeroDe $salidaMemoria "SISTEMA_LIBRE_TRAS_MB"
+# Techos con margen para un equipo de 8 GB: en reposo no mas de 1,5 GB; despues de la
+# voz no mas de 3,5 GB; y al sistema le tienen que quedar al menos 800 MB libres.
+Anotar "RAM del sistema medida" ($total -gt 0) ("total: $total MB, libre: $libre MB")
+Anotar "la app en reposo no pasa de 1500 MB" (($reposo -gt 0) -and ($reposo -le 1500)) ("Aurora en reposo: $reposo MB")
+Anotar "la app despues de la voz no pasa de 3500 MB" (($trasVoz -gt 0) -and ($trasVoz -le 3500)) ("Aurora tras la voz: $trasVoz MB")
+Anotar "al sistema le quedan 800 MB o mas" (($libreTras -gt 800)) ("libre tras la voz: $libreTras MB")
+
+$r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
+Write-Host ("resultado escrito en " + $Salida)
