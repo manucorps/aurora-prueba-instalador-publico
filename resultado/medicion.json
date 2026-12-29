@@ -1,8 +1,10 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "empezo": "2026-12-29T20:12:32.1039028+00:00",
-  "segundos_hasta_ventana": 0.39,
+  "empezo": "2026-12-29T20:25:33.3879819+00:00",
+  "segundos_hasta_ventana": 0.45,
   "titulo": "I",
+  "segundos_hasta_ventana_aurora": -1,
+  "titulo_aurora": "",
   "tiene_minimizar": true,
   "tiene_barra_titulo": true,
   "latencias_ms": [
@@ -25,11 +27,331 @@
       "a_los_s": 30,
       "ms": -2,
       "nota": "no hay ventana de Aurora en ese momento"
+    },
+    {
+      "a_los_s": 40,
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
+    },
+    {
+      "a_los_s": 60,
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
+    },
+    {
+      "a_los_s": 90,
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
+    },
+    {
+      "a_los_s": 120,
+      "ms": -2,
+      "nota": "no hay ventana de Aurora en ese momento"
+    }
+  ],
+  "arbol": [
+    {
+      "a_los_s": 1,
+      "ventanas": [
+        {
+          "titulo": "I",
+          "proceso": "aurora-setup",
+          "visible": true,
+          "clase": "A"
+        },
+        {
+          "titulo": "M",
+          "proceso": "aurora-setup",
+          "visible": false,
+          "clase": "M"
+        },
+        {
+          "titulo": "D",
+          "proceso": "aurora-setup",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
+    },
+    {
+      "a_los_s": 5,
+      "ventanas": [
+        {
+          "titulo": "G",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "G"
+        },
+        {
+          "titulo": ".",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "."
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
+    },
+    {
+      "a_los_s": 15,
+      "ventanas": [
+        {
+          "titulo": "A",
+          "proceso": "powershell",
+          "visible": true,
+          "clase": "W"
+        },
+        {
+          "titulo": "G",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "G"
+        },
+        {
+          "titulo": ".",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "."
+        },
+        {
+          "titulo": "M",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "M"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
+    },
+    {
+      "a_los_s": 30,
+      "ventanas": [
+        {
+          "titulo": "A",
+          "proceso": "powershell",
+          "visible": true,
+          "clase": "W"
+        },
+        {
+          "titulo": "G",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "G"
+        },
+        {
+          "titulo": ".",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "."
+        },
+        {
+          "titulo": "M",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "M"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
+    },
+    {
+      "a_los_s": 40,
+      "ventanas": [
+        {
+          "titulo": "A",
+          "proceso": "powershell",
+          "visible": true,
+          "clase": "W"
+        },
+        {
+          "titulo": "G",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "G"
+        },
+        {
+          "titulo": ".",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "."
+        },
+        {
+          "titulo": "M",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "M"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
+    },
+    {
+      "a_los_s": 60,
+      "ventanas": [
+        {
+          "titulo": "A",
+          "proceso": "powershell",
+          "visible": true,
+          "clase": "W"
+        },
+        {
+          "titulo": "G",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "G"
+        },
+        {
+          "titulo": ".",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "."
+        },
+        {
+          "titulo": "M",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "M"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
+    },
+    {
+      "a_los_s": 90,
+      "ventanas": [
+        {
+          "titulo": "A",
+          "proceso": "powershell",
+          "visible": true,
+          "clase": "W"
+        },
+        {
+          "titulo": "G",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "G"
+        },
+        {
+          "titulo": ".",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "."
+        },
+        {
+          "titulo": "M",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "M"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
+    },
+    {
+      "a_los_s": 120,
+      "ventanas": [
+        {
+          "titulo": "A",
+          "proceso": "powershell",
+          "visible": true,
+          "clase": "W"
+        },
+        {
+          "titulo": "G",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "G"
+        },
+        {
+          "titulo": ".",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "."
+        },
+        {
+          "titulo": "M",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "M"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        },
+        {
+          "titulo": "D",
+          "proceso": "powershell",
+          "visible": false,
+          "clase": "I"
+        }
+      ]
     }
   ],
   "se_minimiza": false,
   "se_restaura": true,
   "termino": true,
   "codigo_salida": 0,
-  "segundos_totales": 179.3
+  "segundos_totales": 187.7
 }
