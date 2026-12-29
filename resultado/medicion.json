@@ -1,21 +1,21 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "empezo": "2026-12-29T20:43:35.1284729+00:00",
-  "segundos_hasta_ventana": 0.39,
+  "empezo": "2026-12-29T20:52:35.3256176+00:00",
+  "segundos_hasta_ventana": 0.38,
   "titulo": "Aurora",
-  "segundos_hasta_ventana_aurora": 1.0,
-  "titulo_aurora": "Instalando Aurora",
-  "tiene_minimizar": true,
+  "segundos_hasta_ventana_aurora": 1.2,
+  "titulo_aurora": "Aurora",
+  "tiene_minimizar": false,
   "tiene_barra_titulo": true,
   "latencias_ms": [
     {
       "a_los_s": 1,
-      "ms": 6,
-      "titulo": "Instalando Aurora"
+      "ms": 5,
+      "titulo": "Aurora"
     },
     {
       "a_los_s": 5,
-      "ms": 164,
+      "ms": 0,
       "titulo": "Aurora"
     },
     {
@@ -72,9 +72,9 @@
       "salio": true
     }
   ],
-  "se_minimiza": false,
+  "se_minimiza": true,
   "se_restaura": true,
-  "termino": true,
-  "codigo_salida": 0,
-  "segundos_totales": 130.9
+  "termino": false,
+  "codigo_salida": -1,
+  "segundos_totales": 1200.2
 }
