@@ -1,16 +1,16 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "empezo": "2026-12-29T21:15:48.0102997+00:00",
-  "segundos_hasta_ventana": 0.44,
+  "empezo": "2026-12-29T21:24:56.4574931+00:00",
+  "segundos_hasta_ventana": 0.42,
   "titulo": "Aurora",
-  "segundos_hasta_ventana_aurora": 1.1,
+  "segundos_hasta_ventana_aurora": 1.2,
   "titulo_aurora": "Instalando Aurora",
   "tiene_minimizar": true,
   "tiene_barra_titulo": true,
   "latencias_ms": [
     {
       "a_los_s": 1,
-      "ms": 8,
+      "ms": 9,
       "titulo": "Instalando Aurora"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "a_los_s": 15,
-      "ms": 739,
+      "ms": 1,
       "titulo": "Aurora"
     },
     {
@@ -65,10 +65,10 @@
           "clase": "GDI+ Hook Window Class"
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.3943398.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
           "proceso": "powershell",
           "visible": false,
-          "clase": ".NET-BroadcastEventWindow.4.0.0.0.3943398.0"
+          "clase": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0"
         },
         {
           "titulo": "Default IME",
@@ -103,9 +103,793 @@
     }
   ],
   "carteles": [],
-  "se_minimiza": false,
+  "se_minimiza": true,
+  "se_minimiza_por_posicion": true,
+  "rect_minimizada": "-32000,-32000",
   "se_restaura": true,
+  "se_restaura_por_posicion": true,
+  "rect_restaurada": "54,60,970,659",
+  "responde_despues": 0,
+  "linea": [
+    {
+      "s": 0,
+      "ventanas": [
+        {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": true
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 1,
+      "ventanas": [
+        {
+          "titulo": "Instalando Aurora",
+          "proceso": "aurora-setup",
+          "visible": true
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "aurora-setup",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "aurora-setup",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 2,
+      "ventanas": []
+    },
+    {
+      "s": 3,
+      "ventanas": []
+    },
+    {
+      "s": 4,
+      "ventanas": []
+    },
+    {
+      "s": 5,
+      "ventanas": [
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 6,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 7,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 8,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 9,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 10,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 11,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 12,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 13,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 14,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 15,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 16,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 17,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 18,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 19,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 20,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 21,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 22,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 23,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 24,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 25,
+      "ventanas": [
+        {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
+          "titulo": "GDI+ Window (powershell.exe)",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "Default IME",
+          "proceso": "powershell",
+          "visible": false
+        }
+      ]
+    }
+  ],
   "termino": true,
   "codigo_salida": 0,
-  "segundos_totales": 176.9
+  "segundos_totales": 166.1
 }
