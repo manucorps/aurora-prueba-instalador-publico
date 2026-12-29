@@ -1,26 +1,28 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "empezo": "2026-12-29T21:24:56.4574931+00:00",
-  "segundos_hasta_ventana": 0.42,
+  "exe_bytes": 6161125,
+  "exe_sha256": "9c53a159a60294cec6f9ba1fba00580a57a605c743dba8f109131c58f4157a8f",
+  "empezo": "2026-12-29T21:39:31.3591890+00:00",
+  "segundos_hasta_ventana": 0.37,
   "titulo": "Aurora",
-  "segundos_hasta_ventana_aurora": 1.2,
+  "segundos_hasta_ventana_aurora": 1.1,
   "titulo_aurora": "Instalando Aurora",
   "tiene_minimizar": true,
   "tiene_barra_titulo": true,
   "latencias_ms": [
     {
       "a_los_s": 1,
-      "ms": 9,
+      "ms": 6,
       "titulo": "Instalando Aurora"
     },
     {
       "a_los_s": 5,
-      "ms": -2,
-      "nota": "no hay ventana de Aurora en ese momento"
+      "ms": 63,
+      "titulo": "Aurora"
     },
     {
       "a_los_s": 15,
-      "ms": 1,
+      "ms": 0,
       "titulo": "Aurora"
     },
     {
@@ -54,37 +56,7 @@
       "titulo": "Aurora"
     }
   ],
-  "arbol": [
-    {
-      "a_los_s": 5,
-      "ventanas": [
-        {
-          "titulo": "GDI+ Window (powershell.exe)",
-          "proceso": "powershell",
-          "visible": false,
-          "clase": "GDI+ Hook Window Class"
-        },
-        {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
-          "proceso": "powershell",
-          "visible": false,
-          "clase": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0"
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "powershell",
-          "visible": false,
-          "clase": "IME"
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "powershell",
-          "visible": false,
-          "clase": "IME"
-        }
-      ]
-    }
-  ],
+  "arbol": [],
   "fotos": [
     {
       "a_los_s": 20,
@@ -103,6 +75,322 @@
     }
   ],
   "carteles": [],
+  "fase": {
+    "lineas": 1694,
+    "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log",
+    "retrocesos": [],
+    "pasos": [
+      {
+        "paso": 1,
+        "linea": "[21:39:36] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora."
+      },
+      {
+        "paso": 1,
+        "linea": "[21:39:36] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora."
+      },
+      {
+        "paso": 1,
+        "linea": "[21:39:38] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco."
+      },
+      {
+        "paso": 1,
+        "linea": "[21:39:38] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco."
+      },
+      {
+        "paso": 2,
+        "linea": "[21:39:42] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta."
+      },
+      {
+        "paso": 2,
+        "linea": "[21:39:42] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:39:43] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:39:44] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:39:44] pantalla: Paso 3 de 5: bajando las piezas | Llevo 0 min 0 s. Ya vinieron 0 de 152 piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:01] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:01] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:02] pantalla: Paso 3 de 5: armando | Llevo 0 min 18 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:04] pantalla: Paso 3 de 5: armando | Llevo 0 min 20 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:06] pantalla: Paso 3 de 5: armando | Llevo 0 min 22 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:08] pantalla: Paso 3 de 5: armando | Llevo 0 min 24 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:10] pantalla: Paso 3 de 5: armando | Llevo 0 min 26 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:12] pantalla: Paso 3 de 5: armando | Llevo 0 min 28 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:14] pantalla: Paso 3 de 5: armando | Llevo 0 min 30 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:16] pantalla: Paso 3 de 5: armando | Llevo 0 min 32 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:19] pantalla: Paso 3 de 5: armando | Llevo 0 min 35 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:21] pantalla: Paso 3 de 5: armando | Llevo 0 min 37 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:23] pantalla: Paso 3 de 5: armando | Llevo 0 min 39 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:25] pantalla: Paso 3 de 5: armando | Llevo 0 min 41 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:27] pantalla: Paso 3 de 5: armando | Llevo 0 min 43 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:29] pantalla: Paso 3 de 5: armando | Llevo 0 min 45 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:31] pantalla: Paso 3 de 5: armando | Llevo 0 min 47 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:33] pantalla: Paso 3 de 5: armando | Llevo 0 min 49 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:35] pantalla: Paso 3 de 5: armando | Llevo 0 min 51 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:37] pantalla: Paso 3 de 5: armando | Llevo 0 min 53 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:39] pantalla: Paso 3 de 5: armando | Llevo 0 min 55 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:41] pantalla: Paso 3 de 5: armando | Llevo 0 min 57 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:43] pantalla: Paso 3 de 5: armando | Llevo 0 min 59 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:46] pantalla: Paso 3 de 5: armando | Llevo 1 min 2 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:48] pantalla: Paso 3 de 5: armando | Llevo 1 min 4 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:50] pantalla: Paso 3 de 5: armando | Llevo 1 min 6 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:52] pantalla: Paso 3 de 5: armando | Llevo 1 min 8 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:54] pantalla: Paso 3 de 5: armando | Llevo 1 min 10 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:56] pantalla: Paso 3 de 5: armando | Llevo 1 min 12 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:40:58] pantalla: Paso 3 de 5: armando | Llevo 1 min 14 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:00] pantalla: Paso 3 de 5: armando | Llevo 1 min 16 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:02] pantalla: Paso 3 de 5: armando | Llevo 1 min 18 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:04] pantalla: Paso 3 de 5: armando | Llevo 1 min 20 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:06] pantalla: Paso 3 de 5: armando | Llevo 1 min 22 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:08] pantalla: Paso 3 de 5: armando | Llevo 1 min 24 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:11] pantalla: Paso 3 de 5: armando | Llevo 1 min 27 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:13] pantalla: Paso 3 de 5: armando | Llevo 1 min 29 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:15] pantalla: Paso 3 de 5: armando | Llevo 1 min 31 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:17] pantalla: Paso 3 de 5: armando | Llevo 1 min 33 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:19] pantalla: Paso 3 de 5: armando | Llevo 1 min 35 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:21] pantalla: Paso 3 de 5: armando | Llevo 1 min 37 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:23] pantalla: Paso 3 de 5: armando | Llevo 1 min 39 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:25] pantalla: Paso 3 de 5: armando | Llevo 1 min 41 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:27] pantalla: Paso 3 de 5: armando | Llevo 1 min 43 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:29] pantalla: Paso 3 de 5: armando | Llevo 1 min 45 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:31] pantalla: Paso 3 de 5: armando | Llevo 1 min 47 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:33] pantalla: Paso 3 de 5: armando | Llevo 1 min 49 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:35] pantalla: Paso 3 de 5: armando | Llevo 1 min 51 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:37] pantalla: Paso 3 de 5: armando | Llevo 1 min 53 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:40] pantalla: Paso 3 de 5: armando | Llevo 1 min 56 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:42] pantalla: Paso 3 de 5: armando | Llevo 1 min 58 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:44] pantalla: Paso 3 de 5: armando | Llevo 2 min 0 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:46] pantalla: Paso 3 de 5: armando | Llevo 2 min 2 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:48] pantalla: Paso 3 de 5: armando | Llevo 2 min 4 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:50] pantalla: Paso 3 de 5: armando | Llevo 2 min 6 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:52] pantalla: Paso 3 de 5: armando | Llevo 2 min 8 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:54] pantalla: Paso 3 de 5: armando | Llevo 2 min 10 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:57] pantalla: Paso 3 de 5: armando | Llevo 2 min 13 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:41:59] pantalla: Paso 3 de 5: armando | Llevo 2 min 15 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:42:01] pantalla: Paso 3 de 5: armando | Llevo 2 min 17 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:42:03] pantalla: Paso 3 de 5: armando | Llevo 2 min 19 s armando las piezas."
+      },
+      {
+        "paso": 3,
+        "linea": "[21:42:06] pantalla: Paso 3 de 5: armando | Llevo 2 min 22 s armando las piezas."
+      },
+      {
+        "paso": 4,
+        "linea": "[21:42:07] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet."
+      },
+      {
+        "paso": 4,
+        "linea": "[21:42:07] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet."
+      },
+      {
+        "paso": 4,
+        "linea": "[21:42:09] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana."
+      },
+      {
+        "paso": 4,
+        "linea": "[21:42:09] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana."
+      },
+      {
+        "paso": 5,
+        "linea": "[21:42:11] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles."
+      },
+      {
+        "paso": 5,
+        "linea": "[21:42:11] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles."
+      }
+    ],
+    "bajando_despues_de_armando": true
+  },
   "se_minimiza": true,
   "se_minimiza_por_posicion": true,
   "rect_minimizada": "-32000,-32000",
@@ -167,12 +455,22 @@
       "s": 5,
       "ventanas": [
         {
+          "titulo": "Aurora",
+          "proceso": "powershell",
+          "visible": true
+        },
+        {
           "titulo": "GDI+ Window (powershell.exe)",
           "proceso": "powershell",
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
+          "proceso": "powershell",
+          "visible": false
+        },
+        {
+          "titulo": "MSCTFIME UI",
           "proceso": "powershell",
           "visible": false
         },
@@ -202,7 +500,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -237,7 +535,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -272,7 +570,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -307,7 +605,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -342,7 +640,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -377,7 +675,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -412,7 +710,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -447,7 +745,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -482,7 +780,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -517,7 +815,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -552,7 +850,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -587,7 +885,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -622,7 +920,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -657,7 +955,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -692,7 +990,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -727,7 +1025,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -762,7 +1060,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -797,7 +1095,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -832,7 +1130,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -867,7 +1165,7 @@
           "visible": false
         },
         {
-          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.de26b8.0",
+          "titulo": ".NET-BroadcastEventWindow.4.0.0.0.2bc4374.0",
           "proceso": "powershell",
           "visible": false
         },
@@ -891,5 +1189,5 @@
   ],
   "termino": true,
   "codigo_salida": 0,
-  "segundos_totales": 166.1
+  "segundos_totales": 162.3
 }
