@@ -163,12 +163,21 @@ $relojCarga = [Diagnostics.Stopwatch]::StartNew()
 $cerebro = $false
 while ($relojCarga.Elapsed.TotalSeconds -lt 240 -and -not $cerebro) {
     $r.registros = @()
-    foreach ($arch in @(Get-ChildItem -Path $Base -Filter "*.log" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20)) {
-        $lineas = @(Get-Content $arch.FullName -Tail 60 -ErrorAction SilentlyContinue)
-        $r.registros += [pscustomobject]@{ archivo = $arch.FullName.Replace($Base, "."); lineas = $lineas }
+    # La app NO escribe en la carpeta del instalador: su carpeta es %USERPROFILE%\.openjarvis
+    # (asi lo resuelve core/paths.py). Por eso antes no encontraba nada (29 dic 2026).
+    $donde = @($Base, (Join-Path $env:USERPROFILE ".openjarvis"), (Join-Path $env:LOCALAPPDATA "Aurora"))
+    $archivos = @()
+    foreach ($d in $donde) {
+        if (Test-Path $d) {
+            $archivos += @(Get-ChildItem -Path $d -Filter "*.log" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20)
+        }
+    }
+    foreach ($arch in $archivos) {
+        $lineas = @(Get-Content $arch.FullName -Tail 120 -ErrorAction SilentlyContinue)
+        $r.registros += [pscustomobject]@{ archivo = $arch.FullName; lineas = $lineas }
     }
     $todoLog = ($r.registros | ForEach-Object { $_.lineas }) -join "`n"
-    if ($todoLog -match "(?i)(modelo|gguf|llama|motor local|brain|cargando el cerebro|cerebro)") { $cerebro = $true }
+    if ($todoLog -match "(?i)(modelo|gguf|llama|motor|cerebro|brain|voz lista|listo para escuchar)") { $cerebro = $true }
     if (-not $cerebro) { Start-Sleep -Seconds 10 }
 }
 $r.cerebro_segundos = [math]::Round($relojCarga.Elapsed.TotalSeconds, 1)
