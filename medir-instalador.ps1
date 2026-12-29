@@ -203,6 +203,7 @@ $medicion = [ordered]@{
     arbol = @()
     fotos = @()
     carteles = @()
+    fase = @{ archivo = ""; lineas = 0; pasos = @(); retrocesos = @(); bajando_despues_de_armando = $false }
     se_minimiza = $false
     se_minimiza_por_posicion = $false
     rect_minimizada = ""
@@ -337,5 +338,26 @@ while (-not $p.HasExited -and $reloj.Elapsed.TotalSeconds -lt $Segundos) {
 $medicion.termino = $p.HasExited
 if ($p.HasExited) { $medicion.codigo_salida = $p.ExitCode }
 $medicion.segundos_totales = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+
+# El texto de la pantalla no puede retroceder: se lee el registro del instalador y se
+# revisa el orden de los "Paso N de 5" y que no vuelva a decir "bajando" despues de "armando".
+$logInst = Join-Path $env:LOCALAPPDATA "Aurora\instalacion.log"
+$medicion.fase.archivo = $logInst
+if (Test-Path $logInst) {
+    $lineasLog = @(Get-Content $logInst -ErrorAction SilentlyContinue)
+    $medicion.fase.lineas = $lineasLog.Count
+    $pasoMax = 0
+    $yaArmando = $false
+    foreach ($l in $lineasLog) {
+        if ($l -match "pantalla:\s*Paso (\d) de (\d)") {
+            $n = [int]$matches[1]
+            $medicion.fase.pasos += [pscustomobject]@{ paso = $n; linea = $l }
+            if ($n -lt $pasoMax) { $medicion.fase.retrocesos += $l }
+            if ($n -gt $pasoMax) { $pasoMax = $n }
+            if ($l -match "armando") { $yaArmando = $true }
+            elseif ($yaArmando -and $l -match "bajando") { $medicion.fase.bajando_despues_de_armando = $true }
+        }
+    }
+}
 
 $medicion | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
