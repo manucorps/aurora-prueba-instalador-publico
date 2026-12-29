@@ -148,6 +148,35 @@ function Foto($h, $ruta) {
     } catch { return $false }
 }
 
+function Carteles($raiz) {
+    # Carteles de Windows (MessageBox y compania) del instalador y sus hijos. En el runner
+    # no hay nadie que los cierre: si el instalador se detiene a preguntar algo, la corrida
+    # se queda esperando para siempre y sin esto no se sabe por que (29 dic 2026).
+    $pids = New-Object System.Collections.ArrayList
+    [void]$pids.Add($raiz)
+    try {
+        $todos = Get-CimInstance Win32_Process -ErrorAction Stop | Select-Object ProcessId, ParentProcessId
+        $cambio = $true
+        while ($cambio) {
+            $cambio = $false
+            foreach ($pr in $todos) {
+                if ($pids -contains [int]$pr.ParentProcessId -and -not ($pids -contains [int]$pr.ProcessId)) {
+                    [void]$pids.Add([int]$pr.ProcessId); $cambio = $true
+                }
+            }
+        }
+    } catch { }
+    $lista = New-Object System.Collections.ArrayList
+    $cb = [Win.Api+EnumProc] {
+        param($h, $l)
+        $i = Info-Ventana $h
+        if (($pids -contains $i.ProcesoId) -and $i.Visible -and $i.Clase -eq "#32770") { [void]$lista.Add($i) }
+        return $true
+    }
+    [Win.Api]::EnumWindows($cb, [IntPtr]::Zero) | Out-Null
+    return @($lista)
+}
+
 function Latencia($h) {
     $r = [IntPtr]::Zero
     $t0 = [Diagnostics.Stopwatch]::StartNew()
@@ -169,6 +198,7 @@ $medicion = [ordered]@{
     latencias_ms = @()
     arbol = @()
     fotos = @()
+    carteles = @()
     se_minimiza = $false
     se_restaura = $false
     termino = $false
@@ -236,8 +266,27 @@ if ($ventana) {
     $medicion.se_restaura = (-not [Win.Api]::IsIconic($ventana.H))
 }
 
-# Se espera a que termine sola, con tope.
-while (-not $p.HasExited -and $reloj.Elapsed.TotalSeconds -lt $Segundos) { Start-Sleep -Milliseconds 500 }
+# Se espera a que termine sola, con tope. Mientras espera, vigila si aparecio un cartel:
+# un cartel abierto en el runner es una corrida que no termina nunca.
+$ultimoChequeo = 0
+while (-not $p.HasExited -and $reloj.Elapsed.TotalSeconds -lt $Segundos) {
+    $ahora = [Environment]::TickCount
+    if (($ahora - $ultimoChequeo) -gt 2000) {
+        $ultimoChequeo = $ahora
+        $car = @(Carteles $p.Id)
+        foreach ($c in $car) {
+            $ya = $false
+            foreach ($v in $medicion.carteles) { if ($v.titulo -eq $c.Titulo) { $ya = $true } }
+            if (-not $ya) {
+                $seg = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+                $medicion.carteles += [pscustomobject]@{ a_los_s = $seg; titulo = $c.Titulo; proceso = $c.Proceso }
+                $foto = Join-Path (Split-Path -Parent $Salida) ("cartel-" + [int]$seg + "s.png")
+                Foto $c.H $foto | Out-Null
+            }
+        }
+    }
+    Start-Sleep -Milliseconds 500
+}
 $medicion.termino = $p.HasExited
 if ($p.HasExited) { $medicion.codigo_salida = $p.ExitCode }
 $medicion.segundos_totales = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
