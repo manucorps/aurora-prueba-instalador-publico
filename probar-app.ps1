@@ -693,6 +693,17 @@ foreach ($mod in @("ultron.server.ultron_brain", "ultron.server.app", "ultron.sp
     $partes[$mod] = [math]::Round($s, 1)
 }
 $r.partes = $partes
+# Que importacion pesa de verdad: python lo dice con -X importtime (microsegundos
+# acumulados por modulo). Se guardan las 15 mas lentas.
+try {
+    Push-Location $src
+    $imp = & $py -X importtime -c "import ultron.server.app" 2>&1 | Out-String
+    Pop-Location
+    $r.importtime = @($imp -split "`n" | ForEach-Object {
+            $m = [regex]::Match($_, '^import time:\s+(\d+)\s+\|\s+(\d+)\s+\|\s+(.+)$')
+            if ($m.Success) { [pscustomobject]@{ us = [int]$m.Groups[2].Value; mod = $m.Groups[3].Value.Trim() } }
+        } | Sort-Object us -Descending | Select-Object -First 15)
+} catch { $r.importtime = @() }
 $r.tiempos = @{ python = [math]::Round($t0,1); servidor = [math]::Round($t1,1); whisper = [math]::Round($t2,1); audio = [math]::Round($t3,1) }
 Anotar "el servidor importa en 12 s o menos" ($r.tiempos.servidor -le 12) ("python " + $r.tiempos.python + " s | servidor " + $r.tiempos.servidor + " s | whisper " + $r.tiempos.whisper + " s | audio " + $r.tiempos.audio + " s")
 
