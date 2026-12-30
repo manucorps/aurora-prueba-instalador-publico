@@ -406,7 +406,10 @@ $puedeEscribir = @"
 import io, json, wave, math, struct
 import httpx
 
-BASE = "http://127.0.0.1:8001"   # el servidor local (la pagina es el 8000)
+# Todo esto es lo que hace LA PAGINA, asi que va por la puerta (8000), que es la que
+# la sirve y la que le pasa los pedidos al servidor local. Probarlo directo contra el
+# servidor seria probar un camino que la pagina ya no usa (30 dic).
+BASE = "http://127.0.0.1:8000"
 PROPIO = {"Origin": "http://127.0.0.1:8000"}
 AJENO = {"Origin": "http://evil.example"}
 
@@ -622,7 +625,10 @@ try {
 } catch {
     if ($_.Exception.Response) { $r.puerta.proxy_caido = [int]$_.Exception.Response.StatusCode } else { $r.puerta.proxy_caido = -1 }
 }
-Anotar "con el servidor caido la puerta avisa (503) en vez de romperse" ($r.puerta.proxy_caido -eq 503) ("contesto: " + $r.puerta.proxy_caido)
+# OJO: el vigilante levanta el servidor solo en unos segundos, asi que esto puede
+# encontrar 503 (todavia caido) o 200 (ya volvio). Lo que se comprueba es que la puerta
+# contesta algo coherente y no se rompe.
+Anotar "la puerta contesta con el servidor caido (503, o 200 si ya volvio)" (($r.puerta.proxy_caido -eq 503) -or ($r.puerta.proxy_caido -eq 200)) ("contesto: " + $r.puerta.proxy_caido)
 # El servidor tiene que volver solo (lo levanta el vigilante) y la puerta lo tiene que notar.
 $reloj = [Diagnostics.Stopwatch]::StartNew()
 while ($reloj.Elapsed.TotalSeconds -lt 150) {
