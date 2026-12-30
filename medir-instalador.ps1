@@ -216,6 +216,10 @@ if (Test-Path $ou) {
             $ultron['charla_ok'] = (([string]$r.text).Length -gt 3)
         } catch { $ultron['charla_error'] = $_.Exception.Message }
         try {
+            $br = Invoke-RestMethod -Uri "$base/v1/ultron/brain" -TimeoutSec 30
+            $ultron['cerebro'] = ($br | ConvertTo-Json -Depth 3 -Compress)
+        } catch { $ultron['cerebro_error'] = $_.Exception.Message }
+        try {
             $antes = @(Get-Process notepad -ErrorAction SilentlyContinue).Count
             $cuerpo2 = '{"messages":[{"role":"user","content":"Abre el Bloc de notas."}]}'
             $r2 = Invoke-RestMethod -Uri "$base/v1/ultron/reply" -Method Post -ContentType "application/json" -Body $cuerpo2 -TimeoutSec 300
@@ -227,10 +231,10 @@ if (Test-Path $ou) {
     $cfg = Join-Path $env:USERPROFILE ".openjarvis"
     foreach ($nombre in @("desktop.log", "desktop-services.log")) {
         $f = Join-Path $cfg $nombre
-        if (Test-Path $f) { $ultron[$nombre] = @(Get-Content $f -Tail 60 -ErrorAction SilentlyContinue) }
+        if (Test-Path $f) { $ultron[$nombre] = @(Get-Content $f -Tail 200 -ErrorAction SilentlyContinue) }
     }
     $log = Join-Path $ou "instalacion.log"
-    if (Test-Path $log) { $ultron['log'] = @(Get-Content $log -Tail 120 -ErrorAction SilentlyContinue) }
+    if (Test-Path $log) { $ultron['log'] = @(Get-Content $log -Tail 400 -ErrorAction SilentlyContinue) }
     $medicion['ultron'] = $ultron
 }
 
