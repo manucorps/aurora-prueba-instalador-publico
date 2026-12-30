@@ -619,6 +619,19 @@ try {
     $r.puerta.dice = $resp.Content.Substring(0, [Math]::Min(200, $resp.Content.Length))
 } catch { $r.puerta.detalle = "chat con el servidor caido: " + $_.Exception.Message }
 Anotar "la pagina conversa con el servidor local caido" $r.puerta.conversa_caido $r.puerta.dice
+# La PRIMERA llamada de la pagina al abrir es /v1/ultron/health, y el 30 dic tumbo la
+# ventana de Manu en el primer arranque: llego sin ollama/omniroute/mic y el frontend
+# leyo .status de undefined. Aca se comprueba, con el servidor caido, que la puerta
+# contesta esa llamada completa (200 y las tres piezas), o sea que la ventana abre.
+$r.estadoInicial = @{ ok = $false; detalle = "" }
+try {
+    $eh = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/health" -TimeoutSec 15 -ErrorAction Stop
+    $ej = $eh.Content | ConvertFrom-Json
+    $tiene = ($null -ne $ej.ollama) -and ($null -ne $ej.ollama.status) -and ($null -ne $ej.omniroute) -and ($null -ne $ej.omniroute.status) -and ($null -ne $ej.mic) -and ($null -ne $ej.mic.status)
+    $r.estadoInicial.ok = ($eh.StatusCode -eq 200) -and $tiene
+    $r.estadoInicial.detalle = "estado " + $eh.StatusCode + " | mode: " + $ej.mode + " | ollama: " + $ej.ollama.status + " | omniroute: " + $ej.omniroute.status + " | mic: " + $ej.mic.status
+} catch { $r.estadoInicial.detalle = "no contesto: " + $_.Exception.Message }
+Anotar "la primera llamada de la pagina (estado) contesta completa sin el servidor" $r.estadoInicial.ok $r.estadoInicial.detalle
 try {
     $rp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/history?limit=1" -TimeoutSec 10 -ErrorAction Stop
     $r.puerta.proxy_caido = $rp.StatusCode
