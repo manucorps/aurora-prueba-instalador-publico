@@ -615,5 +615,20 @@ $umbralOk = $salidaFreno -match "UMBRAL_LIBRE_MB=600"
 Anotar "el freno de memoria cierra cuando hay apuro" $apuroOk $salidaFreno.Trim()
 Anotar "sin apuro no cierra nada y el umbral es 600 MB" ($normalOk -and $umbralOk) $salidaFreno.Trim()
 
+# ---------------------------------------------------------------- 13) el registro de la app
+# Lo ultimo de desktop.log queda en el JSON: ahi estan las lineas de memoria cada 10 s y
+# la traza de cualquier error del servidor. Es la evidencia para saber que paso.
+$r.desktopLog = @()
+$logApp = Join-Path $Base "desktop.log"
+if (Test-Path $logApp) {
+    try {
+        $r.desktopLog = @(Get-Content $logApp -Tail 120 -ErrorAction Stop)
+    } catch {
+        $r.desktopLog = @("no pude leer desktop.log: " + $_.Exception.Message)
+    }
+}
+$lineasMemoria = @($r.desktopLog | Select-String "memoria: Aurora").Count
+Anotar "el registro de memoria deja lineas cada 10 s" ($lineasMemoria -gt 0) ("lineas de memoria en desktop.log: " + $lineasMemoria)
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
