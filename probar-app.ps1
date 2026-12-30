@@ -619,7 +619,9 @@ Anotar "sin apuro no cierra nada y el umbral es 600 MB" ($normalOk -and $umbralO
 # Lo ultimo de desktop.log queda en el JSON: ahi estan las lineas de memoria cada 10 s y
 # la traza de cualquier error del servidor. Es la evidencia para saber que paso.
 $r.desktopLog = @()
-$logApp = Join-Path $Base "desktop.log"
+# El registro de la app vive en la carpeta de configuracion (~/.openjarvis), no en $Base.
+$logApp = Join-Path $env:USERPROFILE ".openjarvis\desktop.log"
+if (-not (Test-Path $logApp)) { $logApp = Join-Path $Base "desktop.log" }
 if (Test-Path $logApp) {
     try {
         $r.desktopLog = @(Get-Content $logApp -Tail 120 -ErrorAction Stop)
