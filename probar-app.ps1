@@ -1,4 +1,4 @@
-# Prueba la APP de Aurora en un Windows de verdad: que arranque, que quede viva, que tenga
+﻿# Prueba la APP de Aurora en un Windows de verdad: que arranque, que quede viva, que tenga
 # ventana, que cargue el cerebro local y que haga ordenes reales por el mismo camino que usa
 # la app (ultron.aurora_ordenes.probar). Todo queda en un JSON y en capturas.
 #
@@ -276,7 +276,7 @@ try {
         Where-Object { $pidsApp -contains [int]$_.OwningProcess } | ForEach-Object { [int]$_.LocalPort })
     $r.servidor.puertos_abiertos = $abiertos
     if (-not $puerto -and $abiertos.Count -gt 0) { $puerto = $abiertos[0] }
-if (-not $puerto) { $puerto = 8000 }   # la app usa siempre 127.0.0.1:8000; si no se pudo leer, se prueba ese
+if (-not $puerto) { $puerto = 8001 }   # desde el 30 dic el SERVIDOR vive en el 8001; el 8000 es la puerta (la pagina)
 } catch { }
 $r.servidor.puerto = $puerto
 Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiertos por la app: " + (($r.servidor.puertos_abiertos) -join ","))
@@ -406,7 +406,7 @@ $puedeEscribir = @"
 import io, json, wave, math, struct
 import httpx
 
-BASE = "http://127.0.0.1:8000"
+BASE = "http://127.0.0.1:8001"   # el servidor local (la pagina es el 8000)
 PROPIO = {"Origin": "http://127.0.0.1:8000"}
 AJENO = {"Origin": "http://evil.example"}
 
@@ -501,7 +501,7 @@ $memoria = @"
 import io, math, struct, time, wave
 import httpx, psutil
 
-BASE = "http://127.0.0.1:8000"
+BASE = "http://127.0.0.1:8001"   # el servidor local (la pagina es el 8000)
 PROPIO = {"Origin": "http://127.0.0.1:8000"}
 
 def wav(seg=1.8, sr=16000, hz=440.0):
@@ -575,7 +575,7 @@ Anotar "al sistema le quedan 800 MB o mas" (($libreTras -gt 800)) ("libre tras l
 # vigilante que lo levanta solo. Aca se mata el servidor a proposito y se mira si
 # vuelve y si la pagina puede hablarle otra vez.
 $r.servidorVuelve = @{ matado = $false; volvio = $false; segundos = -1; error = "" }
-$con = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+$con = Get-NetTCPConnection -LocalPort $puerto -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($con) {
     try {
         Stop-Process -Id $con.OwningProcess -Force -ErrorAction Stop
@@ -584,14 +584,14 @@ if ($con) {
         $r.servidorVuelve.error = "no pude matarlo: " + $_.Exception.Message
     }
 } else {
-    $r.servidorVuelve.error = "no habia nada escuchando en 8000"
+    $r.servidorVuelve.error = "no habia nada escuchando en " + $puerto
 }
 if ($r.servidorVuelve.matado) {
     $reloj = [Diagnostics.Stopwatch]::StartNew()
     while ($reloj.Elapsed.TotalSeconds -lt 120) {
         Start-Sleep -Seconds 3
         try {
-            $ok = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/voice" -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 10 -ErrorAction Stop
+            $ok = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/v1/ultron/voice") -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 10 -ErrorAction Stop
             if ($ok.StatusCode -eq 200) {
                 $r.servidorVuelve.volvio = $true
                 $r.servidorVuelve.segundos = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
@@ -601,6 +601,38 @@ if ($r.servidorVuelve.matado) {
     }
 }
 Anotar "el servidor se levanta solo si se cae" ($r.servidorVuelve.volvio) ("matado: " + $r.servidorVuelve.matado + " volvio en " + $r.servidorVuelve.segundos + " s " + $r.servidorVuelve.error)
+
+# ------------------------------------------------ 11b) la pagina no depende del servidor
+# Manu, 30 dic: "no quiero que caiga la pagina". Se mata el servidor y la pagina (que la
+# sirve la puerta, en el 8000) tiene que seguir contestando; cuando el servidor vuelve,
+# lo que solo el sabe hacer (las ordenes) tiene que andar sin reiniciar la app.
+$r.puerta = @{ conversa_caido = $false; dice = ""; proxy_caido = -1; proxy_vuelve = -1; detalle = "" }
+$con2 = Get-NetTCPConnection -LocalPort $puerto -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($con2) { Stop-Process -Id $con2.OwningProcess -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2 }
+try {
+    $cuerpoChat = '{"model":"aurora","messages":[{"role":"user","content":"hola, estas ahi?"}]}'
+    $resp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/chat/completions" -Method POST -Body $cuerpoChat -ContentType "application/json" -TimeoutSec 90 -ErrorAction Stop
+    $r.puerta.conversa_caido = ($resp.StatusCode -eq 200 -and $resp.Content.Length -gt 0)
+    $r.puerta.dice = $resp.Content.Substring(0, [Math]::Min(200, $resp.Content.Length))
+} catch { $r.puerta.detalle = "chat con el servidor caido: " + $_.Exception.Message }
+Anotar "la pagina conversa con el servidor local caido" $r.puerta.conversa_caido $r.puerta.dice
+try {
+    $rp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/history?limit=1" -TimeoutSec 10 -ErrorAction Stop
+    $r.puerta.proxy_caido = $rp.StatusCode
+} catch {
+    if ($_.Exception.Response) { $r.puerta.proxy_caido = [int]$_.Exception.Response.StatusCode } else { $r.puerta.proxy_caido = -1 }
+}
+Anotar "con el servidor caido la puerta avisa (503) en vez de romperse" ($r.puerta.proxy_caido -eq 503) ("contesto: " + $r.puerta.proxy_caido)
+# El servidor tiene que volver solo (lo levanta el vigilante) y la puerta lo tiene que notar.
+$reloj = [Diagnostics.Stopwatch]::StartNew()
+while ($reloj.Elapsed.TotalSeconds -lt 150) {
+    Start-Sleep -Seconds 3
+    try {
+        $rp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/history?limit=1" -TimeoutSec 8 -ErrorAction Stop
+        if ($rp.StatusCode -eq 200) { $r.puerta.proxy_vuelve = [math]::Round($reloj.Elapsed.TotalSeconds, 1); break }
+    } catch { }
+}
+Anotar "cuando el servidor vuelve, la puerta lo pasa sin reiniciar la app" ($r.puerta.proxy_vuelve -gt 0) ("a los " + $r.puerta.proxy_vuelve + " s")
 
 # ---------------------------------------------------------------- 12) freno de mano de memoria
 # Se prueba la decision sola, sin esperar a que la maquina se quede sin memoria: con
@@ -666,6 +698,15 @@ function MedirArranque($etiqueta) {
             $r1 = Invoke-WebRequest -Uri "http://127.0.0.1:8000/ultron" -TimeoutSec 5 -ErrorAction Stop
             if ($r1.StatusCode -eq 200 -and $r1.Content.Length -gt 200) {
                 $seg = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+                # Tiempo hasta poder CONVERSAR: la puerta (8000) contesta el chat sin
+                # esperar al servidor local. Es el numero que pidio Manu el 30 dic.
+                try {
+                    $cuerpoChat = '{"model":"aurora","messages":[{"role":"user","content":"hola"}]}'
+                    $rc = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/chat/completions" -Method POST -Body $cuerpoChat -ContentType "application/json" -TimeoutSec 60 -ErrorAction Stop
+                    if ($rc.StatusCode -eq 200 -and $rc.Content.Length -gt 0) {
+                        $script:charlaSegundos = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+                    }
+                } catch { }
                 break
             }
         } catch { }
@@ -714,7 +755,7 @@ import io, json, math, os, statistics, struct, sys, time, wave
 import httpx, psutil
 
 APP_SRC = sys.argv[1]
-BASE = "http://127.0.0.1:8000"
+BASE = "http://127.0.0.1:8001"   # el servidor local (la pagina es el 8000)
 PROPIO = {"Origin": BASE}
 os.chdir(APP_SRC)
 sys.path.insert(0, APP_SRC)
@@ -836,6 +877,7 @@ Anotar "rendimiento medido" ($null -ne $r.rendimiento) "ver bloque rendimiento"
 $arranques = @()
 for ($i = 0; $i -lt 3; $i++) { $arranques += (MedirArranque ("arranque" + $i)) }
 $r.arranques = $arranques
+$r.charla_segundos = if ($null -ne $script:charlaSegundos) { $script:charlaSegundos } else { -1 }
 $buenos = @($arranques | Where-Object { $_ -gt 0 })
 $medArranque = if ($buenos.Count) { [math]::Round(($buenos | Sort-Object)[[int][math]::Floor($buenos.Count / 2)], 1) } else { -1 }
 Anotar "arranques medidos (3 veces)" ($buenos.Count -ge 2) ("valores: " + ($arranques -join ", ") + " s | mediana: " + $medArranque + " s")
@@ -843,14 +885,14 @@ Anotar "arranques medidos (3 veces)" ($buenos.Count -ge 2) ("valores: " + ($arra
 # ---------------------------------------------------------------- 18) caida del servidor x3
 $vueltas = @()
 for ($i = 0; $i -lt 3; $i++) {
-    $c = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+    $c = Get-NetTCPConnection -LocalPort $puerto -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $c) { continue }
     Stop-Process -Id $c.OwningProcess -Force -ErrorAction SilentlyContinue
     $reloj = [Diagnostics.Stopwatch]::StartNew()
     while ($reloj.Elapsed.TotalSeconds -lt 120) {
         Start-Sleep -Seconds 2
         try {
-            $ok = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/voice" -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 8 -ErrorAction Stop
+            $ok = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/v1/ultron/voice") -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 8 -ErrorAction Stop
             if ($ok.StatusCode -eq 200) { $vueltas += [math]::Round($reloj.Elapsed.TotalSeconds, 1); break }
         } catch { }
     }
