@@ -1,330 +1,334 @@
-﻿[00:55:24] ===== instalador liviano: empieza =====
-[00:55:25] >>> PASO 1: Python (empieza)
-[00:55:25] espacio libre en el disco: 28245 MB
-[00:55:25] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora.
-[00:55:25] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora.
-[00:55:25] bajando Python portable (astral 3.11.18, con tkinter y pip)
-[00:55:25] pantalla: Python (0 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (0.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (1.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (2.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (3.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (4.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (5.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (6.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (7.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (8.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (9.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (10.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.3 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.4 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.5 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.6 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.7 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.8 de 24.3 MB) | 
-[00:55:25] pantalla: Python (11.9 de 24.3 MB) | 
-[00:55:25] pantalla: Python (12 de 24.3 MB) | 
-[00:55:25] pantalla: Python (12.1 de 24.3 MB) | 
-[00:55:25] pantalla: Python (12.2 de 24.3 MB) | 
-[00:55:25] pantalla: Python (12.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (12.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (12.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (12.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (12.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (12.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (12.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (13.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (14.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (15.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (16.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (17.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (18.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (19.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (20.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (21.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (22.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.3 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.4 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.5 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.6 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.7 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.8 de 24.3 MB) | 
-[00:55:26] pantalla: Python (23.9 de 24.3 MB) | 
-[00:55:26] pantalla: Python (24 de 24.3 MB) | 
-[00:55:26] pantalla: Python (24.1 de 24.3 MB) | 
-[00:55:26] pantalla: Python (24.2 de 24.3 MB) | 
-[00:55:26] pantalla: Python (24.3 de 24.3 MB) | 
-[00:55:26] Python bajado (24.3 MB de 24.3). sha256: 6d08094757f2f7a0dc7bd6f64bdbd4cab2210c4ba203344cd496b1d506c0379e
-[00:55:26] el sha256 coincide.
-[00:55:26] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco.
-[00:55:26] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco.
-[00:55:26] python.tar.gz: vino completo (6 piezas revisadas)
-[00:55:31] aurora.pth (codificacion del sistema): C:\Users\runneradmin\AppData\Local\Aurora\app\src
-[00:55:31] sitecustomize.py: C:\Users\runneradmin\AppData\Local\Aurora\app\src
-[00:55:31] aurora.pth: C:\Users\runneradmin\AppData\Local\Aurora\app\src
-[00:55:31] <<< PASO 1: Python (termino)
-[00:55:31] >>> PASO 2: pip (empieza)
-[00:55:31] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta.
-[00:55:31] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta.
-[00:55:32] pip --version dice: pip 26.3.1 from C:\Users\runneradmin\AppData\Local\Aurora\Lib\site-packages\pip (python 3.11)
-[00:55:32] <<< PASO 2: pip (termino)
-[00:55:32] >>> PASO 3: paquetes (empieza)
-[00:55:32] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos.
-[00:55:32] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos.
-[00:55:32] pantalla: Paso 3 de 5: bajando las piezas | Llevo 0 min 0 s. Ya vinieron 0 de 152 piezas.
-[00:55:57] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando.
-[00:55:57] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando.
-[00:55:59] pantalla: Paso 3 de 5: armando | Llevo 0 min 26 s armando las piezas.
-[00:56:01] pantalla: Paso 3 de 5: armando | Llevo 0 min 28 s armando las piezas.
-[00:56:03] pantalla: Paso 3 de 5: armando | Llevo 0 min 30 s armando las piezas.
-[00:56:05] pantalla: Paso 3 de 5: armando | Llevo 0 min 32 s armando las piezas.
-[00:56:07] pantalla: Paso 3 de 5: armando | Llevo 0 min 34 s armando las piezas.
-[00:56:09] pantalla: Paso 3 de 5: armando | Llevo 0 min 37 s armando las piezas.
-[00:56:11] pantalla: Paso 3 de 5: armando | Llevo 0 min 39 s armando las piezas.
-[00:56:14] pantalla: Paso 3 de 5: armando | Llevo 0 min 41 s armando las piezas.
-[00:56:16] pantalla: Paso 3 de 5: armando | Llevo 0 min 43 s armando las piezas.
-[00:56:18] pantalla: Paso 3 de 5: armando | Llevo 0 min 45 s armando las piezas.
-[00:56:20] pantalla: Paso 3 de 5: armando | Llevo 0 min 47 s armando las piezas.
-[00:56:22] pantalla: Paso 3 de 5: armando | Llevo 0 min 49 s armando las piezas.
-[00:56:24] pantalla: Paso 3 de 5: armando | Llevo 0 min 51 s armando las piezas.
-[00:56:26] pantalla: Paso 3 de 5: armando | Llevo 0 min 53 s armando las piezas.
-[00:56:28] pantalla: Paso 3 de 5: armando | Llevo 0 min 55 s armando las piezas.
-[00:56:30] pantalla: Paso 3 de 5: armando | Llevo 0 min 57 s armando las piezas.
-[00:56:32] pantalla: Paso 3 de 5: armando | Llevo 1 min 0 s armando las piezas.
-[00:56:34] pantalla: Paso 3 de 5: armando | Llevo 1 min 2 s armando las piezas.
-[00:56:36] pantalla: Paso 3 de 5: armando | Llevo 1 min 4 s armando las piezas.
-[00:56:39] pantalla: Paso 3 de 5: armando | Llevo 1 min 6 s armando las piezas.
-[00:56:41] pantalla: Paso 3 de 5: armando | Llevo 1 min 8 s armando las piezas.
-[00:56:43] pantalla: Paso 3 de 5: armando | Llevo 1 min 10 s armando las piezas.
-[00:56:45] pantalla: Paso 3 de 5: armando | Llevo 1 min 12 s armando las piezas.
-[00:56:47] pantalla: Paso 3 de 5: armando | Llevo 1 min 14 s armando las piezas.
-[00:56:49] pantalla: Paso 3 de 5: armando | Llevo 1 min 16 s armando las piezas.
-[00:56:51] pantalla: Paso 3 de 5: armando | Llevo 1 min 18 s armando las piezas.
-[00:56:53] pantalla: Paso 3 de 5: armando | Llevo 1 min 20 s armando las piezas.
-[00:56:55] pantalla: Paso 3 de 5: armando | Llevo 1 min 22 s armando las piezas.
-[00:56:57] pantalla: Paso 3 de 5: armando | Llevo 1 min 24 s armando las piezas.
-[00:56:59] pantalla: Paso 3 de 5: armando | Llevo 1 min 27 s armando las piezas.
-[00:57:01] pantalla: Paso 3 de 5: armando | Llevo 1 min 29 s armando las piezas.
-[00:57:03] pantalla: Paso 3 de 5: armando | Llevo 1 min 31 s armando las piezas.
-[00:57:06] pantalla: Paso 3 de 5: armando | Llevo 1 min 33 s armando las piezas.
-[00:57:08] pantalla: Paso 3 de 5: armando | Llevo 1 min 35 s armando las piezas.
-[00:57:10] pantalla: Paso 3 de 5: armando | Llevo 1 min 37 s armando las piezas.
-[00:57:12] pantalla: Paso 3 de 5: armando | Llevo 1 min 39 s armando las piezas.
-[00:57:14] pantalla: Paso 3 de 5: armando | Llevo 1 min 41 s armando las piezas.
-[00:57:16] pantalla: Paso 3 de 5: armando | Llevo 1 min 43 s armando las piezas.
-[00:57:18] pantalla: Paso 3 de 5: armando | Llevo 1 min 45 s armando las piezas.
-[00:57:20] pantalla: Paso 3 de 5: armando | Llevo 1 min 47 s armando las piezas.
-[00:57:22] pantalla: Paso 3 de 5: armando | Llevo 1 min 49 s armando las piezas.
-[00:57:24] pantalla: Paso 3 de 5: armando | Llevo 1 min 51 s armando las piezas.
-[00:57:26] pantalla: Paso 3 de 5: armando | Llevo 1 min 54 s armando las piezas.
-[00:57:28] pantalla: Paso 3 de 5: armando | Llevo 1 min 56 s armando las piezas.
-[00:57:30] pantalla: Paso 3 de 5: armando | Llevo 1 min 58 s armando las piezas.
-[00:57:33] pantalla: Paso 3 de 5: armando | Llevo 2 min 0 s armando las piezas.
-[00:57:35] pantalla: Paso 3 de 5: armando | Llevo 2 min 2 s armando las piezas.
-[00:57:37] pantalla: Paso 3 de 5: armando | Llevo 2 min 4 s armando las piezas.
-[00:57:39] pantalla: Paso 3 de 5: armando | Llevo 2 min 6 s armando las piezas.
-[00:57:41] pantalla: Paso 3 de 5: armando | Llevo 2 min 8 s armando las piezas.
-[00:57:43] pantalla: Paso 3 de 5: armando | Llevo 2 min 10 s armando las piezas.
-[00:57:45] pantalla: Paso 3 de 5: armando | Llevo 2 min 12 s armando las piezas.
-[00:57:47] pantalla: Paso 3 de 5: armando | Llevo 2 min 14 s armando las piezas.
-[00:57:49] pantalla: Paso 3 de 5: armando | Llevo 2 min 16 s armando las piezas.
-[00:57:51] pantalla: Paso 3 de 5: armando | Llevo 2 min 18 s armando las piezas.
-[00:57:53] pantalla: Paso 3 de 5: armando | Llevo 2 min 21 s armando las piezas.
-[00:57:55] pantalla: Paso 3 de 5: armando | Llevo 2 min 23 s armando las piezas.
+﻿[01:06:41] ===== instalador liviano: empieza =====
+[01:06:41] >>> PASO 1: Python (empieza)
+[01:06:41] espacio libre en el disco: 28265 MB
+[01:06:41] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora.
+[01:06:41] pantalla: Paso 1 de 5: bajando el programa base (25 MB) | Es el motor que hace andar a Aurora.
+[01:06:42] bajando Python portable (astral 3.11.18, con tkinter y pip)
+[01:06:42] pantalla: Python (0 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (0.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (1.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (2.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (3.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (4.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (5.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (6.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (7.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (8.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (9.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (10.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (11.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (12.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (13.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (14.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (15.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (16.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (17.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (18.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (19.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (20.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (21.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (22.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.3 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.4 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.5 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.6 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.7 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.8 de 24.3 MB) | 
+[01:06:42] pantalla: Python (23.9 de 24.3 MB) | 
+[01:06:42] pantalla: Python (24 de 24.3 MB) | 
+[01:06:42] pantalla: Python (24.1 de 24.3 MB) | 
+[01:06:42] pantalla: Python (24.2 de 24.3 MB) | 
+[01:06:42] pantalla: Python (24.3 de 24.3 MB) | 
+[01:06:43] Python bajado (24.3 MB de 24.3). sha256: 6d08094757f2f7a0dc7bd6f64bdbd4cab2210c4ba203344cd496b1d506c0379e
+[01:06:43] el sha256 coincide.
+[01:06:43] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco.
+[01:06:43] pantalla: Paso 1 de 5: descomprimiendo el programa base | Son 4000 archivos. Tarda un poco.
+[01:06:43] python.tar.gz: vino completo (6 piezas revisadas)
+[01:06:49] aurora.pth (codificacion del sistema): C:\Users\runneradmin\AppData\Local\Aurora\app\src
+[01:06:49] sitecustomize.py: C:\Users\runneradmin\AppData\Local\Aurora\app\src
+[01:06:49] aurora.pth: C:\Users\runneradmin\AppData\Local\Aurora\app\src
+[01:06:49] <<< PASO 1: Python (termino)
+[01:06:49] >>> PASO 2: pip (empieza)
+[01:06:49] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta.
+[01:06:49] pantalla: Paso 2 de 5: preparando el que baja las piezas | Es el que trae lo que falta.
+[01:06:50] pip --version dice: pip 26.3.1 from C:\Users\runneradmin\AppData\Local\Aurora\Lib\site-packages\pip (python 3.11)
+[01:06:50] <<< PASO 2: pip (termino)
+[01:06:50] >>> PASO 3: paquetes (empieza)
+[01:06:50] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos.
+[01:06:50] pantalla: Paso 3 de 5: bajando los paquetes (439 MB) | Son 152 piezas. Tarda unos minutos.
+[01:06:50] pantalla: Paso 3 de 5: bajando las piezas | Llevo 0 min 0 s. Ya vinieron 0 de 152 piezas.
+[01:07:14] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando.
+[01:07:14] pantalla: Paso 3 de 5: armando | Ya bajé todo. Estoy armando.
+[01:07:15] pantalla: Paso 3 de 5: armando | Llevo 0 min 24 s armando las piezas.
+[01:07:17] pantalla: Paso 3 de 5: armando | Llevo 0 min 27 s armando las piezas.
+[01:07:19] pantalla: Paso 3 de 5: armando | Llevo 0 min 29 s armando las piezas.
+[01:07:22] pantalla: Paso 3 de 5: armando | Llevo 0 min 31 s armando las piezas.
+[01:07:24] pantalla: Paso 3 de 5: armando | Llevo 0 min 33 s armando las piezas.
+[01:07:26] pantalla: Paso 3 de 5: armando | Llevo 0 min 35 s armando las piezas.
+[01:07:28] pantalla: Paso 3 de 5: armando | Llevo 0 min 37 s armando las piezas.
+[01:07:30] pantalla: Paso 3 de 5: armando | Llevo 0 min 39 s armando las piezas.
+[01:07:32] pantalla: Paso 3 de 5: armando | Llevo 0 min 41 s armando las piezas.
+[01:07:34] pantalla: Paso 3 de 5: armando | Llevo 0 min 43 s armando las piezas.
+[01:07:36] pantalla: Paso 3 de 5: armando | Llevo 0 min 45 s armando las piezas.
+[01:07:38] pantalla: Paso 3 de 5: armando | Llevo 0 min 47 s armando las piezas.
+[01:07:40] pantalla: Paso 3 de 5: armando | Llevo 0 min 49 s armando las piezas.
+[01:07:42] pantalla: Paso 3 de 5: armando | Llevo 0 min 52 s armando las piezas.
+[01:07:44] pantalla: Paso 3 de 5: armando | Llevo 0 min 54 s armando las piezas.
+[01:07:47] pantalla: Paso 3 de 5: armando | Llevo 0 min 56 s armando las piezas.
+[01:07:49] pantalla: Paso 3 de 5: armando | Llevo 0 min 58 s armando las piezas.
+[01:07:51] pantalla: Paso 3 de 5: armando | Llevo 1 min 0 s armando las piezas.
+[01:07:53] pantalla: Paso 3 de 5: armando | Llevo 1 min 2 s armando las piezas.
+[01:07:55] pantalla: Paso 3 de 5: armando | Llevo 1 min 4 s armando las piezas.
+[01:07:57] pantalla: Paso 3 de 5: armando | Llevo 1 min 6 s armando las piezas.
+[01:07:59] pantalla: Paso 3 de 5: armando | Llevo 1 min 8 s armando las piezas.
+[01:08:01] pantalla: Paso 3 de 5: armando | Llevo 1 min 10 s armando las piezas.
+[01:08:03] pantalla: Paso 3 de 5: armando | Llevo 1 min 12 s armando las piezas.
+[01:08:05] pantalla: Paso 3 de 5: armando | Llevo 1 min 14 s armando las piezas.
+[01:08:07] pantalla: Paso 3 de 5: armando | Llevo 1 min 17 s armando las piezas.
+[01:08:09] pantalla: Paso 3 de 5: armando | Llevo 1 min 19 s armando las piezas.
+[01:08:12] pantalla: Paso 3 de 5: armando | Llevo 1 min 21 s armando las piezas.
+[01:08:14] pantalla: Paso 3 de 5: armando | Llevo 1 min 23 s armando las piezas.
+[01:08:16] pantalla: Paso 3 de 5: armando | Llevo 1 min 25 s armando las piezas.
+[01:08:18] pantalla: Paso 3 de 5: armando | Llevo 1 min 27 s armando las piezas.
+[01:08:20] pantalla: Paso 3 de 5: armando | Llevo 1 min 29 s armando las piezas.
+[01:08:22] pantalla: Paso 3 de 5: armando | Llevo 1 min 31 s armando las piezas.
+[01:08:24] pantalla: Paso 3 de 5: armando | Llevo 1 min 33 s armando las piezas.
+[01:08:26] pantalla: Paso 3 de 5: armando | Llevo 1 min 35 s armando las piezas.
+[01:08:28] pantalla: Paso 3 de 5: armando | Llevo 1 min 37 s armando las piezas.
+[01:08:30] pantalla: Paso 3 de 5: armando | Llevo 1 min 39 s armando las piezas.
+[01:08:32] pantalla: Paso 3 de 5: armando | Llevo 1 min 42 s armando las piezas.
+[01:08:34] pantalla: Paso 3 de 5: armando | Llevo 1 min 44 s armando las piezas.
+[01:08:37] pantalla: Paso 3 de 5: armando | Llevo 1 min 46 s armando las piezas.
+[01:08:39] pantalla: Paso 3 de 5: armando | Llevo 1 min 48 s armando las piezas.
+[01:08:41] pantalla: Paso 3 de 5: armando | Llevo 1 min 50 s armando las piezas.
+[01:08:43] pantalla: Paso 3 de 5: armando | Llevo 1 min 52 s armando las piezas.
+[01:08:45] pantalla: Paso 3 de 5: armando | Llevo 1 min 54 s armando las piezas.
+[01:08:47] pantalla: Paso 3 de 5: armando | Llevo 1 min 56 s armando las piezas.
+[01:08:49] pantalla: Paso 3 de 5: armando | Llevo 1 min 58 s armando las piezas.
+[01:08:51] pantalla: Paso 3 de 5: armando | Llevo 2 min 0 s armando las piezas.
+[01:08:53] pantalla: Paso 3 de 5: armando | Llevo 2 min 2 s armando las piezas.
+[01:08:55] pantalla: Paso 3 de 5: armando | Llevo 2 min 4 s armando las piezas.
+[01:08:57] pantalla: Paso 3 de 5: armando | Llevo 2 min 6 s armando las piezas.
+[01:08:59] pantalla: Paso 3 de 5: armando | Llevo 2 min 9 s armando las piezas.
+[01:09:02] pantalla: Paso 3 de 5: armando | Llevo 2 min 11 s armando las piezas.
+[01:09:04] pantalla: Paso 3 de 5: armando | Llevo 2 min 13 s armando las piezas.
+[01:09:06] pantalla: Paso 3 de 5: armando | Llevo 2 min 15 s armando las piezas.
+[01:09:08] pantalla: Paso 3 de 5: armando | Llevo 2 min 17 s armando las piezas.
+[01:09:10] pantalla: Paso 3 de 5: armando | Llevo 2 min 19 s armando las piezas.
+[01:09:12] pantalla: Paso 3 de 5: armando | Llevo 2 min 21 s armando las piezas.
+[01:09:14] pantalla: Paso 3 de 5: armando | Llevo 2 min 23 s armando las piezas.
+[01:09:16] pantalla: Paso 3 de 5: armando | Llevo 2 min 25 s armando las piezas.
+[01:09:18] pantalla: Paso 3 de 5: armando | Llevo 2 min 27 s armando las piezas.
+[01:09:20] pantalla: Paso 3 de 5: armando | Llevo 2 min 29 s armando las piezas.
 Collecting addict==2.4.0 (from -r C:\Users\runneradmin\AppData\Local\Aurora\app\requisitos-win.txt (line 1))
   Downloading addict-2.4.0-py3-none-any.whl.metadata (1.0 kB)
 Collecting aiohappyeyeballs==2.7.1 (from -r C:\Users\runneradmin\AppData\Local\Aurora\app\requisitos-win.txt (line 2))
@@ -643,13 +647,13 @@ Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
 Downloading av-18.1.1-cp311-abi3-win_amd64.whl (29.0 MB)
-   ---------------------------------------- 29.0/29.0 MB 203.6 MB/s  0:00:00
+   ---------------------------------------- 29.0/29.0 MB 205.1 MB/s  0:00:00
 Downloading babel-2.19.0-py3-none-any.whl (11.0 MB)
    ---------------------------------------- 11.0/11.0 MB 345.9 MB/s  0:00:00
 Downloading blis-1.3.4-cp311-cp311-win_amd64.whl (6.2 MB)
    ---------------------------------------- 6.2/6.2 MB 369.8 MB/s  0:00:00
 Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
-   ---------------------------------------- 12.6/12.6 MB 398.3 MB/s  0:00:00
+   ---------------------------------------- 12.6/12.6 MB 385.8 MB/s  0:00:00
 Downloading catalogue-2.0.10-py3-none-any.whl (17 kB)
 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
 Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl (185 kB)
@@ -664,7 +668,7 @@ Downloading croniter-8.0.1-py3-none-any.whl (75 kB)
 Downloading csvw-4.2.0-py2.py3-none-any.whl (69 kB)
 Downloading rfc3986-1.5.0-py2.py3-none-any.whl (31 kB)
 Downloading ctranslate2-4.9.5-cp311-cp311-win_amd64.whl (24.4 MB)
-   ---------------------------------------- 24.4/24.4 MB 221.6 MB/s  0:00:00
+   ---------------------------------------- 24.4/24.4 MB 110.3 MB/s  0:00:00
 Downloading pyyaml-6.0.5-cp311-cp311-win_amd64.whl (162 kB)
 Downloading curated_tokenizers-0.0.10-cp311-cp311-win_amd64.whl (750 kB)
    ---------------------------------------- 750.9/750.9 kB ?  0:00:00
@@ -677,7 +681,7 @@ Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
 Downloading huggingface_hub-2.8.0-py3-none-any.whl (874 kB)
    ---------------------------------------- 874.9/874.9 kB ?  0:00:00
 Downloading hf_xet-1.8.2-cp38-abi3-win_amd64.whl (4.1 MB)
-   ---------------------------------------- 4.1/4.1 MB ?  0:00:00
+   ---------------------------------------- 4.1/4.1 MB 242.9 MB/s  0:00:00
 Downloading httpx2-2.18.2-py3-none-any.whl (100 kB)
 Downloading multiprocess-0.70.19-py311-none-any.whl (144 kB)
 Downloading ddgs-9.16.1-py3-none-any.whl (47 kB)
@@ -687,12 +691,12 @@ Downloading edge_tts-7.4.3-py3-none-any.whl (54 kB)
 Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Downloading espeakng_loader-0.2.4-py3-none-win_amd64.whl (9.4 MB)
-   ---------------------------------------- 9.4/9.4 MB 296.0 MB/s  0:00:00
+   ---------------------------------------- 9.4/9.4 MB 286.7 MB/s  0:00:00
 Downloading fastapi-0.169.0-py3-none-any.whl (169 kB)
 Downloading faster_whisper-1.2.1-py3-none-any.whl (1.1 MB)
    ---------------------------------------- 1.1/1.1 MB ?  0:00:00
 Downloading onnxruntime-1.32.0-cp311-cp311-win_amd64.whl (16.7 MB)
-   ---------------------------------------- 16.7/16.7 MB 349.7 MB/s  0:00:00
+   ---------------------------------------- 16.7/16.7 MB 174.8 MB/s  0:00:00
 Downloading tokenizers-0.23.3-cp310-abi3-win_amd64.whl (2.9 MB)
    ---------------------------------------- 2.9/2.9 MB ?  0:00:00
 Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
@@ -713,7 +717,7 @@ Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
 Downloading kernels-0.19.3-cp310-abi3-win_amd64.whl (2.6 MB)
-   ---------------------------------------- 2.6/2.6 MB 146.5 MB/s  0:00:00
+   ---------------------------------------- 2.6/2.6 MB ?  0:00:00
 Downloading kokoro-0.9.4-py3-none-any.whl (32 kB)
 Downloading language_tags-1.3.2-py3-none-any.whl (216 kB)
 Downloading loguru-0.8.0-py3-none-any.whl (69 kB)
@@ -741,30 +745,30 @@ Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl (8.3 MB)
    ---------------------------------------- 8.3/8.3 MB 537.8 MB/s  0:00:00
 Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl (36.6 MB)
-   ---------------------------------------- 36.6/36.6 MB 193.3 MB/s  0:00:00
+   ---------------------------------------- 36.6/36.6 MB 290.8 MB/s  0:00:00
 Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
 Downloading packaging-26.4-py3-none-any.whl (140 kB)
 Downloading pandas-3.1.2-cp311-cp311-win_amd64.whl (10.9 MB)
-   ---------------------------------------- 10.9/10.9 MB 343.2 MB/s  0:00:00
+   ---------------------------------------- 10.9/10.9 MB 168.9 MB/s  0:00:00
 Downloading phonemizer_fork-3.3.2-py3-none-any.whl (82 kB)
 Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
-   ---------------------------------------- 7.3/7.3 MB 438.5 MB/s  0:00:00
+   ---------------------------------------- 7.3/7.3 MB 467.8 MB/s  0:00:00
 Downloading playwright-1.66.1-py3-none-win_amd64.whl (42.9 MB)
-   ---------------------------------------- 42.9/42.9 MB 341.5 MB/s  0:00:00
+   ---------------------------------------- 42.9/42.9 MB 248.1 MB/s  0:00:00
 Downloading posthog-8.20.1-py3-none-any.whl (705 kB)
    ---------------------------------------- 705.4/705.4 kB ?  0:00:00
 Downloading preshed-3.0.16-cp311-cp311-win_amd64.whl (141 kB)
 Downloading primp-2.0.3-cp310-abi3-win_amd64.whl (6.4 MB)
-   ---------------------------------------- 6.4/6.4 MB 197.0 MB/s  0:00:00
+   ---------------------------------------- 6.4/6.4 MB 381.7 MB/s  0:00:00
 Downloading propcache-0.5.4-cp311-cp311-win_amd64.whl (46 kB)
 Downloading protobuf-7.37.1-cp310-abi3-win_amd64.whl (473 kB)
 Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
 Downloading pyarrow-27.0.0-cp311-cp311-win_amd64.whl (30.0 MB)
-   ---------------------------------------- 30.0/30.0 MB 211.1 MB/s  0:00:00
+   ---------------------------------------- 30.0/30.0 MB 270.6 MB/s  0:00:00
 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
 Downloading pydantic_core-2.50.5-cp311-cp311-win_amd64.whl (2.3 MB)
-   ---------------------------------------- 2.3/2.3 MB ?  0:00:00
+   ---------------------------------------- 2.3/2.3 MB 134.0 MB/s  0:00:00
 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
    ---------------------------------------- 1.3/1.3 MB ?  0:00:00
 Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
@@ -789,31 +793,31 @@ Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
 Downloading smart_open-10.1.0-py3-none-any.whl (78 kB)
 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
 Downloading sounddevice-0.5.6-py3-none-win_amd64.whl (1.0 MB)
-   ---------------------------------------- 1.0/1.0 MB 46.7 MB/s  0:00:00
-Downloading soundfile-0.14.0-py2.py3-none-win_amd64.whl (1.0 MB)
    ---------------------------------------- 1.0/1.0 MB ?  0:00:00
+Downloading soundfile-0.14.0-py2.py3-none-win_amd64.whl (1.0 MB)
+   ---------------------------------------- 1.0/1.0 MB 47.5 MB/s  0:00:00
 Downloading spacy_curated_transformers-0.3.1-py2.py3-none-any.whl (237 kB)
 Downloading spacy_legacy-3.0.12-py2.py3-none-any.whl (29 kB)
 Downloading spacy_loggers-1.0.5-py3-none-any.whl (22 kB)
 Downloading spacy-3.8.21-cp311-cp311-win_amd64.whl (6.1 MB)
-   ---------------------------------------- 6.1/6.1 MB 362.0 MB/s  0:00:00
+   ---------------------------------------- 6.1/6.1 MB 386.1 MB/s  0:00:00
 Downloading srsly-2.5.6-cp311-cp311-win_amd64.whl (678 kB)
    ---------------------------------------- 678.8/678.8 kB ?  0:00:00
 Downloading thinc-10.0.0-cp311-cp311-win_amd64.whl (1.9 MB)
-   ---------------------------------------- 1.9/1.9 MB 101.8 MB/s  0:00:00
+   ---------------------------------------- 1.9/1.9 MB ?  0:00:00
 Downloading typer-0.30.1-py3-none-any.whl (124 kB)
 Downloading wasabi-1.1.3-py3-none-any.whl (27 kB)
 Downloading weasel-1.1.0-py3-none-any.whl (55 kB)
 Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
-   ---------------------------------------- 6.3/6.3 MB 377.3 MB/s  0:00:00
+   ---------------------------------------- 6.3/6.3 MB ?  0:00:00
 Downloading termcolor-3.4.0-py3-none-any.whl (11 kB)
 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
 Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
 Downloading torch-2.16.0-cp311-cp311-win_amd64.whl (132.1 MB)
-   ---------------------------------------- 132.1/132.1 MB 255.6 MB/s  0:00:00
+   ---------------------------------------- 132.1/132.1 MB 241.1 MB/s  0:00:00
 Downloading transformers-5.27.1-py3-none-any.whl (14.0 MB)
-   ---------------------------------------- 14.0/14.0 MB 444.0 MB/s  0:00:00
+   ---------------------------------------- 14.0/14.0 MB 292.8 MB/s  0:00:00
 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
@@ -828,864 +832,864 @@ Downloading xxhash-4.1.0-cp311-cp311-win_amd64.whl (48 kB)
 Installing collected packages: rfc3986, nvidia-ml-py, num2words, mpmath, flatbuffers, addict, xxhash, wrapt, win32-setctime, websockets, urllib3, uritemplate, tzdata, typing-extensions, truststore, tomlkit, threadpoolctl, termcolor, tabulate, sympy, spacy-loggers, spacy-legacy, sniffio, six, shellingham, safetensors, rpds-py, regex, pyyaml, python-multipart, pypdf, pyparsing, pygments, pycparser, pyarrow, psutil, protobuf, propcache, primp, pillow, packaging, numpy, networkx, narwhals, murmurhash, multidict, mdurl, markupsafe, lxml, language-tags, jiter, isodate, idna, hf-xet, h11, greenlet, fsspec, frozenlist, filelock, espeakng-loader, dlinfo, distro, dill, cymem, confection, comtypes, colorama, cloudpickle, cloudpathlib, click, charset-normalizer, certifi, catalogue, babel, av, attrs, annotated-types, annotated-doc, aiohappyeyeballs, yarl, wasabi, uvicorn, uiautomation, typing-inspection, tqdm, srsly, smart-open, scipy, requests, referencing, rdflib, python-docx, python-dateutil, pystray, pydantic-core, preshed, playwright, opentelemetry-api, onnxruntime, multiprocess, misaki, markdown-it-py, loguru, joblib, jinja2, httpcore2, httpcore, ddgs, curated-tokenizers, ctranslate2, cffi, blis, anyio, aiosignal, torch, starlette, soundfile, sounddevice, scikit-learn, rich, pydantic, posthog, pandas, jsonschema-specifications, icalendar, httpx2, httpx, croniter, aiohttp, x-wr-timezone, typer, thinc, python-telegram-bot, openwakeword, openai, jsonschema, huggingface-hub, fastapi, edge-tts, curated-transformers, weasel, tokenizers, spacy-curated-transformers, recurring-ical-events, kernels, datasets, csvw, transformers, spacy, segments, faster-whisper, phonemizer-fork, kokoro
 
 Successfully installed addict-2.4.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 av-18.1.1 babel-2.19.0 blis-1.3.4 catalogue-2.0.10 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cloudpathlib-0.26.0 cloudpickle-3.1.3 colorama-0.4.6 comtypes-1.5.1 confection-1.3.4 croniter-8.0.1 csvw-4.2.0 ctranslate2-4.9.5 curated-tokenizers-0.0.10 curated-transformers-0.1.1 cymem-2.0.16 datasets-5.2.0 ddgs-9.16.1 dill-0.4.1 distro-1.9.0 dlinfo-2.0.0 edge-tts-7.4.3 espeakng-loader-0.2.4 fastapi-0.169.0 faster-whisper-1.2.1 filelock-4.7.0 flatbuffers-26.12.11 frozenlist-1.8.0 fsspec-2026.9.0 greenlet-3.5.6 h11-0.16.0 hf-xet-1.8.2 httpcore-1.0.9 httpcore2-2.18.2 httpx-0.28.1 httpx2-2.18.2 huggingface-hub-2.8.0 icalendar-7.3.3 idna-3.22 isodate-0.7.2 jinja2-3.1.6 jiter-0.21.0 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kernels-0.19.3 kokoro-0.9.4 language-tags-1.3.2 loguru-0.8.0 lxml-6.2.1 markdown-it-py-4.4.0 markupsafe-3.0.4 mdurl-0.1.2 misaki-0.9.4 mpmath-1.3.0 multidict-7.3.0 multiprocess-0.70.19 murmurhash-1.0.16 narwhals-2.31.0 networkx-3.6.1 num2words-0.5.6 numpy-2.4.6 nvidia-ml-py-13.620.70 onnxruntime-1.32.0 openai-3.76.1 opentelemetry-api-1.46.2 openwakeword-0.6.0 packaging-26.4 pandas-3.1.2 phonemizer-fork-3.3.2 pillow-13.0.0 playwright-1.66.1 posthog-8.20.1 preshed-3.0.16 primp-2.0.3 propcache-0.5.4 protobuf-7.37.1 psutil-7.2.2 pyarrow-27.0.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 pyparsing-3.3.4 pypdf-7.2.0 pystray-0.19.5 python-dateutil-4.0.0 python-docx-1.2.0 python-multipart-0.0.37 python-telegram-bot-22.8 pyyaml-6.0.5 rdflib-7.6.0 recurring-ical-events-3.10.3 referencing-0.37.0 regex-2026.12.28 requests-2.34.2 rfc3986-1.5.0 rich-15.0.0 rpds-py-2026.9.1 safetensors-0.8.0 scikit-learn-1.9.1 scipy-1.17.1 segments-2.4.0 shellingham-1.5.4 six-1.17.0 smart-open-10.1.0 sniffio-1.3.1 sounddevice-0.5.6 soundfile-0.14.0 spacy-3.8.21 spacy-curated-transformers-0.3.1 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.6 starlette-1.11.2 sympy-1.14.0 tabulate-0.10.0 termcolor-3.4.0 thinc-10.0.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.16.0 tqdm-4.70.2 transformers-5.27.1 truststore-0.10.5 typer-0.30.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uiautomation-2.0.29 uritemplate-4.2.0 urllib3-2.8.1 uvicorn-0.58.0 wasabi-1.1.3 weasel-1.1.0 websockets-17.4 win32-setctime-1.2.1 wrapt-2.5.2 x-wr-timezone-3.0.0 xxhash-4.1.0 yarl-1.25.1
-[00:57:57] <<< PASO 3: paquetes (termino)
-[00:57:57] >>> PASO 4: voz local (empieza)
-[00:57:57] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet.
-[00:57:57] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet.
-[00:57:57] pantalla: piper (0 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (0.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (1.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (2.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (3.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (4.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (5.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (6.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (7.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (8.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (9.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (10.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (11.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (12.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (13.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (14.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (15.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (16.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (17.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (18.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (19.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.4 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.5 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.6 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.7 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.8 de 21.4 MB) | 
-[00:57:57] pantalla: piper (20.9 de 21.4 MB) | 
-[00:57:57] pantalla: piper (21 de 21.4 MB) | 
-[00:57:57] pantalla: piper (21.1 de 21.4 MB) | 
-[00:57:57] pantalla: piper (21.2 de 21.4 MB) | 
-[00:57:57] pantalla: piper (21.3 de 21.4 MB) | 
-[00:57:57] pantalla: piper (21.4 de 21.4 MB) | 
-[00:57:57] piper bajado. Descomprimiendo.
-[00:57:59] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana.
-[00:57:59] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana.
-[00:58:00] pantalla: voz (0 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (0.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (1.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (2.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (3.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (4.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (5.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (6.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (7.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (8.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (9.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (10.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (11.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (12.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (13.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (14.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (15.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (16.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (17.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (18.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (19.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (20.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (21.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.4 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.5 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.6 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.7 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.8 de 60.2 MB) | 
-[00:58:00] pantalla: voz (22.9 de 60.2 MB) | 
-[00:58:00] pantalla: voz (23 de 60.2 MB) | 
-[00:58:00] pantalla: voz (23.1 de 60.2 MB) | 
-[00:58:00] pantalla: voz (23.2 de 60.2 MB) | 
-[00:58:00] pantalla: voz (23.3 de 60.2 MB) | 
-[00:58:00] pantalla: voz (23.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (23.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (23.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (23.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (23.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (23.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (24.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (25.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (26.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (27.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (28.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (29.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (30.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (31.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (32.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (33.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (34.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (35.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (36.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (37.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (38.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (39.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (40.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (41.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (42.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (43.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (44.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (45.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (46.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (47.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (48.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (49.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (50.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (51.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (52.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (53.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (54.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (55.9 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.1 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.2 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.3 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.4 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.5 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.6 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.7 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.8 de 60.2 MB) | 
-[00:58:01] pantalla: voz (56.9 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.1 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.2 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.3 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.4 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.5 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.6 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.7 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.8 de 60.2 MB) | 
-[00:58:02] pantalla: voz (57.9 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.1 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.2 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.3 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.4 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.5 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.6 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.7 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.8 de 60.2 MB) | 
-[00:58:02] pantalla: voz (58.9 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.1 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.2 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.3 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.4 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.5 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.6 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.7 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.8 de 60.2 MB) | 
-[00:58:02] pantalla: voz (59.9 de 60.2 MB) | 
-[00:58:02] pantalla: voz (60 de 60.2 MB) | 
-[00:58:02] pantalla: voz (60.1 de 60.2 MB) | 
-[00:58:02] pantalla: voz (60.2 de 60.2 MB) | 
-[00:58:02] pantalla: voz (0 de 0 MB) | 
-[00:58:02] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.
-[00:58:02] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.
-[00:58:02] modelo del oido: pedido (si no bajo, el oido queda apagado y Aurora lo dice)
-[00:58:02] <<< PASO 4: voz local (termino)
-[00:58:02] >>> PASO 5: dejarlo listo (empieza)
-[00:58:02] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.
-[00:58:02] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.
-[00:58:02] aurora.pth (codificacion del sistema): C:\Users\runneradmin\AppData\Local\Aurora\app\src
-[00:58:02] sitecustomize.py: C:\Users\runneradmin\AppData\Local\Aurora\app\src
-[00:58:02] aurora.pth: C:\Users\runneradmin\AppData\Local\Aurora\app\src
-[00:58:02] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba
-[00:58:03] acceso directo creado
-[00:58:03] el desinstalador ya esta en su lugar: no lo copio encima de si mismo
-[00:58:03] acceso directo para desinstalar creado
-[00:58:03] entrada en Agregar o quitar programas creada
-[00:58:03] revisando que no falte nada
-[00:58:03] OK    el programa base (Python)
-[00:58:03] OK    el programa base (Python)
-[00:58:03] OK    el programa base (Python)
-[00:58:03] OK    la libreria estandar de Python
-[00:58:03] OK    la parte que dibuja la ventana
-[00:58:03] OK    la parte que dibuja la ventana
-[00:58:03] OK    la parte que dibuja la ventana
-[00:58:03] OK    la ruta del codigo de Aurora
-[00:58:03] OK    el codigo de Aurora
-[00:58:03] OK    el que baja los paquetes
-[00:58:03] OK    el servidor de Aurora
-[00:58:03] OK    los oidos (para escucharte)
-[00:58:03] OK    python importa fastapi, ultron y tkinter: tkinter 8.6
-[00:58:03] REVISION OK: Aurora quedo completa
-[00:58:03] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.
-[00:58:03] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.
-[00:58:03] instalacion terminada
-[00:58:03] saque la marca de instalacion en curso
-[00:58:04] Aurora lanzada
+[01:09:21] <<< PASO 3: paquetes (termino)
+[01:09:21] >>> PASO 4: voz local (empieza)
+[01:09:21] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet.
+[01:09:21] pantalla: Paso 4 de 5: bajando la voz (22 MB) | Es la que habla cuando no hay internet.
+[01:09:21] pantalla: piper (0 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (0.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (1.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (2.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (3.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (4.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (5.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (6.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (7.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (8.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (9.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (10.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (11.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (12.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (13.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (14.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (15.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (16.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (17.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (18.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (19.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.4 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.5 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.6 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.7 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.8 de 21.4 MB) | 
+[01:09:21] pantalla: piper (20.9 de 21.4 MB) | 
+[01:09:21] pantalla: piper (21 de 21.4 MB) | 
+[01:09:21] pantalla: piper (21.1 de 21.4 MB) | 
+[01:09:21] pantalla: piper (21.2 de 21.4 MB) | 
+[01:09:21] pantalla: piper (21.3 de 21.4 MB) | 
+[01:09:21] pantalla: piper (21.4 de 21.4 MB) | 
+[01:09:21] piper bajado. Descomprimiendo.
+[01:09:23] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana.
+[01:09:23] pantalla: Paso 4 de 5: bajando la voz en español (63 MB) | Voz femenina colombiana.
+[01:09:24] pantalla: voz (0 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (0.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (1.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (2.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (3.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (4.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (5.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (6.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (7.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (8.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (9.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (10.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (11.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (12.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (13.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (14.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (15.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (16.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (17.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (18.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (19.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (20.9 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.1 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.2 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.3 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.4 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.5 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.6 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.7 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.8 de 60.2 MB) | 
+[01:09:24] pantalla: voz (21.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (22.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (23.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (24.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (25.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (26.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (27.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (28.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (29.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (30.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (31.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (32.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (33.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (34.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (35.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (36.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (37.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (38.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (39.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (40.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (41.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (42.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (43.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (44.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (45.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (46.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (47.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (48.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (49.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (50.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (51.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (52.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (53.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (54.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (55.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (56.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (57.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.1 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.2 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.3 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.4 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.5 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.6 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.7 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.8 de 60.2 MB) | 
+[01:09:25] pantalla: voz (58.9 de 60.2 MB) | 
+[01:09:25] pantalla: voz (59 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.1 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.2 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.3 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.4 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.5 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.6 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.7 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.8 de 60.2 MB) | 
+[01:09:26] pantalla: voz (59.9 de 60.2 MB) | 
+[01:09:26] pantalla: voz (60 de 60.2 MB) | 
+[01:09:26] pantalla: voz (60.1 de 60.2 MB) | 
+[01:09:26] pantalla: voz (60.2 de 60.2 MB) | 
+[01:09:26] pantalla: voz (0 de 0 MB) | 
+[01:09:26] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.
+[01:09:26] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.
+[01:09:26] modelo del oido: pedido (si no bajo, el oido queda apagado y Aurora lo dice)
+[01:09:26] <<< PASO 4: voz local (termino)
+[01:09:26] >>> PASO 5: dejarlo listo (empieza)
+[01:09:26] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.
+[01:09:26] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.
+[01:09:26] aurora.pth (codificacion del sistema): C:\Users\runneradmin\AppData\Local\Aurora\app\src
+[01:09:26] sitecustomize.py: C:\Users\runneradmin\AppData\Local\Aurora\app\src
+[01:09:26] aurora.pth: C:\Users\runneradmin\AppData\Local\Aurora\app\src
+[01:09:26] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba
+[01:09:27] acceso directo creado
+[01:09:27] el desinstalador ya esta en su lugar: no lo copio encima de si mismo
+[01:09:27] acceso directo para desinstalar creado
+[01:09:27] entrada en Agregar o quitar programas creada
+[01:09:27] revisando que no falte nada
+[01:09:27] OK    el programa base (Python)
+[01:09:27] OK    el programa base (Python)
+[01:09:27] OK    el programa base (Python)
+[01:09:27] OK    la libreria estandar de Python
+[01:09:27] OK    la parte que dibuja la ventana
+[01:09:27] OK    la parte que dibuja la ventana
+[01:09:27] OK    la parte que dibuja la ventana
+[01:09:27] OK    la ruta del codigo de Aurora
+[01:09:27] OK    el codigo de Aurora
+[01:09:27] OK    el que baja los paquetes
+[01:09:27] OK    el servidor de Aurora
+[01:09:27] OK    los oidos (para escucharte)
+[01:09:27] OK    python importa fastapi, ultron y tkinter: tkinter 8.6
+[01:09:27] REVISION OK: Aurora quedo completa
+[01:09:27] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.
+[01:09:27] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.
+[01:09:27] instalacion terminada
+[01:09:27] saque la marca de instalacion en curso
+[01:09:28] Aurora lanzada
