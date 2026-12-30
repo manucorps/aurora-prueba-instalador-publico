@@ -1,20 +1,20 @@
 [OK ] python instalado :: C:\Users\runneradmin\AppData\Local\Aurora\python.exe
 [OK ] codigo de la app instalado :: C:\Users\runneradmin\AppData\Local\Aurora\app\src\ultron\launcher.py
 [OK ] fastapi instalado :: C:\Users\runneradmin\AppData\Local\Aurora\Lib\site-packages\fastapi
-[OK ] la app ya estaba arrancada (la abre el instalador) :: pid 2564
-[OK ] la app sigue viva :: pid 2564
-[OK ] ventana principal visible :: titulo 'Aurora' a los 3 s
+[OK ] la app ya estaba arrancada (la abre el instalador) :: pid 2440
+[OK ] la app sigue viva :: pid 2440
+[OK ] ventana principal visible :: titulo 'Aurora' a los 3.1 s
 [OK ] captura de pantalla :: D:\a\_temp\pantalla-app.png
-[OK ] el cerebro local carga :: busque 240 s en los registros; lineas encontradas: 120+0+4+120
+[OK ] el cerebro local carga :: busque 240 s en los registros; lineas encontradas: 120+0+5+120
 [OK ] orden: abre la calculadora :: dijo: Listo, abr� calculadora. | efecto: procesos: ServiceFabricLocalClusterManager,win32calc | ventanas: Calculator
 [OK ] orden: minimiza la ventana :: dijo: Listo, la minimic�. | efecto: ventana de adelante antes de la orden: 'Calculator' | minimizada ahora: True
 [OK ] orden: crea una carpeta llamada prueba aurora :: dijo: Listo, cre� la carpeta prueba aurora en el escritorio. | efecto: C:\Users\runneradmin\Desktop\prueba aurora
 [OK ] orden: crea un archivo llamado nota aurora :: dijo: Listo, cre� el archivo nota aurora.txt en el escritorio. | efecto: C:\Users\runneradmin\Desktop\nota aurora.txt
-[OK ] orden: busca en google aurora asistente :: dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 13
+[OK ] orden: busca en google aurora asistente :: dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 12
 [MAL] hay archivos de modelo :: 
 [OK ] el puerto de la app :: anotado: 8000 | abiertos por la app: 
-[OK ] el servidor de la app responde (esperando hasta 120 s) :: listo a los 6.4 s health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)
-[OK ] el cerebro contesta una pregunta :: {"id":"chatcmpl-d6f2bb83b00a","object":"chat.completion","created":1798597584,"model":"local","choices":[{"index":0,"message":{"role":"assistant","content":"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.","tool_calls":null,"audio":null},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0},"complexity":null} health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)
+[OK ] el servidor de la app responde (esperando hasta 120 s) :: listo a los 5.2 s health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)
+[OK ] el cerebro contesta una pregunta :: {"id":"chatcmpl-82bad9d7949c","object":"chat.completion","created":1798598354,"model":"local","choices":[{"index":0,"message":{"role":"assistant","content":"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.","tool_calls":null,"audio":null},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0},"complexity":null} health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)
 [OK ] la pagina para pegar la clave se abre :: estado: 200 texto de clave cifrada: True 
 [OK ] la clave se guarda cifrada :: GUARDADA=True
 LEIDA_IGUAL=True
@@ -74,11 +74,11 @@ CLAVE_JSON_DETALLE=Google rechaz� esa clave: dice que no es v�lida. C�pial
 
 
 [OK ] el servidor sigue vivo despues de todo :: 
-[OK ] RAM del sistema medida :: total: 16379 MB, libre: 11313 MB
-[OK ] la app en reposo no pasa de 1500 MB :: Aurora en reposo: 937.9 MB, con WebView: 1146.9 MB
-[OK ] la app despues de la voz no pasa de 3500 MB :: Aurora tras la voz: 943.2 MB, con WebView: 1150.5 MB
-[OK ] al sistema le quedan 800 MB o mas :: libre tras la voz: 11225 MB
-[OK ] el servidor se levanta solo si se cae :: matado: True volvio en 43.6 s 
+[OK ] RAM del sistema medida :: total: 16379 MB, libre: 11329 MB
+[OK ] la app en reposo no pasa de 1500 MB :: Aurora en reposo: 985.6 MB, con WebView: 1187.2 MB
+[OK ] la app despues de la voz no pasa de 3500 MB :: Aurora tras la voz: 990.7 MB, con WebView: 1192.9 MB
+[OK ] al sistema le quedan 800 MB o mas :: libre tras la voz: 11295 MB
+[OK ] el servidor se levanta solo si se cae :: matado: True volvio en 50.5 s 
 [OK ] el freno de memoria cierra cuando hay apuro :: memoria de apuro: Aurora 900 MB, libre del sistema 100 MB (disparo: 5120 MB o libre < 600 MB)
 APURO_DIJO=True
 APURO_CERRADO=True
@@ -95,11 +95,11 @@ NORMAL_DIJO=None
 UMBRAL_LIBRE_MB=600
 APURO_MB=5120
 TOPE_MB=6144
-[OK ] el registro de memoria deja lineas cada 10 s :: lineas de memoria en desktop.log: 10
-[MAL] el segundo arranque da contenido usable en 15 s o menos :: segundo arranque: 55.5 s | siguiente: 55.8 s
-[OK ] el servidor importa en 12 s o menos :: python 1.9 s | servidor 9.9 s | whisper 1.5 s | audio 2.5 s
+[OK ] el registro de memoria deja lineas cada 10 s :: lineas de memoria en desktop.log: 13
+[MAL] el segundo arranque da contenido usable en 15 s o menos :: segundo arranque: 77.5 s | siguiente: 73.2 s
+[OK ] el servidor importa en 12 s o menos :: python 0.9 s | servidor 11.2 s | whisper 2.5 s | audio 4.5 s
 {
-  "cuando": "2026-12-30T02:25:56.8369793+00:00",
+  "cuando": "2026-12-30T02:38:46.5411871+00:00",
   "base": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora",
   "pasos": [
     {
@@ -120,17 +120,17 @@ TOPE_MB=6144
     {
       "paso": "la app ya estaba arrancada (la abre el instalador)",
       "ok": true,
-      "detalle": "pid 2564"
+      "detalle": "pid 2440"
     },
     {
       "paso": "la app sigue viva",
       "ok": true,
-      "detalle": "pid 2564"
+      "detalle": "pid 2440"
     },
     {
       "paso": "ventana principal visible",
       "ok": true,
-      "detalle": "titulo 'Aurora' a los 3 s"
+      "detalle": "titulo 'Aurora' a los 3.1 s"
     },
     {
       "paso": "captura de pantalla",
@@ -140,7 +140,7 @@ TOPE_MB=6144
     {
       "paso": "el cerebro local carga",
       "ok": true,
-      "detalle": "busque 240 s en los registros; lineas encontradas: 120+0+4+120"
+      "detalle": "busque 240 s en los registros; lineas encontradas: 120+0+5+120"
     },
     {
       "paso": "orden: abre la calculadora",
@@ -165,7 +165,7 @@ TOPE_MB=6144
     {
       "paso": "orden: busca en google aurora asistente",
       "ok": true,
-      "detalle": "dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 13"
+      "detalle": "dijo: Listo, abr� una pesta�a con eso. | efecto: navegadores abiertos: 12"
     },
     {
       "paso": "hay archivos de modelo",
@@ -180,12 +180,12 @@ TOPE_MB=6144
     {
       "paso": "el servidor de la app responde (esperando hasta 120 s)",
       "ok": true,
-      "detalle": "listo a los 6.4 s health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)"
+      "detalle": "listo a los 5.2 s health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)"
     },
     {
       "paso": "el cerebro contesta una pregunta",
       "ok": true,
-      "detalle": "{\"id\":\"chatcmpl-d6f2bb83b00a\",\"object\":\"chat.completion\",\"created\":1798597584,\"model\":\"local\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"complexity\":null} health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)"
+      "detalle": "{\"id\":\"chatcmpl-82bad9d7949c\",\"object\":\"chat.completion\",\"created\":1798598354,\"model\":\"local\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"complexity\":null} health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)"
     },
     {
       "paso": "la pagina para pegar la clave se abre",
@@ -245,27 +245,27 @@ TOPE_MB=6144
     {
       "paso": "RAM del sistema medida",
       "ok": true,
-      "detalle": "total: 16379 MB, libre: 11313 MB"
+      "detalle": "total: 16379 MB, libre: 11329 MB"
     },
     {
       "paso": "la app en reposo no pasa de 1500 MB",
       "ok": true,
-      "detalle": "Aurora en reposo: 937.9 MB, con WebView: 1146.9 MB"
+      "detalle": "Aurora en reposo: 985.6 MB, con WebView: 1187.2 MB"
     },
     {
       "paso": "la app despues de la voz no pasa de 3500 MB",
       "ok": true,
-      "detalle": "Aurora tras la voz: 943.2 MB, con WebView: 1150.5 MB"
+      "detalle": "Aurora tras la voz: 990.7 MB, con WebView: 1192.9 MB"
     },
     {
       "paso": "al sistema le quedan 800 MB o mas",
       "ok": true,
-      "detalle": "libre tras la voz: 11225 MB"
+      "detalle": "libre tras la voz: 11295 MB"
     },
     {
       "paso": "el servidor se levanta solo si se cae",
       "ok": true,
-      "detalle": "matado: True volvio en 43.6 s "
+      "detalle": "matado: True volvio en 50.5 s "
     },
     {
       "paso": "el freno de memoria cierra cuando hay apuro",
@@ -280,41 +280,41 @@ TOPE_MB=6144
     {
       "paso": "el registro de memoria deja lineas cada 10 s",
       "ok": true,
-      "detalle": "lineas de memoria en desktop.log: 10"
+      "detalle": "lineas de memoria en desktop.log: 13"
     },
     {
       "paso": "el segundo arranque da contenido usable en 15 s o menos",
       "ok": false,
-      "detalle": "segundo arranque: 55.5 s | siguiente: 55.8 s"
+      "detalle": "segundo arranque: 77.5 s | siguiente: 73.2 s"
     },
     {
       "paso": "el servidor importa en 12 s o menos",
       "ok": true,
-      "detalle": "python 1.9 s | servidor 9.9 s | whisper 1.5 s | audio 2.5 s"
+      "detalle": "python 0.9 s | servidor 11.2 s | whisper 2.5 s | audio 4.5 s"
     }
   ],
   "ventanas": [
     {
       "titulo": "Aurora",
-      "pid": 2564,
+      "pid": 2440,
       "visible": true,
       "minimizada": false
     },
     {
       "titulo": "TtkMonitorWindow",
-      "pid": 2564,
+      "pid": 2440,
       "visible": false,
       "minimizada": false
     },
     {
       "titulo": "MSCTFIME UI",
-      "pid": 2564,
+      "pid": 2440,
       "visible": false,
       "minimizada": false
     },
     {
       "titulo": "Default IME",
-      "pid": 2564,
+      "pid": 2440,
       "visible": false,
       "minimizada": false
     }
@@ -323,126 +323,126 @@ TOPE_MB=6144
     {
       "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log",
       "lineas": [
-        "[02:25:49] pantalla: voz (51.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (60 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (60.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (60.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (0 de 0 MB) | ",
-        "[02:25:49] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
-        "[02:25:49] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
-        "[02:25:51] no pude bajar el modelo del oido: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
-        "[02:25:51] <<< PASO 4: voz local (termino)",
-        "[02:25:51] >>> PASO 5: dejarlo listo (empieza)",
-        "[02:25:51] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[02:25:51] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[02:25:51] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[02:25:51] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[02:25:51] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[02:25:51] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
-        "[02:25:51] acceso directo creado",
-        "[02:25:51] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
-        "[02:25:51] acceso directo para desinstalar creado",
-        "[02:25:51] entrada en Agregar o quitar programas creada",
-        "[02:25:51] revisando que no falte nada",
-        "[02:25:51] OK    el programa base (Python)",
-        "[02:25:51] OK    el programa base (Python)",
-        "[02:25:51] OK    el programa base (Python)",
-        "[02:25:51] OK    la libreria estandar de Python",
-        "[02:25:51] OK    la parte que dibuja la ventana",
-        "[02:25:51] OK    la parte que dibuja la ventana",
-        "[02:25:51] OK    la parte que dibuja la ventana",
-        "[02:25:51] OK    la ruta del codigo de Aurora",
-        "[02:25:51] OK    el codigo de Aurora",
-        "[02:25:51] OK    el que baja los paquetes",
-        "[02:25:51] OK    el servidor de Aurora",
-        "[02:25:51] OK    los oidos (para escucharte)",
-        "[02:25:51] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
-        "[02:25:51] REVISION OK: Aurora quedo completa",
-        "[02:25:51] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[02:25:51] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[02:25:51] instalacion terminada",
-        "[02:25:51] saque la marca de instalacion en curso",
-        "[02:25:52] Aurora lanzada"
+        "[02:38:38] pantalla: voz (51.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (60 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (60.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (60.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (0 de 0 MB) | ",
+        "[02:38:38] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
+        "[02:38:38] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
+        "[02:38:40] no pude bajar el modelo del oido: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+        "[02:38:40] <<< PASO 4: voz local (termino)",
+        "[02:38:40] >>> PASO 5: dejarlo listo (empieza)",
+        "[02:38:40] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[02:38:40] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[02:38:40] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[02:38:40] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[02:38:40] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[02:38:40] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
+        "[02:38:40] acceso directo creado",
+        "[02:38:40] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
+        "[02:38:40] acceso directo para desinstalar creado",
+        "[02:38:40] entrada en Agregar o quitar programas creada",
+        "[02:38:40] revisando que no falte nada",
+        "[02:38:40] OK    el programa base (Python)",
+        "[02:38:40] OK    el programa base (Python)",
+        "[02:38:40] OK    el programa base (Python)",
+        "[02:38:40] OK    la libreria estandar de Python",
+        "[02:38:40] OK    la parte que dibuja la ventana",
+        "[02:38:40] OK    la parte que dibuja la ventana",
+        "[02:38:40] OK    la parte que dibuja la ventana",
+        "[02:38:40] OK    la ruta del codigo de Aurora",
+        "[02:38:40] OK    el codigo de Aurora",
+        "[02:38:40] OK    el que baja los paquetes",
+        "[02:38:40] OK    el servidor de Aurora",
+        "[02:38:40] OK    los oidos (para escucharte)",
+        "[02:38:41] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
+        "[02:38:41] REVISION OK: Aurora quedo completa",
+        "[02:38:41] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[02:38:41] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[02:38:41] instalacion terminada",
+        "[02:38:41] saque la marca de instalacion en curso",
+        "[02:38:41] Aurora lanzada"
       ]
     },
     {
@@ -452,135 +452,136 @@ TOPE_MB=6144
     {
       "archivo": "C:\\Users\\runneradmin\\.openjarvis\\desktop.log",
       "lineas": [
-        "2026-12-30 02:26:01,253 INFO ultron.desktop: audio: micr�fono=False salida=False (no encuentro ningun dispositivo de audio)",
-        "2026-12-30 02:26:01,255 WARNING ultron.desktop: Aurora arranca incompleta: no encuentro ningun dispositivo de audio. El escritorio y las acciones andan igual.",
-        "2026-12-30 02:26:01,289 INFO ultron.desktop: no digo 'Aurora esta lista': no hay salida de sonido",
-        "2026-12-30 02:26:01,381 INFO ultron.desktop: arranque: pantalla de carga abierta a los 0.6 s"
+        "2026-12-30 02:38:50,585 INFO ultron.desktop: audio: micr�fono=False salida=False (no encuentro ningun dispositivo de audio)",
+        "2026-12-30 02:38:50,585 WARNING ultron.desktop: Aurora arranca incompleta: no encuentro ningun dispositivo de audio. El escritorio y las acciones andan igual.",
+        "2026-12-30 02:38:50,616 INFO ultron.desktop: no digo 'Aurora esta lista': no hay salida de sonido",
+        "2026-12-30 02:38:50,710 INFO ultron.desktop: arranque: pantalla de carga abierta a los 0.5 s",
+        "2026-12-30 02:38:51,886 WARNING ultron.desktop: OmniRoute no est� instalado y no hay ULTRON_PROVIDER configurado, as� que Aurora responde solo con el modelo local. Ejecuta 'Start Aurora.cmd --setup' para elegir un proveedor en la nube, o instala OmniRoute (npm install -g omniroute)."
       ]
     },
     {
       "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log",
       "lineas": [
-        "[02:25:49] pantalla: voz (51.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (52.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (53.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (54.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (55.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (56.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (57.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (58.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.3 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.4 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.5 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.6 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.7 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.8 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (59.9 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (60 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (60.1 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (60.2 de 60.2 MB) | ",
-        "[02:25:49] pantalla: voz (0 de 0 MB) | ",
-        "[02:25:49] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
-        "[02:25:49] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
-        "[02:25:51] no pude bajar el modelo del oido: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
-        "[02:25:51] <<< PASO 4: voz local (termino)",
-        "[02:25:51] >>> PASO 5: dejarlo listo (empieza)",
-        "[02:25:51] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[02:25:51] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
-        "[02:25:51] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[02:25:51] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[02:25:51] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
-        "[02:25:51] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
-        "[02:25:51] acceso directo creado",
-        "[02:25:51] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
-        "[02:25:51] acceso directo para desinstalar creado",
-        "[02:25:51] entrada en Agregar o quitar programas creada",
-        "[02:25:51] revisando que no falte nada",
-        "[02:25:51] OK    el programa base (Python)",
-        "[02:25:51] OK    el programa base (Python)",
-        "[02:25:51] OK    el programa base (Python)",
-        "[02:25:51] OK    la libreria estandar de Python",
-        "[02:25:51] OK    la parte que dibuja la ventana",
-        "[02:25:51] OK    la parte que dibuja la ventana",
-        "[02:25:51] OK    la parte que dibuja la ventana",
-        "[02:25:51] OK    la ruta del codigo de Aurora",
-        "[02:25:51] OK    el codigo de Aurora",
-        "[02:25:51] OK    el que baja los paquetes",
-        "[02:25:51] OK    el servidor de Aurora",
-        "[02:25:51] OK    los oidos (para escucharte)",
-        "[02:25:51] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
-        "[02:25:51] REVISION OK: Aurora quedo completa",
-        "[02:25:51] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[02:25:51] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
-        "[02:25:51] instalacion terminada",
-        "[02:25:51] saque la marca de instalacion en curso",
-        "[02:25:52] Aurora lanzada"
+        "[02:38:38] pantalla: voz (51.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (52.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (53.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (54.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (55.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (56.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (57.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (58.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.3 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.4 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.5 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.6 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.7 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.8 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (59.9 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (60 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (60.1 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (60.2 de 60.2 MB) | ",
+        "[02:38:38] pantalla: voz (0 de 0 MB) | ",
+        "[02:38:38] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
+        "[02:38:38] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
+        "[02:38:40] no pude bajar el modelo del oido: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+        "[02:38:40] <<< PASO 4: voz local (termino)",
+        "[02:38:40] >>> PASO 5: dejarlo listo (empieza)",
+        "[02:38:40] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[02:38:40] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+        "[02:38:40] aurora.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[02:38:40] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[02:38:40] aurora.pth: C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src",
+        "[02:38:40] sin clave: Aurora abre igual y te la pide en su ventana, donde se prueba",
+        "[02:38:40] acceso directo creado",
+        "[02:38:40] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
+        "[02:38:40] acceso directo para desinstalar creado",
+        "[02:38:40] entrada en Agregar o quitar programas creada",
+        "[02:38:40] revisando que no falte nada",
+        "[02:38:40] OK    el programa base (Python)",
+        "[02:38:40] OK    el programa base (Python)",
+        "[02:38:40] OK    el programa base (Python)",
+        "[02:38:40] OK    la libreria estandar de Python",
+        "[02:38:40] OK    la parte que dibuja la ventana",
+        "[02:38:40] OK    la parte que dibuja la ventana",
+        "[02:38:40] OK    la parte que dibuja la ventana",
+        "[02:38:40] OK    la ruta del codigo de Aurora",
+        "[02:38:40] OK    el codigo de Aurora",
+        "[02:38:40] OK    el que baja los paquetes",
+        "[02:38:40] OK    el servidor de Aurora",
+        "[02:38:40] OK    los oidos (para escucharte)",
+        "[02:38:41] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
+        "[02:38:41] REVISION OK: Aurora quedo completa",
+        "[02:38:41] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[02:38:41] pantalla: Listo. Abriendo Aurora... | Si no la ves en unos segundos, búscala en el escritorio.",
+        "[02:38:41] instalacion terminada",
+        "[02:38:41] saque la marca de instalacion en curso",
+        "[02:38:41] Aurora lanzada"
       ]
     }
   ],
@@ -623,27 +624,27 @@ TOPE_MB=6144
       "salida_completa": "Listo, abr� una pesta�a con eso.\r\n",
       "efecto_esperado": "pestana abierta",
       "efecto_comprobado": true,
-      "detalle_efecto": "navegadores abiertos: 13"
+      "detalle_efecto": "navegadores abiertos: 12"
     }
   ],
-  "app_proceso_id": 2564,
+  "app_proceso_id": 2440,
   "app_viva": true,
-  "app_segundos_hasta_ventana": 3.0,
-  "cerebro_segundos": 1.8,
+  "app_segundos_hasta_ventana": 3.1,
+  "cerebro_segundos": 2.5,
   "modelos": [],
   "servidor": {
-    "contesta": true,
-    "puerto": 8000,
-    "segundos": 6.4,
-    "sano": true,
+    "respuesta": "{\"id\":\"chatcmpl-82bad9d7949c\",\"object\":\"chat.completion\",\"created\":1798598354,\"model\":\"local\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"complexity\":null}",
     "puertos_abiertos": [],
+    "sano": true,
+    "contesta": true,
     "error": "health: No connection could be made because the target machine actively refused it. (127.0.0.1:8000)",
-    "respuesta": "{\"id\":\"chatcmpl-d6f2bb83b00a\",\"object\":\"chat.completion\",\"created\":1798597584,\"model\":\"local\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Todavía no tengo con qué pensar: falta la clave del modelo. Abre la ventana de Aurora y pégala en la página de la clave.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"complexity\":null}"
+    "puerto": 8000,
+    "segundos": 5.2
   },
   "paginaClave": {
+    "error": "",
     "tiene_texto": true,
-    "estado": 200,
-    "error": ""
+    "estado": 200
   },
   "clave": {
     "salida": "GUARDADA=True\r\nLEIDA_IGUAL=True\r\nEN_TEXTO_PLANO=False"
@@ -655,11 +656,11 @@ TOPE_MB=6144
     "salida": "LEE_PROPIO=200\r\nGUARDA_ESTADO=200\r\nGUARDA_DETALLE={'enrolled': True}\r\nGUARDA_ORIGEN_RECHAZADO=False\r\nAJENO_ESTADO=403\r\nCLAVE_ESTADO=200\r\nCLAVE_ORIGEN_OK=True\r\nCLAVE_JSON_ESTADO=400\r\nCLAVE_JSON_DETALLE=Google rechaz� esa clave: dice que no es v�lida. C�piala de nuevo desde Google AI Studio, revisa que no se haya cortado \r\nSIGUE_VIVO=True"
   },
   "memoria": {
-    "salida": "SISTEMA_TOTAL_MB=16379\r\nSISTEMA_LIBRE_MB=11313\r\nAURORA_REPOSO_MB=937.9\r\nAURORA_REPOSO_CON_WEBVIEW_MB=1146.9\r\nAURORA_TRAS_VOZ_MB=943.2\r\nAURORA_TRAS_VOZ_CON_WEBVIEW_MB=1150.5\r\nSISTEMA_LIBRE_TRAS_MB=11225"
+    "salida": "SISTEMA_TOTAL_MB=16379\r\nSISTEMA_LIBRE_MB=11329\r\nAURORA_REPOSO_MB=985.6\r\nAURORA_REPOSO_CON_WEBVIEW_MB=1187.2\r\nAURORA_TRAS_VOZ_MB=990.7\r\nAURORA_TRAS_VOZ_CON_WEBVIEW_MB=1192.9\r\nSISTEMA_LIBRE_TRAS_MB=11295"
   },
   "servidorVuelve": {
-    "segundos": 43.6,
     "matado": true,
+    "segundos": 50.5,
     "error": "",
     "volvio": true
   },
@@ -667,17 +668,18 @@ TOPE_MB=6144
     "salida": "memoria de apuro: Aurora 900 MB, libre del sistema 100 MB (disparo: 5120 MB o libre < 600 MB)\r\nAPURO_DIJO=True\r\nAPURO_CERRADO=True\r\nAPURO_PEDIDO=True\r\nNORMAL_DIJO=None\r\nUMBRAL_LIBRE_MB=600\r\nAPURO_MB=5120\r\nTOPE_MB=6144"
   },
   "desktopLog": [
-    "2026-12-30 02:26:01,253 INFO ultron.desktop: audio: micr�fono=False salida=False (no encuentro ningun dispositivo de audio)",
-    "2026-12-30 02:26:01,255 WARNING ultron.desktop: Aurora arranca incompleta: no encuentro ningun dispositivo de audio. El escritorio y las acciones andan igual.",
-    "2026-12-30 02:26:01,289 INFO ultron.desktop: no digo 'Aurora esta lista': no hay salida de sonido",
-    "2026-12-30 02:26:01,381 INFO ultron.desktop: arranque: pantalla de carga abierta a los 0.6 s",
-    "2026-12-30 02:26:02,580 WARNING ultron.desktop: OmniRoute no est� instalado y no hay ULTRON_PROVIDER configurado, as� que Aurora responde solo con el modelo local. Ejecuta 'Start Aurora.cmd --setup' para elegir un proveedor en la nube, o instala OmniRoute (npm install -g omniroute).",
-    "2026-12-30 02:26:06,406 INFO ultron.desktop: Arrancando el servidor de Aurora",
-    "2026-12-30 02:26:06,408 INFO ultron.desktop: La ventana la sirve el mismo servidor: http://127.0.0.1:8000/ultron",
-    "2026-12-30 02:26:11,308 INFO aurora.tope: memoria: Aurora 1077 MB | sistema libre 12195 MB de 16379 MB",
-    "2026-12-30 02:26:21,330 INFO aurora.tope: memoria: Aurora 1321 MB | sistema libre 11982 MB de 16379 MB",
-    "2026-12-30 02:26:24,978 INFO ultron.desktop: arranque: el servidor de Aurora esta listo a los 24.2 s",
-    "2026-12-30 02:26:25,767 WARNING ultron.desktop: No pude hablar",
+    "2026-12-30 02:38:50,585 INFO ultron.desktop: audio: micr�fono=False salida=False (no encuentro ningun dispositivo de audio)",
+    "2026-12-30 02:38:50,585 WARNING ultron.desktop: Aurora arranca incompleta: no encuentro ningun dispositivo de audio. El escritorio y las acciones andan igual.",
+    "2026-12-30 02:38:50,616 INFO ultron.desktop: no digo 'Aurora esta lista': no hay salida de sonido",
+    "2026-12-30 02:38:50,710 INFO ultron.desktop: arranque: pantalla de carga abierta a los 0.5 s",
+    "2026-12-30 02:38:51,886 WARNING ultron.desktop: OmniRoute no est� instalado y no hay ULTRON_PROVIDER configurado, as� que Aurora responde solo con el modelo local. Ejecuta 'Start Aurora.cmd --setup' para elegir un proveedor en la nube, o instala OmniRoute (npm install -g omniroute).",
+    "2026-12-30 02:38:55,449 INFO ultron.desktop: Arrancando el servidor de Aurora",
+    "2026-12-30 02:38:55,452 INFO ultron.desktop: La ventana la sirve el mismo servidor: http://127.0.0.1:8000/ultron",
+    "2026-12-30 02:39:00,659 INFO aurora.tope: memoria: Aurora 1049 MB | sistema libre 12387 MB de 16379 MB",
+    "2026-12-30 02:39:10,669 INFO aurora.tope: memoria: Aurora 1352 MB | sistema libre 12101 MB de 16379 MB",
+    "2026-12-30 02:39:14,039 INFO ultron.desktop: arranque: el servidor de Aurora esta listo a los 23.8 s",
+    "2026-12-30 02:39:15,104 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/revision/main \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:15,110 WARNING ultron.desktop: No pude hablar",
     "Traceback (most recent call last):",
     "  File \"C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\app\\src\\ultron\\ultron_desktop.py\", line 737, in _loop",
     "    sd.play(*audio)",
@@ -696,198 +698,200 @@ TOPE_MB=6144
     "  File \"C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\Lib\\site-packages\\sounddevice.py\", line 578, in query_devices",
     "    raise PortAudioError(f'Error querying device {device}')",
     "sounddevice.PortAudioError: Error querying device -1",
-    "2026-12-30 02:26:26,096 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/revision/main \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:26,131 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/tree/d90ca5fe260221311c53c58e660288d3deb8d356?recursive=true&expand=false \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:26,171 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/config.json \"HTTP/1.1 307 Temporary Redirect\"",
-    "2026-12-30 02:26:26,171 WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
-    "2026-12-30 02:26:26,212 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt \"HTTP/1.1 307 Temporary Redirect\"",
-    "2026-12-30 02:26:26,219 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/xet-read-token/d90ca5fe260221311c53c58e660288d3deb8d356 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:26,225 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt?%2FSystran%2Ffaster-whisper-tiny%2Fresolve%2Fd90ca5fe260221311c53c58e660288d3deb8d356%2Fvocabulary.txt=&etag=%22c9074644d9d1205686f16d411564729461324b75%22 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:26,228 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json \"HTTP/1.1 307 Temporary Redirect\"",
-    "2026-12-30 02:26:26,240 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json?%2FSystran%2Ffaster-whisper-tiny%2Fresolve%2Fd90ca5fe260221311c53c58e660288d3deb8d356%2Ftokenizer.json=&etag=%227818adb6de9fa3064d3ff81226fdd675be1f6344%22 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:26,246 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/config.json?%2FSystran%2Ffaster-whisper-tiny%2Fresolve%2Fd90ca5fe260221311c53c58e660288d3deb8d356%2Fconfig.json=&etag=%223baa18e2b321a2f489614607852a729fcd516480%22 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:30,233 WARNING ultron.desktop: no hay modelo configurado: abro la pagina para poner la clave (http://127.0.0.1:8000/setup)",
-    "2026-12-30 02:26:31,513 INFO aurora.tope: memoria: Aurora 1887 MB | sistema libre 11471 MB de 16379 MB",
-    "2026-12-30 02:26:35,031 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/revision/main \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:35,272 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/config.json \"HTTP/1.1 307 Temporary Redirect\"",
-    "2026-12-30 02:26:35,303 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/xet-read-token/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:35,397 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-base/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/config.json?%2FSystran%2Ffaster-whisper-base%2Fresolve%2Febe41f70d5b6dfa9166e2c581c45c9c0cfc57b66%2Fconfig.json=&etag=%22867cf1a0fece1394e01d55e287ba2f09a577c046%22 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:35,399 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/tokenizer.json \"HTTP/1.1 307 Temporary Redirect\"",
-    "2026-12-30 02:26:35,437 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-base/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/tokenizer.json?%2FSystran%2Ffaster-whisper-base%2Fresolve%2Febe41f70d5b6dfa9166e2c581c45c9c0cfc57b66%2Ftokenizer.json=&etag=%227818adb6de9fa3064d3ff81226fdd675be1f6344%22 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:35,466 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/vocabulary.txt \"HTTP/1.1 307 Temporary Redirect\"",
-    "2026-12-30 02:26:35,505 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-base/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/vocabulary.txt?%2FSystran%2Ffaster-whisper-base%2Fresolve%2Febe41f70d5b6dfa9166e2c581c45c9c0cfc57b66%2Fvocabulary.txt=&etag=%22c9074644d9d1205686f16d411564729461324b75%22 \"HTTP/1.1 200 OK\"",
-    "2026-12-30 02:26:41,537 INFO aurora.tope: memoria: Aurora 1962 MB | sistema libre 11286 MB de 16379 MB",
-    "2026-12-30 02:26:44,584 INFO ultron.desktop: O�do listo",
-    "2026-12-30 02:26:44,795 INFO ultron.desktop: no hay micr�fono en esta compu: sigo solo por escrito (PortAudioError)",
-    "2026-12-30 02:26:51,670 INFO aurora.tope: memoria: Aurora 2166 MB | sistema libre 11125 MB de 16379 MB",
-    "2026-12-30 02:27:01,692 INFO aurora.tope: memoria: Aurora 1577 MB | sistema libre 11721 MB de 16379 MB",
-    "2026-12-30 02:27:05,371 WARNING ultron.desktop: El servidor de Aurora no contesta en el puerto 8000: lo levanto",
-    "2026-12-30 02:27:11,745 INFO aurora.tope: memoria: Aurora 1711 MB | sistema libre 11622 MB de 16379 MB",
-    "2026-12-30 02:27:21,759 INFO aurora.tope: memoria: Aurora 1683 MB | sistema libre 11655 MB de 16379 MB",
-    "2026-12-30 02:27:31,821 INFO aurora.tope: memoria: Aurora 1818 MB | sistema libre 11521 MB de 16379 MB",
-    "2026-12-30 02:27:41,014 INFO ultron.desktop: El servidor de Aurora volvio solo",
-    "2026-12-30 02:27:41,830 INFO aurora.tope: memoria: Aurora 1985 MB | sistema libre 11376 MB de 16379 MB"
+    "2026-12-30 02:39:15,159 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/tree/d90ca5fe260221311c53c58e660288d3deb8d356?recursive=true&expand=false \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:15,218 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/config.json \"HTTP/1.1 307 Temporary Redirect\"",
+    "2026-12-30 02:39:15,218 WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+    "2026-12-30 02:39:15,239 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/config.json?%2FSystran%2Ffaster-whisper-tiny%2Fresolve%2Fd90ca5fe260221311c53c58e660288d3deb8d356%2Fconfig.json=&etag=%223baa18e2b321a2f489614607852a729fcd516480%22 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:15,262 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json \"HTTP/1.1 307 Temporary Redirect\"",
+    "2026-12-30 02:39:15,278 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json?%2FSystran%2Ffaster-whisper-tiny%2Fresolve%2Fd90ca5fe260221311c53c58e660288d3deb8d356%2Ftokenizer.json=&etag=%227818adb6de9fa3064d3ff81226fdd675be1f6344%22 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:15,286 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt \"HTTP/1.1 307 Temporary Redirect\"",
+    "2026-12-30 02:39:15,301 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/xet-read-token/d90ca5fe260221311c53c58e660288d3deb8d356 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:15,307 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt?%2FSystran%2Ffaster-whisper-tiny%2Fresolve%2Fd90ca5fe260221311c53c58e660288d3deb8d356%2Fvocabulary.txt=&etag=%22c9074644d9d1205686f16d411564729461324b75%22 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:20,343 WARNING ultron.desktop: no hay modelo configurado: abro la pagina para poner la clave (http://127.0.0.1:8000/setup)",
+    "2026-12-30 02:39:20,588 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/revision/main \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:21,225 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/config.json \"HTTP/1.1 307 Temporary Redirect\"",
+    "2026-12-30 02:39:21,296 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-base/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/config.json?%2FSystran%2Ffaster-whisper-base%2Fresolve%2Febe41f70d5b6dfa9166e2c581c45c9c0cfc57b66%2Fconfig.json=&etag=%22867cf1a0fece1394e01d55e287ba2f09a577c046%22 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:21,434 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/xet-read-token/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:21,507 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/tokenizer.json \"HTTP/1.1 307 Temporary Redirect\"",
+    "2026-12-30 02:39:21,544 INFO aurora.tope: memoria: Aurora 1824 MB | sistema libre 11629 MB de 16379 MB",
+    "2026-12-30 02:39:21,580 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-base/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/tokenizer.json?%2FSystran%2Ffaster-whisper-base%2Fresolve%2Febe41f70d5b6dfa9166e2c581c45c9c0cfc57b66%2Ftokenizer.json=&etag=%227818adb6de9fa3064d3ff81226fdd675be1f6344%22 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:21,700 INFO httpx2: HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/vocabulary.txt \"HTTP/1.1 307 Temporary Redirect\"",
+    "2026-12-30 02:39:21,799 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-base/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/vocabulary.txt?%2FSystran%2Ffaster-whisper-base%2Fresolve%2Febe41f70d5b6dfa9166e2c581c45c9c0cfc57b66%2Fvocabulary.txt=&etag=%22c9074644d9d1205686f16d411564729461324b75%22 \"HTTP/1.1 200 OK\"",
+    "2026-12-30 02:39:32,763 INFO aurora.tope: memoria: Aurora 2033 MB | sistema libre 11464 MB de 16379 MB",
+    "2026-12-30 02:39:43,182 INFO aurora.tope: memoria: Aurora 2065 MB | sistema libre 11461 MB de 16379 MB",
+    "2026-12-30 02:39:46,463 INFO ultron.desktop: O�do listo",
+    "2026-12-30 02:39:47,527 INFO ultron.desktop: no hay micr�fono en esta compu: sigo solo por escrito (PortAudioError)",
+    "2026-12-30 02:39:53,424 INFO aurora.tope: memoria: Aurora 2173 MB | sistema libre 11352 MB de 16379 MB",
+    "2026-12-30 02:40:05,400 INFO aurora.tope: memoria: Aurora 2128 MB | sistema libre 11307 MB de 16379 MB",
+    "2026-12-30 02:40:15,490 INFO aurora.tope: memoria: Aurora 2124 MB | sistema libre 11259 MB de 16379 MB",
+    "2026-12-30 02:40:23,066 WARNING ultron.desktop: El servidor de Aurora no contesta en el puerto 8000: lo levanto",
+    "2026-12-30 02:40:25,522 INFO aurora.tope: memoria: Aurora 1662 MB | sistema libre 11739 MB de 16379 MB",
+    "2026-12-30 02:40:35,537 INFO aurora.tope: memoria: Aurora 1665 MB | sistema libre 11749 MB de 16379 MB",
+    "2026-12-30 02:40:45,613 INFO aurora.tope: memoria: Aurora 1744 MB | sistema libre 11672 MB de 16379 MB",
+    "2026-12-30 02:40:55,622 INFO aurora.tope: memoria: Aurora 1817 MB | sistema libre 11607 MB de 16379 MB",
+    "2026-12-30 02:41:05,646 INFO aurora.tope: memoria: Aurora 1984 MB | sistema libre 11450 MB de 16379 MB",
+    "2026-12-30 02:41:10,962 INFO ultron.desktop: El servidor de Aurora volvio solo"
   ],
   "serviciosLog": [
-    "INFO:     127.0.0.1:63363 - \"GET /assets/preload-helper-7wVH-2H7.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/markdown-DsZ0bDhP.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/index-DEj2ymmI.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/index-CVsgS2qC.css HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/dollar-sign-6jF5iMyi.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/dist-js-DX5RhGsR.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/dist-js-DAV-eQAk.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/dist-js-BVRvZyf8.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/copy-CwoEskaN.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/connectors-api-DKf4TqUU.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/connectors-DwuOoAS0.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/brain-ChrjuvD1.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/ToolCallCard-C5BKz3z1.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/SettingsPage-Cy2omNav.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/LogsPage-BS_fzBKC.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/GetStartedPage-DqLQ1gFD.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/DataSourcesPage-DFFoWvJm.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/DashboardPage-BMHOhryM.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/ChatPage-CTQjiFHY.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/ChatPage-Bv5fr4tV.css HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /assets/AgentsPage-Cs3foOkv.js HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /manifest.webmanifest HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:62568 - \"GET /v1/info HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50997 - \"GET /v1/savings HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:59530 - \"GET /v1/ultron/history?limit=30 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50451 - \"GET /favicon.ico HTTP/1.1\" 200 OK",
-    "WARNING ultron.server.assistant_tools: No pude precargar qwen3.5:2b: [WinError 10061] No connection could be made because the target machine actively refused it",
-    "INFO:     127.0.0.1:59530 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:59530 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /v1/models HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:63363 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50325 - \"GET /v1/ultron/brain HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50330 - \"GET /v1/ultron/brain HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:54202 - \"GET /v1/ultron/health HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:54202 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:51224 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:54202 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:64797 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:54202 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:54202 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:54202 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/bugbounty HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:64798 - \"POST /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:64448 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:57906 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:57906 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:64448 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:59760 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:57906 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:59760 - \"GET /v1/ultron/bugbounty HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62736 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:64448 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:59760 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:59760 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/health HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:64448 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:51445 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:59760 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:50086 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:59760 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:64448 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:50086 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:64448 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:64448 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/bugbounty HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62741 - \"POST /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:51028 - \"GET /v1/savings HTTP/1.1\" 200 OK",
     "WARNING ultron.server.ultron_brain: Pedido rechazado por el origen: http://evil.example (host 127.0.0.1:8000, ruta /v1/ultron/voice)",
-    "INFO:     127.0.0.1:50966 - \"POST /v1/ultron/voice HTTP/1.1\" 403 Forbidden",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50967 - \"POST /setup/key HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53739 - \"POST /v1/ultron/voice HTTP/1.1\" 403 Forbidden",
+    "INFO:     127.0.0.1:53738 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53740 - \"POST /setup/key HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:51028 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
     "WARNING ultron.server.setup_page: La clave que mandaron no sirvio: Google rechazó esa clave: dice que no es válida. Cópiala de nuevo desde Google AI Studio, revisa que no se haya cortado al pegar, y prueba otra vez.",
-    "INFO:     127.0.0.1:50971 - \"POST /setup/key.json HTTP/1.1\" 400 Bad Request",
-    "INFO:     127.0.0.1:50973 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/health HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:49186 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:57069 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50981 - \"POST /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50963 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/bugbounty HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/savings HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:50962 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK"
+    "INFO:     127.0.0.1:53978 - \"POST /setup/key.json HTTP/1.1\" 400 Bad Request",
+    "INFO:     127.0.0.1:53982 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:62735 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:51028 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/health HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53975 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53975 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:54108 - \"GET /v1/ultron/bugbounty HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53975 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53975 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:49580 - \"GET /v1/ultron/health HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:54108 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:56477 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53988 - \"POST /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/voice HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:63007 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:58480 - \"GET /v1/ultron/bugbounty HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:56014 - \"GET /v1/ultron/events?client=hud&listening=1 HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:56014 - \"GET /v1/savings HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:53985 - \"GET /v1/ultron/events?client=desktop HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:56014 - \"GET /v1/ultron/stats HTTP/1.1\" 200 OK"
   ],
   "arranque": {
-    "otra_vez": 55.8,
-    "segundo": 55.5
+    "otra_vez": 73.2,
+    "segundo": 77.5
   },
   "tiempos": {
-    "servidor": 9.9,
-    "audio": 2.5,
-    "whisper": 1.5,
-    "python": 1.9
+    "python": 0.9,
+    "servidor": 11.2,
+    "whisper": 2.5,
+    "audio": 4.5
   },
   "partes": {
-    "ultron.server.routes": 2.9,
-    "ultron.engine": 1.6,
-    "ultron.speech": 6.6,
-    "ultron.server.static": 0.4,
-    "ultron.server.app": 8.6,
-    "ultron.server.ultron_brain": 3.5
+    "ultron.server.ultron_brain": 5.5,
+    "ultron.server.static": 0.8,
+    "ultron.speech": 9.3,
+    "ultron.server.app": 9.1,
+    "ultron.server.routes": 3.2,
+    "ultron.engine": 2.9
   },
   "importtime": [
     {
-      "us": 7756631,
+      "us": 7109444,
       "mod": "ultron.server.app"
     },
     {
-      "us": 4991196,
+      "us": 2813434,
       "mod": "ultron.server.digest_routes"
     },
     {
-      "us": 4140691,
+      "us": 2460547,
+      "mod": "fastapi"
+    },
+    {
+      "us": 2393234,
+      "mod": "fastapi.applications"
+    },
+    {
+      "us": 2282061,
+      "mod": "fastapi.routing"
+    },
+    {
+      "us": 2042503,
+      "mod": "ultron.cli.digest_cmd"
+    },
+    {
+      "us": 2042456,
+      "mod": "ultron.cli"
+    },
+    {
+      "us": 1478131,
+      "mod": "fastapi.params"
+    },
+    {
+      "us": 878342,
+      "mod": "ultron.server.analytics_routes"
+    },
+    {
+      "us": 869560,
+      "mod": "fastapi.openapi.models"
+    },
+    {
+      "us": 769027,
       "mod": "ultron.agents.digest_store"
     },
     {
-      "us": 4140659,
+      "us": 715155,
       "mod": "ultron.agents"
     },
     {
-      "us": 3123991,
-      "mod": "ultron.agents.hybrid"
+      "us": 714619,
+      "mod": "ultron.agents._stubs"
     },
     {
-      "us": 3089792,
-      "mod": "ultron.agents.hybrid.advisors"
+      "us": 711642,
+      "mod": "ultron.engine._stubs"
     },
     {
-      "us": 3088097,
-      "mod": "ultron.agents.hybrid._base"
-    },
-    {
-      "us": 2956110,
-      "mod": "openai"
-    },
-    {
-      "us": 2821089,
-      "mod": "openai.types"
-    },
-    {
-      "us": 2310554,
-      "mod": "openai.types.eval_create_params"
-    },
-    {
-      "us": 2249453,
-      "mod": "openai.types.graders.grader_inputs_param"
-    },
-    {
-      "us": 2249430,
-      "mod": "openai.types.graders"
-    },
-    {
-      "us": 2245424,
-      "mod": "openai.types.graders.multi_grader"
-    },
-    {
-      "us": 2240448,
-      "mod": "openai.types.graders.label_model_grader"
-    },
-    {
-      "us": 2239263,
-      "mod": "openai.types.graders.grader_inputs"
+      "us": 711584,
+      "mod": "ultron.engine"
     }
   ]
 }
