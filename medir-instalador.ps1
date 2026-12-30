@@ -76,6 +76,9 @@ $medicion = [ordered]@{
 }
 
 $reloj = [Diagnostics.Stopwatch]::StartNew()
+# Clave de mentira, para que el instalador no se quede esperando a que alguien escriba:
+# Google la rechaza y el instalador tiene que cerrarse con codigo 3. No es una clave real.
+$env:ULTRON_CLAVE_PRUEBA = "AIzaSyCLAVE-DE-PRUEBA-QUE-GOOGLE-RECHAZA"
 $p = Start-Process -FilePath $Exe -PassThru
 $ventana = $null
 while ($reloj.Elapsed.TotalSeconds -lt 60 -and -not $ventana) {
@@ -118,7 +121,27 @@ $medicion.segundos_totales = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
 # la carpeta de Open Ultron.
 $ou = Join-Path $env:LOCALAPPDATA "OpenUltron"
 if (Test-Path $ou) {
+    # Si el instalador se cerro por la clave, se abre la app igual: hay que ver que dice
+    # sin clave (mensaje claro), no que se quede en blanco.
+    if ($medicion.codigo_salida -eq 3) {
+        $pw = Join-Path $ou "pythonw.exe"
+        if (Test-Path $pw) {
+            try {
+                Start-Process -FilePath $pw -ArgumentList "-m", "ultron.launcher" -WorkingDirectory $ou
+                $ultron_arrancada = $true
+            } catch { $ultron_arrancada = $false }
+        }
+    }
+    # Rastro de Ollama o del modelo local: no tiene que quedar ninguno.
+    $ollamaDir = Join-Path $env:LOCALAPPDATA "Programs\Ollama"
+    $ollamaProcs = @(Get-CimInstance Win32_Process -Filter "Name='ollama.exe'" -ErrorAction SilentlyContinue).Count
+    $clavesEnv = Join-Path $env:USERPROFILE ".openjarvis\cloud-keys.env"
+    $lineasClave = @()
+    if (Test-Path $clavesEnv) { $lineasClave = @(Get-Content $clavesEnv | Where-Object { $_ -match "=" } | ForEach-Object { ($_ -split "=")[0] }) }
     $ultron = [ordered]@{
+        ollama_carpeta = (Test-Path $ollamaDir)
+        ollama_procesos = $ollamaProcs
+        claves_guardadas = $lineasClave
         carpeta = $ou
         proceso_abierto = $false
         segundos_hasta_proceso = -1
