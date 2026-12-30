@@ -707,5 +707,157 @@ try {
 $r.tiempos = @{ python = [math]::Round($t0,1); servidor = [math]::Round($t1,1); whisper = [math]::Round($t2,1); audio = [math]::Round($t3,1) }
 Anotar "el servidor importa en 12 s o menos" ($r.tiempos.servidor -le 12) ("python " + $r.tiempos.python + " s | servidor " + $r.tiempos.servidor + " s | whisper " + $r.tiempos.whisper + " s | audio " + $r.tiempos.audio + " s")
 
+# ---------------------------------------------------------------- 16) rendimiento
+# Numeros comparables, con mediana y rango (no promedios que escondan la dispersion).
+$rend = @"
+import io, json, math, os, statistics, struct, sys, time, wave
+import httpx, psutil
+
+APP_SRC = sys.argv[1]
+BASE = "http://127.0.0.1:8000"
+PROPIO = {"Origin": BASE}
+os.chdir(APP_SRC)
+sys.path.insert(0, APP_SRC)
+
+def wav(seg=2.0, sr=16000, hz=300.0):
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<h", int(9000 * math.sin(2 * math.pi * hz * i / sr)))
+                               for i in range(int(sr * seg))))
+    return b.getvalue()
+
+def es_app(p, con_webview=False):
+    try:
+        n = (p.info.get("name") or "").lower()
+        cmd = " ".join(p.info.get("cmdline") or []).lower()
+    except Exception:
+        return False
+    if n in ("python.exe", "pythonw.exe"):
+        return "ultron" in cmd or "aurora" in cmd or "serve" in cmd
+    if con_webview and n.startswith(("msedgewebview2", "msedge")):
+        return "aurora" in cmd or "ultron" in cmd or "localhost:8000" in cmd or "127.0.0.1:8000" in cmd
+    return False
+
+def mb(con_webview=False):
+    total = 0.0
+    for p in psutil.process_iter(["name", "cmdline", "memory_info"]):
+        if not es_app(p, con_webview):
+            continue
+        info = p.info.get("memory_info")
+        if info:
+            total += info.rss / (1024 * 1024)
+    return round(total, 1)
+
+def cpu(seg=3.0):
+    ps = [p for p in psutil.process_iter(["name", "cmdline"]) if es_app(p, True)]
+    for p in ps:
+        try:
+            p.cpu_percent(None)
+        except Exception:
+            pass
+    time.sleep(seg)
+    total = 0.0
+    for p in ps:
+        try:
+            total += p.cpu_percent(None)
+        except Exception:
+            pass
+    return round(total, 1)
+
+def mediana(xs):
+    xs = [x for x in xs if isinstance(x, (int, float)) and x >= 0]
+    if not xs:
+        return None
+    return round(statistics.median(xs), 2)
+
+out = {}
+# --- memoria en tres momentos
+out["memoria_reposo"] = {"python": mb(), "webview": round(mb(True) - mb(), 1), "total": mb(True)}
+out["cpu_reposo_pct"] = cpu(3)
+
+# --- ordenes: 5 ordenes x 3 veces, de punta a punta
+from ultron import aurora_ordenes
+ORDENES = [
+    "abre la calculadora",
+    "minimiza la ventana",
+    "crea una carpeta llamada rendimiento aurora",
+    "crea un archivo llamado nota rendimiento",
+    "busca en google aurora asistente",
+]
+tiempos = {}
+for texto in ORDENES:
+    xs = []
+    for _ in range(3):
+        t0 = time.perf_counter()
+        try:
+            aurora_ordenes.probar(texto)
+        except Exception:
+            pass
+        xs.append(time.perf_counter() - t0)
+    tiempos[texto] = {"mediana_s": mediana(xs), "min_s": round(min(xs), 2), "max_s": round(max(xs), 2)}
+out["ordenes"] = tiempos
+out["memoria_tras_ordenes"] = {"python": mb(), "webview": round(mb(True) - mb(), 1), "total": mb(True)}
+
+# --- voz: transcripcion de un archivo fijo (en el runner no hay microfono)
+voces = []
+estado_voz = ""
+for _ in range(3):
+    try:
+        t0 = time.perf_counter()
+        r = httpx.post(BASE + "/v1/speech/transcribe", headers=PROPIO,
+                       files={"file": ("prueba.wav", wav(), "audio/wav")}, timeout=300)
+        dt = time.perf_counter() - t0
+        estado_voz = r.status_code
+        if r.status_code == 200:
+            voces.append(dt)
+    except Exception as e:
+        estado_voz = "no llego: " + type(e).__name__
+out["voz"] = {"estado": estado_voz, "mediana_s": mediana(voces),
+              "min_s": round(min(voces), 2) if voces else None,
+              "max_s": round(max(voces), 2) if voces else None,
+              "nota": "archivo wav fijo de 2 s; en el runner no hay microfono"}
+out["memoria_tras_voz"] = {"python": mb(), "webview": round(mb(True) - mb(), 1), "total": mb(True)}
+out["cpu_tras_voz_pct"] = cpu(3)
+out["nucleos"] = psutil.cpu_count(logical=True)
+print("RENDIMIENTO=" + json.dumps(out))
+"@
+$archivoRend = Join-Path $env:TEMP "rendimiento.py"
+[System.IO.File]::WriteAllText($archivoRend, $rend, (New-Object System.Text.UTF8Encoding($false)))
+$salidaRend = & $py $archivoRend $src 2>&1 | Out-String
+$r.rendimientoCrudo = $salidaRend.Trim()
+$lineaRend = ($salidaRend -split "`n" | Where-Object { $_ -match "^RENDIMIENTO=" } | Select-Object -Last 1)
+if ($lineaRend) {
+    try { $r.rendimiento = ($lineaRend -replace "^RENDIMIENTO=", "") | ConvertFrom-Json } catch { $r.rendimiento = $null }
+}
+Anotar "rendimiento medido" ($null -ne $r.rendimiento) "ver bloque rendimiento"
+
+# ---------------------------------------------------------------- 17) arranques x3
+$arranques = @()
+for ($i = 0; $i -lt 3; $i++) { $arranques += (MedirArranque ("arranque" + $i)) }
+$r.arranques = $arranques
+$buenos = @($arranques | Where-Object { $_ -gt 0 })
+$medArranque = if ($buenos.Count) { [math]::Round(($buenos | Sort-Object)[[int][math]::Floor($buenos.Count / 2)], 1) } else { -1 }
+Anotar "arranques medidos (3 veces)" ($buenos.Count -ge 2) ("valores: " + ($arranques -join ", ") + " s | mediana: " + $medArranque + " s")
+
+# ---------------------------------------------------------------- 18) caida del servidor x3
+$vueltas = @()
+for ($i = 0; $i -lt 3; $i++) {
+    $c = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $c) { continue }
+    Stop-Process -Id $c.OwningProcess -Force -ErrorAction SilentlyContinue
+    $reloj = [Diagnostics.Stopwatch]::StartNew()
+    while ($reloj.Elapsed.TotalSeconds -lt 120) {
+        Start-Sleep -Seconds 2
+        try {
+            $ok = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/voice" -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 8 -ErrorAction Stop
+            if ($ok.StatusCode -eq 200) { $vueltas += [math]::Round($reloj.Elapsed.TotalSeconds, 1); break }
+        } catch { }
+    }
+}
+$r.vueltasServidor = $vueltas
+$medVuelta = if ($vueltas.Count) { [math]::Round(($vueltas | Sort-Object)[[int][math]::Floor($vueltas.Count / 2)], 1) } else { -1 }
+Anotar "el servidor vuelve solo (3 veces)" ($vueltas.Count -ge 2) ("valores: " + ($vueltas -join ", ") + " s | mediana: " + $medVuelta + " s")
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
