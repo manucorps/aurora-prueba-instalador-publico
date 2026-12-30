@@ -167,6 +167,12 @@ if (Test-Path $ou) {
         if ($ultron.servidor_contesta) { break }
         Start-Sleep -Seconds 3
     }
+    # Si el servidor contesta, se abre la pagina en el navegador y se espera a que dibuje:
+    # asi la foto de la pantalla muestra la app y no el escritorio vacio.
+    if ($ultron.servidor_contesta -and $ultron.puerto -gt 0) {
+        try { Start-Process "http://127.0.0.1:$($ultron.puerto)/" } catch { }
+        Start-Sleep -Seconds 15
+    }
     # Una foto de la pantalla, para ver con los ojos lo que ve Manu (no solo el texto del HTML).
     try {
         Add-Type -AssemblyName System.Windows.Forms, System.Drawing
