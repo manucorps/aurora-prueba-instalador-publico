@@ -649,5 +649,34 @@ if (Test-Path $logSvc) {
 $lineasMemoria = @($r.desktopLog | Select-String "memoria: Aurora").Count
 Anotar "el registro de memoria deja lineas cada 10 s" ($lineasMemoria -gt 0) ("lineas de memoria en desktop.log: " + $lineasMemoria)
 
+# ---------------------------------------------------------------- 14) arranque: dos numeros
+# Desde el doble clic hasta que la app tiene contenido usable. Se mide dos veces: el
+# arranque desde cero del programa y el segundo arranque (el que Manu vive todos los dias).
+function MedirArranque($etiqueta) {
+    Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -and ($_.CommandLine -like "*ultron*" -or $_.CommandLine -like "*aurora*") } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    Start-Sleep -Seconds 3
+    $pyw = Join-Path $Base "pythonw.exe"
+    $reloj = [Diagnostics.Stopwatch]::StartNew()
+    Start-Process -FilePath $pyw -ArgumentList "-m ultron.launcher" -WorkingDirectory $Base | Out-Null
+    $seg = -1
+    while ($reloj.Elapsed.TotalSeconds -lt 180) {
+        try {
+            $r1 = Invoke-WebRequest -Uri "http://127.0.0.1:8000/ultron" -TimeoutSec 5 -ErrorAction Stop
+            if ($r1.StatusCode -eq 200 -and $r1.Content.Length -gt 200) {
+                $seg = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+                break
+            }
+        } catch { }
+        Start-Sleep -Milliseconds 500
+    }
+    return $seg
+}
+$r.arranque = @{}
+$r.arranque.segundo = MedirArranque "segundo"
+$r.arranque.otra_vez = MedirArranque "otra"
+Anotar "el segundo arranque da contenido usable en 15 s o menos" (($r.arranque.segundo -gt 0) -and ($r.arranque.segundo -le 15)) ("segundo arranque: " + $r.arranque.segundo + " s | siguiente: " + $r.arranque.otra_vez + " s")
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
