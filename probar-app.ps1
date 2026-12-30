@@ -629,6 +629,11 @@ if (Test-Path $logApp) {
         $r.desktopLog = @("no pude leer desktop.log: " + $_.Exception.Message)
     }
 }
+$r.serviciosLog = @()
+$logSvc = Join-Path $env:USERPROFILE ".openjarvis\desktop-services.log"
+if (Test-Path $logSvc) {
+    try { $r.serviciosLog = @(Get-Content $logSvc -Tail 80 -ErrorAction Stop) } catch { }
+}
 $lineasMemoria = @($r.desktopLog | Select-String "memoria: Aurora").Count
 Anotar "el registro de memoria deja lineas cada 10 s" ($lineasMemoria -gt 0) ("lineas de memoria en desktop.log: " + $lineasMemoria)
 
