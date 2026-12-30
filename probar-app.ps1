@@ -687,6 +687,12 @@ $t0 = (Measure-Command { & $py -c "pass" 2>&1 | Out-Null }).TotalSeconds
 $t1 = (Measure-Command { Push-Location $src; & $py -c "import ultron.server.app" 2>&1 | Out-Null; Pop-Location }).TotalSeconds
 $t2 = (Measure-Command { Push-Location $src; & $py -c "from faster_whisper import WhisperModel" 2>&1 | Out-Null; Pop-Location }).TotalSeconds
 $t3 = (Measure-Command { Push-Location $src; & $py -c "import sounddevice, numpy, fastapi" 2>&1 | Out-Null; Pop-Location }).TotalSeconds
+$partes = @{}
+foreach ($mod in @("ultron.server.ultron_brain", "ultron.server.app", "ultron.speech", "ultron.engine", "ultron.server.routes", "ultron.server.static")) {
+    $s = (Measure-Command { Push-Location $src; & $py -c ("import " + $mod) 2>&1 | Out-Null; Pop-Location }).TotalSeconds
+    $partes[$mod] = [math]::Round($s, 1)
+}
+$r.partes = $partes
 $r.tiempos = @{ python = [math]::Round($t0,1); servidor = [math]::Round($t1,1); whisper = [math]::Round($t2,1); audio = [math]::Round($t3,1) }
 Anotar "el servidor importa en 12 s o menos" ($r.tiempos.servidor -le 12) ("python " + $r.tiempos.python + " s | servidor " + $r.tiempos.servidor + " s | whisper " + $r.tiempos.whisper + " s | audio " + $r.tiempos.audio + " s")
 
