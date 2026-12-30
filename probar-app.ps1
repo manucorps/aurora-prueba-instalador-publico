@@ -283,7 +283,7 @@ Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiert
 
 if ($puerto -gt 0) {
     try {
-        $sano = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/health") -TimeoutSec 20 -ErrorAction Stop
+        $sano = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/v1/ultron/voice") -Headers @{ Origin = "http://localhost:8000" } -TimeoutSec 20 -ErrorAction Stop
         $r.servidor.sano = ($sano.StatusCode -eq 200)
     } catch { $r.servidor.error = "health: " + $_.Exception.Message }
 }
@@ -595,7 +595,7 @@ Anotar "el servidor se levanta solo si se cae" ($r.servidorVuelve.volvio) ("mata
 # 900 MB de Aurora y 100 MB libres tiene que avisar y pedir el cierre.
 $freno = @"
 from ultron import aurora_tope as T
-v = T.VigilanteTope(medidor=lambda: 900.0, libre=lambda: 100.0, cada_s=1)
+v = T.VigilanteTope(medidor=lambda: 900.0, libre=lambda: 100.0, cada_s=1, cerrar=lambda: None)
 print("APURO_DIJO=" + str(v.revisar() is not None))
 print("APURO_CERRADO=" + str(v.cerrado))
 print("APURO_PEDIDO=" + str(v._cerrar_pedido))
