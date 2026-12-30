@@ -282,12 +282,24 @@ $r.servidor.puerto = $puerto
 Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiertos por la app: " + (($r.servidor.puertos_abiertos) -join ","))
 
 if ($puerto -gt 0) {
-    try {
-        $sano = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/v1/ultron/voice") -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 20 -ErrorAction Stop
-        $r.servidor.sano = ($sano.StatusCode -eq 200)
-    } catch { $r.servidor.error = "health: " + $_.Exception.Message }
+    # El servidor tarda en levantar (carga el modelo del oido, entre otras cosas): se le
+    # da hasta 120 s en vez de preguntarle una sola vez y darlo por muerto.
+    $relojSano = [Diagnostics.Stopwatch]::StartNew()
+    while ($relojSano.Elapsed.TotalSeconds -lt 120) {
+        try {
+            $sano = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/v1/ultron/voice") -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 15 -ErrorAction Stop
+            if ($sano.StatusCode -eq 200) {
+                $r.servidor.sano = $true
+                $r.servidor.segundos = [math]::Round($relojSano.Elapsed.TotalSeconds, 1)
+                break
+            }
+        } catch {
+            $r.servidor.error = "health: " + $_.Exception.Message
+            Start-Sleep -Seconds 3
+        }
+    }
 }
-Anotar "el servidor de la app responde /health" $r.servidor.sano ("estado: " + $r.servidor.sano + " " + $r.servidor.error)
+Anotar "el servidor de la app responde (esperando hasta 120 s)" $r.servidor.sano ("listo a los " + $r.servidor.segundos + " s " + $r.servidor.error)
 
 try {
     $cuerpo = @{
