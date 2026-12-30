@@ -283,7 +283,7 @@ Anotar "el puerto de la app" ($puerto -gt 0) ("anotado: " + $puerto + " | abiert
 
 if ($puerto -gt 0) {
     try {
-        $sano = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/v1/ultron/voice") -Headers @{ Origin = "http://localhost:8000" } -TimeoutSec 20 -ErrorAction Stop
+        $sano = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/v1/ultron/voice") -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 20 -ErrorAction Stop
         $r.servidor.sano = ($sano.StatusCode -eq 200)
     } catch { $r.servidor.error = "health: " + $_.Exception.Message }
 }
@@ -310,7 +310,7 @@ Anotar "el cerebro contesta una pregunta" $r.servidor.contesta ($r.servidor.resp
 $r.paginaClave = @{ estado = 0; tiene_texto = $false; error = "" }
 if ($puerto -gt 0) {
     try {
-        $pg = Invoke-WebRequest -Uri ("http://localhost:" + $puerto + "/setup") -TimeoutSec 20 -ErrorAction Stop
+        $pg = Invoke-WebRequest -Uri ("http://127.0.0.1:" + $puerto + "/setup") -TimeoutSec 20 -ErrorAction Stop
         $r.paginaClave.estado = [int]$pg.StatusCode
         $r.paginaClave.tiene_texto = ($pg.Content -match "clave") -and ($pg.Content -match "cifrada")
     } catch {
@@ -394,8 +394,8 @@ $puedeEscribir = @"
 import io, json, wave, math, struct
 import httpx
 
-BASE = "http://localhost:8000"
-PROPIO = {"Origin": "http://localhost:8000"}
+BASE = "http://127.0.0.1:8000"
+PROPIO = {"Origin": "http://127.0.0.1:8000"}
 AJENO = {"Origin": "http://evil.example"}
 
 def wav(seg=1.8, sr=16000, hz=440.0):
@@ -489,8 +489,8 @@ $memoria = @"
 import io, math, struct, time, wave
 import httpx, psutil
 
-BASE = "http://localhost:8000"
-PROPIO = {"Origin": "http://localhost:8000"}
+BASE = "http://127.0.0.1:8000"
+PROPIO = {"Origin": "http://127.0.0.1:8000"}
 
 def wav(seg=1.8, sr=16000, hz=440.0):
     b = io.BytesIO()
@@ -579,7 +579,7 @@ if ($r.servidorVuelve.matado) {
     while ($reloj.Elapsed.TotalSeconds -lt 120) {
         Start-Sleep -Seconds 3
         try {
-            $ok = Invoke-WebRequest -Uri "http://localhost:8000/v1/ultron/voice" -Headers @{ Origin = "http://localhost:8000" } -TimeoutSec 10 -ErrorAction Stop
+            $ok = Invoke-WebRequest -Uri "http://127.0.0.1:8000/v1/ultron/voice" -Headers @{ Origin = "http://127.0.0.1:8000" } -TimeoutSec 10 -ErrorAction Stop
             if ($ok.StatusCode -eq 200) {
                 $r.servidorVuelve.volvio = $true
                 $r.servidorVuelve.segundos = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
