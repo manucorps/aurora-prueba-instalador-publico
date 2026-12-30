@@ -859,5 +859,40 @@ $r.vueltasServidor = $vueltas
 $medVuelta = if ($vueltas.Count) { [math]::Round(($vueltas | Sort-Object)[[int][math]::Floor($vueltas.Count / 2)], 1) } else { -1 }
 Anotar "el servidor vuelve solo (3 veces)" ($vueltas.Count -ge 2) ("valores: " + ($vueltas -join ", ") + " s | mediana: " + $medVuelta + " s")
 
+# ---------------------------------------------------------------- 19) se suelta lo que no se usa
+# Manu pidio que los recursos se tomen solo cuando hacen falta. El motor de voz se suelta
+# a los 5 minutos sin usarse; aca se espera 6 y se mira si la memoria bajo y si el
+# registro lo dice.
+$r.ocioso = @{}
+$r.ocioso.antes_mb = 0
+$r.ocioso.despues_mb = 0
+$r.ocioso.soltado = $false
+$medirOcioso = @"
+import psutil
+def mb():
+    total = 0.0
+    for p in psutil.process_iter(["name", "cmdline", "memory_info"]):
+        n = (p.info.get("name") or "").lower()
+        cmd = " ".join(p.info.get("cmdline") or []).lower()
+        ok = (n in ("python.exe", "pythonw.exe") and ("ultron" in cmd or "aurora" in cmd or "serve" in cmd)) \
+             or (n.startswith(("msedgewebview2", "msedge")) and ("aurora" in cmd or "ultron" in cmd or "8000" in cmd))
+        if ok and p.info.get("memory_info"):
+            total += p.info["memory_info"].rss / (1024 * 1024)
+    return round(total, 1)
+print("MB=" + str(mb()))
+"@
+$archivoOcioso = Join-Path $env:TEMP "ocioso.py"
+[System.IO.File]::WriteAllText($archivoOcioso, $medirOcioso, (New-Object System.Text.UTF8Encoding($false)))
+$lineaAntes = (& $py $archivoOcioso 2>&1 | Out-String)
+$r.ocioso.antes_mb = [double]([regex]::Match($lineaAntes, "MB=([0-9.]+)").Groups[1].Value)
+Start-Sleep -Seconds 360
+$lineaDespues = (& $py $archivoOcioso 2>&1 | Out-String)
+$r.ocioso.despues_mb = [double]([regex]::Match($lineaDespues, "MB=([0-9.]+)").Groups[1].Value)
+$logAhora = @()
+$logApp2 = Join-Path $env:USERPROFILE ".openjarvis\desktop.log"
+if (Test-Path $logApp2) { $logAhora = @(Get-Content $logApp2 -Tail 200) }
+$r.ocioso.soltado = [bool](@($logAhora | Select-String "solte el motor de voz").Count)
+Anotar "la memoria baja despues de 6 minutos sin usar nada" (($r.ocioso.antes_mb -gt 0) -and ($r.ocioso.despues_mb -lt $r.ocioso.antes_mb)) ("antes: " + $r.ocioso.antes_mb + " MB | despues: " + $r.ocioso.despues_mb + " MB | el registro dice que solto: " + $r.ocioso.soltado)
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
