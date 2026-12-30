@@ -1,1013 +1,165 @@
 {
   "exe": "D:\\a\\_temp\\aurora-setup.exe",
-  "exe_bytes": 6153957,
-  "exe_sha256": "6b4e14ba8693a24fd841c7365a18785bc62b0fd09f6160b97d0a5b2451238042",
-  "empezo": "2026-12-29T22:16:34.6852930+00:00",
+  "empezo": "2026-12-30T18:35:27.0069691+00:00",
   "segundos_hasta_ventana": 0.38,
-  "titulo": "Aurora",
-  "segundos_hasta_ventana_aurora": 1.2,
-  "titulo_aurora": "Aurora",
-  "tiene_minimizar": false,
+  "titulo": "I",
+  "tiene_minimizar": true,
   "tiene_barra_titulo": true,
   "latencias_ms": [
     {
       "a_los_s": 1,
-      "ms": 6,
-      "titulo": "Aurora"
+      "ms": 6
     },
     {
       "a_los_s": 5,
-      "ms": 0,
-      "titulo": "Aurora"
+      "ms": 0
     },
     {
       "a_los_s": 15,
-      "ms": 0,
-      "titulo": "Aurora"
-    },
-    {
-      "a_los_s": 20,
-      "ms": 0,
-      "titulo": "Aurora"
+      "ms": 0
     },
     {
       "a_los_s": 30,
-      "ms": 0,
-      "titulo": "Aurora"
-    },
-    {
-      "a_los_s": 40,
-      "ms": 0,
-      "titulo": "Aurora"
-    },
-    {
-      "a_los_s": 60,
-      "ms": 0,
-      "titulo": "Aurora"
-    },
-    {
-      "a_los_s": 90,
-      "ms": 0,
-      "titulo": "Aurora"
-    },
-    {
-      "a_los_s": 120,
-      "ms": 0,
-      "titulo": "Aurora"
+      "ms": 0
     }
   ],
-  "arbol": [],
-  "fotos": [
-    {
-      "a_los_s": 20,
-      "archivo": "foto-20s.png",
-      "salio": true
-    },
-    {
-      "a_los_s": 60,
-      "archivo": "foto-60s.png",
-      "salio": true
-    },
-    {
-      "a_los_s": 120,
-      "archivo": "foto-120s.png",
-      "salio": true
-    }
-  ],
-  "carteles": [
-    {
-      "a_los_s": 122.0,
-      "titulo": "Aurora",
-      "proceso": "aurora-setup"
-    }
-  ],
-  "fase": {
-    "bajando_despues_de_armando": false,
-    "pasos": [],
-    "retrocesos": [],
-    "lineas": 2,
-    "archivo": "C:\\Users\\runneradmin\\AppData\\Local\\Aurora\\instalacion.log"
-  },
   "se_minimiza": true,
-  "se_minimiza_por_posicion": false,
-  "rect_minimizada": "0,692",
   "se_restaura": true,
-  "se_restaura_por_posicion": true,
-  "rect_restaurada": "330,330,753,496",
-  "responde_despues": 0,
-  "linea": [
-    {
-      "s": 0,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 1,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 2,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 3,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 4,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 5,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 6,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 7,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 8,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 9,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 10,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 11,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 12,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 13,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 14,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 15,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 16,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 17,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 18,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 19,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 20,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 21,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 22,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 23,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 24,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    },
-    {
-      "s": 25,
-      "ventanas": [
-        {
-          "titulo": "Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "Instalando Aurora",
-          "proceso": "aurora-setup",
-          "visible": true
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "MSCTFIME UI",
-          "proceso": "aurora-setup",
-          "visible": false
-        },
-        {
-          "titulo": "Default IME",
-          "proceso": "aurora-setup",
-          "visible": false
-        }
-      ]
-    }
-  ],
-  "termino": false,
-  "codigo_salida": -1,
-  "segundos_totales": 180.2
+  "termino": true,
+  "codigo_salida": 0,
+  "segundos_totales": 137.2,
+  "ultron": {
+    "carpeta": "C:\\Users\\runneradmin\\AppData\\Local\\OpenUltron",
+    "proceso_abierto": true,
+    "segundos_hasta_proceso": 0.1,
+    "servidor_contesta": false,
+    "segundos_hasta_servidor": -1,
+    "estado_http": -1,
+    "pagina_carga": false,
+    "bytes_pagina": 0,
+    "tiene_root": false,
+    "error": "No connection could be made because the target machine actively refused it. (127.0.0.1:8000)",
+    "log": [
+      "[18:37:38] pantalla: voz (51.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (52.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (53.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (54.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (55.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (56.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (57.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (58.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.3 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.4 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.5 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.6 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.7 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.8 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (59.9 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (60 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (60.1 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (60.2 de 60.2 MB) | ",
+      "[18:37:38] pantalla: voz (0 de 0 MB) | ",
+      "[18:37:38] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
+      "[18:37:38] pantalla: Paso 4 de 5: bajando el modelo del oído (una vez) | Para reconocer tu voz.",
+      "[18:37:39] modelo para reconocer tu voz: oido=True",
+      "[18:37:42] modelo de whisper: listo",
+      "[18:37:42] <<< PASO 4: voz local (termino)",
+      "[18:37:42] >>> PASO 5: dejarlo listo (empieza)",
+      "[18:37:42] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+      "[18:37:42] pantalla: Paso 5 de 5: dejando todo listo | Últimos detalles.",
+      "[18:37:42] ultron.pth (codificacion del sistema): C:\\Users\\runneradmin\\AppData\\Local\\OpenUltron\\app\\src",
+      "[18:37:42] sitecustomize.py: C:\\Users\\runneradmin\\AppData\\Local\\OpenUltron\\app\\src",
+      "[18:37:42] ultron.pth: C:\\Users\\runneradmin\\AppData\\Local\\OpenUltron\\app\\src",
+      "[18:37:42] sin clave: Open Ultron abre igual y te la pide en su ventana, donde se prueba",
+      "[18:37:42] acceso directo creado",
+      "[18:37:42] el desinstalador ya esta en su lugar: no lo copio encima de si mismo",
+      "[18:37:42] acceso directo para desinstalar creado",
+      "[18:37:42] entrada en Agregar o quitar programas creada",
+      "[18:37:42] revisando que no falte nada",
+      "[18:37:42] OK    el programa base (Python)",
+      "[18:37:42] OK    el programa base (Python)",
+      "[18:37:42] OK    el programa base (Python)",
+      "[18:37:42] OK    la libreria estandar de Python",
+      "[18:37:42] OK    la parte que dibuja la ventana",
+      "[18:37:42] OK    la parte que dibuja la ventana",
+      "[18:37:42] OK    la parte que dibuja la ventana",
+      "[18:37:42] OK    la ruta del codigo de Open Ultron",
+      "[18:37:42] OK    el codigo de Open Ultron",
+      "[18:37:42] OK    el que baja los paquetes",
+      "[18:37:42] OK    el servidor de Open Ultron",
+      "[18:37:43] OK    python importa fastapi, ultron y tkinter: tkinter 8.6",
+      "[18:37:43] REVISION OK: Open Ultron quedo completa",
+      "[18:37:43] pantalla: Listo. Abriendo Open Ultron... | Si no la ves en unos segundos, búscala en el escritorio.",
+      "[18:37:43] pantalla: Listo. Abriendo Open Ultron... | Si no la ves en unos segundos, búscala en el escritorio.",
+      "[18:37:43] instalacion terminada",
+      "[18:37:43] saque la marca de instalacion en curso",
+      "[18:37:43] Open Ultron lanzada"
+    ]
+  }
 }
