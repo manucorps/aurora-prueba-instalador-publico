@@ -500,15 +500,20 @@ def wav(seg=1.8, sr=16000, hz=440.0):
                                for i in range(int(sr * seg))))
     return b.getvalue()
 
-def aurora_mb():
+def aurora_mb(con_webview=False):
+    """RAM de Aurora. Con con_webview=True suma tambien los procesos del WebView."""
     total = 0.0
-    nombres = ("python.exe", "pythonw.exe")
     for p in psutil.process_iter(["name", "memory_info", "cmdline"]):
         nombre = (p.info.get("name") or "").lower()
-        if nombre not in nombres:
-            continue
         cmd = " ".join(p.info.get("cmdline") or []).lower()
-        if "ultron" in cmd or "aurora" in cmd or "serve" in cmd:
+        cuenta = False
+        if nombre in ("python.exe", "pythonw.exe"):
+            cuenta = ("ultron" in cmd or "aurora" in cmd or "serve" in cmd)
+        elif con_webview and nombre.startswith(("msedgewebview2", "msedge")):
+            # El WebView de la ventana de Aurora: se reconoce por su carpeta de datos
+            # o por la URL que carga.
+            cuenta = ("aurora" in cmd or "ultron" in cmd or "localhost:8000" in cmd)
+        if cuenta:
             info = p.info.get("memory_info")
             if info:
                 total += info.rss / (1024 * 1024)
@@ -518,6 +523,7 @@ vm = psutil.virtual_memory()
 print("SISTEMA_TOTAL_MB=" + str(round(vm.total / (1024 * 1024))))
 print("SISTEMA_LIBRE_MB=" + str(round(vm.available / (1024 * 1024))))
 print("AURORA_REPOSO_MB=" + str(aurora_mb()))
+print("AURORA_REPOSO_CON_WEBVIEW_MB=" + str(aurora_mb(True)))
 archivos = [(f"clip{i}", (f"clip{i}.wav", wav(hz=440 + 60 * i), "audio/wav")) for i in range(3)]
 try:
     httpx.post(BASE + "/v1/ultron/voice", headers=PROPIO, files=archivos, timeout=300)
@@ -526,6 +532,7 @@ except Exception as e:
 time.sleep(2)
 vm2 = psutil.virtual_memory()
 print("AURORA_TRAS_VOZ_MB=" + str(aurora_mb()))
+print("AURORA_TRAS_VOZ_CON_WEBVIEW_MB=" + str(aurora_mb(True)))
 print("SISTEMA_LIBRE_TRAS_MB=" + str(round(vm2.available / (1024 * 1024))))
 "@
 $archivoMemoria = Join-Path $env:TEMP "memoria_aurora.py"
@@ -545,9 +552,68 @@ $libreTras = NumeroDe $salidaMemoria "SISTEMA_LIBRE_TRAS_MB"
 # Techos con margen para un equipo de 8 GB: en reposo no mas de 1,5 GB; despues de la
 # voz no mas de 3,5 GB; y al sistema le tienen que quedar al menos 800 MB libres.
 Anotar "RAM del sistema medida" ($total -gt 0) ("total: $total MB, libre: $libre MB")
-Anotar "la app en reposo no pasa de 1500 MB" (($reposo -gt 0) -and ($reposo -le 1500)) ("Aurora en reposo: $reposo MB")
-Anotar "la app despues de la voz no pasa de 3500 MB" (($trasVoz -gt 0) -and ($trasVoz -le 3500)) ("Aurora tras la voz: $trasVoz MB")
+$reposoOk = (($reposo -gt 0) -and ($reposo -le 1500))
+$trasVozOk = (($trasVoz -gt 0) -and ($trasVoz -le 3500))
+Anotar "la app en reposo no pasa de 1500 MB" $reposoOk ("Aurora en reposo: " + $reposo + " MB, con WebView: " + (NumeroDe $salidaMemoria "AURORA_REPOSO_CON_WEBVIEW_MB") + " MB")
+Anotar "la app despues de la voz no pasa de 3500 MB" $trasVozOk ("Aurora tras la voz: " + $trasVoz + " MB, con WebView: " + (NumeroDe $salidaMemoria "AURORA_TRAS_VOZ_CON_WEBVIEW_MB") + " MB")
 Anotar "al sistema le quedan 800 MB o mas" (($libreTras -gt 800)) ("libre tras la voz: $libreTras MB")
+
+# ---------------------------------------------------------------- 11) el servidor vuelve solo
+# Manu se quedo con la ventana en blanco cuando el servidor se cayo. Ahora hay un
+# vigilante que lo levanta solo. Aca se mata el servidor a proposito y se mira si
+# vuelve y si la pagina puede hablarle otra vez.
+$r.servidorVuelve = @{ matado = $false; volvio = $false; segundos = -1; error = "" }
+$con = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($con) {
+    try {
+        Stop-Process -Id $con.OwningProcess -Force -ErrorAction Stop
+        $r.servidorVuelve.matado = $true
+    } catch {
+        $r.servidorVuelve.error = "no pude matarlo: " + $_.Exception.Message
+    }
+} else {
+    $r.servidorVuelve.error = "no habia nada escuchando en 8000"
+}
+if ($r.servidorVuelve.matado) {
+    $reloj = [Diagnostics.Stopwatch]::StartNew()
+    while ($reloj.Elapsed.TotalSeconds -lt 120) {
+        Start-Sleep -Seconds 3
+        try {
+            $ok = Invoke-WebRequest -Uri "http://localhost:8000/v1/ultron/voice" -Headers @{ Origin = "http://localhost:8000" } -TimeoutSec 10 -ErrorAction Stop
+            if ($ok.StatusCode -eq 200) {
+                $r.servidorVuelve.volvio = $true
+                $r.servidorVuelve.segundos = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
+                break
+            }
+        } catch { }
+    }
+}
+Anotar "el servidor se levanta solo si se cae" ($r.servidorVuelve.volvio) ("matado: " + $r.servidorVuelve.matado + " volvio en " + $r.servidorVuelve.segundos + " s " + $r.servidorVuelve.error)
+
+# ---------------------------------------------------------------- 12) freno de mano de memoria
+# Se prueba la decision sola, sin esperar a que la maquina se quede sin memoria: con
+# 900 MB de Aurora y 100 MB libres tiene que avisar y pedir el cierre.
+$freno = @"
+from ultron import aurora_tope as T
+v = T.VigilanteTope(medidor=lambda: 900.0, libre=lambda: 100.0, cada_s=1)
+print("APURO_DIJO=" + str(v.revisar() is not None))
+print("APURO_CERRADO=" + str(v.cerrado))
+print("APURO_PEDIDO=" + str(v._cerrar_pedido))
+w = T.VigilanteTope(medidor=lambda: 1000.0, libre=lambda: 4000.0, cada_s=1)
+print("NORMAL_DIJO=" + str(w.revisar()))
+print("UMBRAL_LIBRE_MB=" + str(T.LIBRE_MIN_MB))
+print("APURO_MB=" + str(T.APURO_MB))
+print("TOPE_MB=" + str(T.TOPE_MB))
+"@
+$archivoFreno = Join-Path $env:TEMP "freno_memoria.py"
+[System.IO.File]::WriteAllText($archivoFreno, $freno, (New-Object System.Text.UTF8Encoding($false)))
+$salidaFreno = & $py $archivoFreno 2>&1 | Out-String
+$r.freno = @{ salida = $salidaFreno.Trim() }
+$apuroOk = ($salidaFreno -match "APURO_DIJO=True") -and ($salidaFreno -match "APURO_CERRADO=True") -and ($salidaFreno -match "APURO_PEDIDO=True")
+$normalOk = $salidaFreno -match "NORMAL_DIJO=None"
+$umbralOk = $salidaFreno -match "UMBRAL_LIBRE_MB=600"
+Anotar "el freno de memoria cierra cuando hay apuro" $apuroOk $salidaFreno.Trim()
+Anotar "sin apuro no cierra nada y el umbral es 600 MB" ($normalOk -and $umbralOk) $salidaFreno.Trim()
 
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
