@@ -128,7 +128,9 @@ if (Test-Path $ou) {
         pagina_carga = $false
         bytes_pagina = 0
         tiene_root = $false
+        pagina_en_espanol = $false
         error = ""
+        puerto = 0
     }
     $relojU = [Diagnostics.Stopwatch]::StartNew()
     while ($relojU.Elapsed.TotalSeconds -lt 180) {
@@ -141,21 +143,49 @@ if (Test-Path $ou) {
         }
         Start-Sleep -Milliseconds 500
     }
+    # El lanzador mueve el puerto si otro programa tiene el 8000: se prueban los primeros.
+    $puertos = @(8000, 8001, 8002, 8003)
     while ($relojU.Elapsed.TotalSeconds -lt 300) {
-        try {
-            $resp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/" -UseBasicParsing -TimeoutSec 10
-            $ultron.servidor_contesta = $true
-            $ultron.segundos_hasta_servidor = [math]::Round($relojU.Elapsed.TotalSeconds, 1)
-            $ultron.estado_http = [int]$resp.StatusCode
-            $texto = [string]$resp.Content
-            $ultron.bytes_pagina = $texto.Length
-            $ultron.tiene_root = ($texto -match 'id="root"')
-            $ultron.pagina_carga = ($resp.StatusCode -eq 200 -and $texto.Length -gt 500)
-            break
-        } catch {
-            $ultron.error = $_.Exception.Message
-            Start-Sleep -Seconds 3
+        foreach ($puerto in $puertos) {
+            try {
+                $resp = Invoke-WebRequest -Uri "http://127.0.0.1:$puerto/" -UseBasicParsing -TimeoutSec 5
+                $texto = [string]$resp.Content
+                $ultron.servidor_contesta = $true
+                $ultron.segundos_hasta_servidor = [math]::Round($relojU.Elapsed.TotalSeconds, 1)
+                $ultron.estado_http = [int]$resp.StatusCode
+                $ultron.bytes_pagina = $texto.Length
+                $ultron.tiene_root = ($texto -match 'id="root"')
+                # La página que sirve el instalador tiene que estar en español.
+                $ultron.pagina_en_espanol = ($texto -match 'Ajustes|Soy Ultron|Cerebro')
+                $ultron.pagina_carga = ($resp.StatusCode -eq 200 -and $texto.Length -gt 500)
+                $ultron.puerto = $puerto
+                break
+            } catch {
+                $ultron.error = $_.Exception.Message
+            }
         }
+        if ($ultron.servidor_contesta) { break }
+        Start-Sleep -Seconds 3
+    }
+    # Una foto de la pantalla, para ver con los ojos lo que ve Manu (no solo el texto del HTML).
+    try {
+        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        $pantalla = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+        $bmp = New-Object System.Drawing.Bitmap $pantalla.Width, $pantalla.Height
+        $grafico = [System.Drawing.Graphics]::FromImage($bmp)
+        $grafico.CopyFromScreen($pantalla.X, $pantalla.Y, 0, 0, $bmp.Size)
+        $ms = New-Object System.IO.MemoryStream
+        $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Jpeg)
+        $b64 = [Convert]::ToBase64String($ms.ToArray())
+        if ($b64.Length -lt 900000) { $ultron['captura_jpeg_base64'] = $b64 }
+        $grafico.Dispose(); $bmp.Dispose(); $ms.Dispose()
+    } catch {
+        $ultron['captura_error'] = $_.Exception.Message
+    }
+    $cfg = Join-Path $env:USERPROFILE ".openjarvis"
+    foreach ($nombre in @("desktop.log", "desktop-services.log")) {
+        $f = Join-Path $cfg $nombre
+        if (Test-Path $f) { $ultron[$nombre] = @(Get-Content $f -Tail 60 -ErrorAction SilentlyContinue) }
     }
     $log = Join-Path $ou "instalacion.log"
     if (Test-Path $log) { $ultron['log'] = @(Get-Content $log -Tail 120 -ErrorAction SilentlyContinue) }
