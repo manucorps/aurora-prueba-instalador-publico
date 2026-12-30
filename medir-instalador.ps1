@@ -205,6 +205,25 @@ if (Test-Path $ou) {
     } catch {
         $ultron['captura_error'] = $_.Exception.Message
     }
+    # Conversar de verdad: se le manda una pregunta al mismo camino que usa la voz
+    # (/v1/ultron/reply) y se guarda lo que contesta.
+    if ($ultron.servidor_contesta -and $ultron.puerto -gt 0) {
+        $base = "http://127.0.0.1:$($ultron.puerto)"
+        try {
+            $cuerpo = '{"messages":[{"role":"user","content":"Hola, contestame en una sola frase corta: como te llamas?"}]}'
+            $r = Invoke-RestMethod -Uri "$base/v1/ultron/reply" -Method Post -ContentType "application/json" -Body $cuerpo -TimeoutSec 300
+            $ultron['charla_respuesta'] = [string]$r.text
+            $ultron['charla_ok'] = (([string]$r.text).Length -gt 3)
+        } catch { $ultron['charla_error'] = $_.Exception.Message }
+        try {
+            $antes = @(Get-Process notepad -ErrorAction SilentlyContinue).Count
+            $cuerpo2 = '{"messages":[{"role":"user","content":"Abre el Bloc de notas."}]}'
+            $r2 = Invoke-RestMethod -Uri "$base/v1/ultron/reply" -Method Post -ContentType "application/json" -Body $cuerpo2 -TimeoutSec 300
+            $ultron['orden_respuesta'] = [string]$r2.text
+            Start-Sleep -Seconds 8
+            $ultron['orden_notepad_abierto'] = (@(Get-Process notepad -ErrorAction SilentlyContinue).Count -gt $antes)
+        } catch { $ultron['orden_error'] = $_.Exception.Message }
+    }
     $cfg = Join-Path $env:USERPROFILE ".openjarvis"
     foreach ($nombre in @("desktop.log", "desktop-services.log")) {
         $f = Join-Path $cfg $nombre
