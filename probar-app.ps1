@@ -678,5 +678,17 @@ $r.arranque.segundo = MedirArranque "segundo"
 $r.arranque.otra_vez = MedirArranque "otra"
 Anotar "el segundo arranque da contenido usable en 15 s o menos" (($r.arranque.segundo -gt 0) -and ($r.arranque.segundo -le 15)) ("segundo arranque: " + $r.arranque.segundo + " s | siguiente: " + $r.arranque.otra_vez + " s")
 
+# ---------------------------------------------------------------- 15) que tarda en arrancar
+# Para saber que se come los segundos: cuanto tarda Python solo, cuanto tarda en importar
+# el servidor, y cuanto tarda en importar el motor de voz.
+$r.tiempos = @{}
+$src = Join-Path $Base "app\src"
+$t0 = (Measure-Command { & $py -c "pass" 2>&1 | Out-Null }).TotalSeconds
+$t1 = (Measure-Command { Push-Location $src; & $py -c "import ultron.server.app" 2>&1 | Out-Null; Pop-Location }).TotalSeconds
+$t2 = (Measure-Command { Push-Location $src; & $py -c "from faster_whisper import WhisperModel" 2>&1 | Out-Null; Pop-Location }).TotalSeconds
+$t3 = (Measure-Command { Push-Location $src; & $py -c "import sounddevice, numpy, fastapi" 2>&1 | Out-Null; Pop-Location }).TotalSeconds
+$r.tiempos = @{ python = [math]::Round($t0,1); servidor = [math]::Round($t1,1); whisper = [math]::Round($t2,1); audio = [math]::Round($t3,1) }
+Anotar "el servidor importa en 12 s o menos" ($r.tiempos.servidor -le 12) ("python " + $r.tiempos.python + " s | servidor " + $r.tiempos.servidor + " s | whisper " + $r.tiempos.whisper + " s | audio " + $r.tiempos.audio + " s")
+
 $r | ConvertTo-Json -Depth 6 | Tee-Object -FilePath $Salida
 Write-Host ("resultado escrito en " + $Salida)
