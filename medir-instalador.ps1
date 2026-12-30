@@ -167,11 +167,28 @@ if (Test-Path $ou) {
         if ($ultron.servidor_contesta) { break }
         Start-Sleep -Seconds 3
     }
-    # Si el servidor contesta, se abre la pagina en el navegador y se espera a que dibuje:
-    # asi la foto de la pantalla muestra la app y no el escritorio vacio.
+    # Una foto DE LA PAGINA, no del escritorio: Edge en modo headless dibuja la app y la
+    # guarda en un PNG. Abrir el navegador normal en una maquina nueva muestra la pantalla
+    # de bienvenida de Edge y no la app, que fue lo que salio la primera vez.
     if ($ultron.servidor_contesta -and $ultron.puerto -gt 0) {
-        try { Start-Process "http://127.0.0.1:$($ultron.puerto)/" } catch { }
-        Start-Sleep -Seconds 15
+        $edge = @(
+            "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            "C:\Program Files\Microsoft\Edge\Application\msedge.exe"
+        ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+        if ($edge) {
+            $png = Join-Path $env:RUNNER_TEMP "pagina.png"
+            if (-not $env:RUNNER_TEMP) { $png = Join-Path $env:TEMP "pagina.png" }
+            try {
+                & $edge --headless=new --disable-gpu --hide-scrollbars --window-size=1280,900 `
+                    --virtual-time-budget=9000 --screenshot="$png" "http://127.0.0.1:$($ultron.puerto)/" 2>$null | Out-Null
+                Start-Sleep -Seconds 2
+                if (Test-Path $png) {
+                    $b64p = [Convert]::ToBase64String([IO.File]::ReadAllBytes($png))
+                    if ($b64p.Length -lt 1200000) { $ultron['pagina_png_base64'] = $b64p }
+                    $ultron['pagina_png_bytes'] = (Get-Item $png).Length
+                }
+            } catch { $ultron['pagina_error'] = $_.Exception.Message }
+        } else { $ultron['pagina_error'] = 'no encontre Edge' }
     }
     # Una foto de la pantalla, para ver con los ojos lo que ve Manu (no solo el texto del HTML).
     try {
