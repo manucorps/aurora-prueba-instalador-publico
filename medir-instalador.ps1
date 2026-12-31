@@ -237,7 +237,18 @@ if (Test-Path $ou) {
             $r = Invoke-RestMethod -Uri "$base/v1/ultron/reply" -Method Post -ContentType "application/json" -Body $cuerpo -TimeoutSec 300
             $ultron['charla_respuesta'] = [string]$r.text
             $ultron['charla_ok'] = (([string]$r.text).Length -gt 3)
-        } catch { $ultron['charla_error'] = $_.Exception.Message }
+        } catch {
+            $ultron['charla_error'] = $_.Exception.Message
+            try {
+                $resp = $_.Exception.Response
+                if ($resp) {
+                    $lector = New-Object System.IO.StreamReader($resp.GetResponseStream())
+                    $cuerpo = $lector.ReadToEnd()
+                    $lector.Close()
+                    $ultron['charla_detalle'] = $cuerpo
+                }
+            } catch { }
+        }
         try {
             $br = Invoke-RestMethod -Uri "$base/v1/ultron/brain" -TimeoutSec 30
             $ultron['cerebro'] = ($br | ConvertTo-Json -Depth 3 -Compress)
