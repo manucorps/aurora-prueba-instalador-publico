@@ -280,12 +280,18 @@ if (Test-Path $ou) {
             $ultron['frases_aprobacion'] = [string]$pack.yes
         } catch { $ultron['frases_aprobacion'] = "no se pudo leer es.json" }
     }
-    $cerebro = Get-ChildItem -Path $ou -Filter "ultron_brain.py" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($cerebro) {
-        $texto = Get-Content $cerebro.FullName -Raw -Encoding UTF8
-        $marcas = @("I can't reach", "My offline model", "Ollama isn", "AI brain", "My AI provider", "Check your internet")
-        $ultron['ingles_que_quedan'] = @($marcas | Where-Object { $texto.Contains($_) })
+    $marcas = @("I can't reach", "My offline model", "Ollama isn", "AI brain", "My AI provider",
+        "Check your internet", "didn't accept the key", "usage limit", "overloaded right now",
+        "The Ultron server", "OmniRoute didn't", "Sorry, something went wrong")
+    $quedan = @()
+    foreach ($py in @("ultron_brain.py", "ultron_desktop.py")) {
+        $f = Get-ChildItem -Path $ou -Filter $py -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($f) {
+            $texto = Get-Content $f.FullName -Raw -Encoding UTF8
+            foreach ($m in $marcas) { if ($texto.Contains($m)) { $quedan += "$py : $m" } }
+        }
     }
+    $ultron['ingles_que_quedan'] = @($quedan)
     $medicion['ultron'] = $ultron
 }
 
