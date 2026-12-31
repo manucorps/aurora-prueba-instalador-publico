@@ -239,15 +239,9 @@ if (Test-Path $ou) {
             $ultron['charla_ok'] = (([string]$r.text).Length -gt 3)
         } catch {
             $ultron['charla_error'] = $_.Exception.Message
-            try {
-                $resp = $_.Exception.Response
-                if ($resp) {
-                    $lector = New-Object System.IO.StreamReader($resp.GetResponseStream())
-                    $cuerpo = $lector.ReadToEnd()
-                    $lector.Close()
-                    $ultron['charla_detalle'] = $cuerpo
-                }
-            } catch { }
+            # En PowerShell 5.1 el cuerpo del error queda en ErrorDetails: es el texto
+            # exacto que la app le muestra al usuario.
+            try { if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $ultron['charla_detalle'] = $_.ErrorDetails.Message } } catch { }
         }
         try {
             $br = Invoke-RestMethod -Uri "$base/v1/ultron/brain" -TimeoutSec 30
