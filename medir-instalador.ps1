@@ -1,4 +1,4 @@
-# Mide el instalador de Aurora en un Windows de verdad, sin mirarlo a ojo.
+﻿# Mide el instalador de Aurora en un Windows de verdad, sin mirarlo a ojo.
 # Devuelve un JSON con: cuánto tarda en aparecer la ventana, si tiene botón de minimizar,
 # cuánto tarda en contestar (WM_NULL con tope), si se deja minimizar y restaurar, y si la
 # instalación termina. Pensado para correr en un runner de Windows.
@@ -72,12 +72,13 @@ $medicion = [ordered]@{
     se_restaura = $false
     termino = $false
     codigo_salida = -1
+    clave_rechazada_sale_con_4 = $false
     segundos_totales = -1
 }
 
 $reloj = [Diagnostics.Stopwatch]::StartNew()
 # Clave de mentira, para que el instalador no se quede esperando a que alguien escriba:
-# Google la rechaza y el instalador tiene que cerrarse con codigo 3. No es una clave real.
+# Google la rechaza y el instalador tiene que cerrarse con codigo 4. No es una clave real.
 $env:ULTRON_CLAVE_PRUEBA = "AIzaSyCLAVE-DE-PRUEBA-QUE-GOOGLE-RECHAZA"
 $p = Start-Process -FilePath $Exe -PassThru
 $ventana = $null
@@ -113,7 +114,11 @@ if ($ventana) {
 # Se espera a que termine sola, con tope.
 while (-not $p.HasExited -and $reloj.Elapsed.TotalSeconds -lt $Segundos) { Start-Sleep -Milliseconds 500 }
 $medicion.termino = $p.HasExited
-if ($p.HasExited) { $medicion.codigo_salida = $p.ExitCode }
+if ($p.HasExited) {
+    $medicion.codigo_salida = $p.ExitCode
+    # La clave de prueba la rechaza Google: el instalador tiene que salir con 4, no con 3.
+    $medicion.clave_rechazada_sale_con_4 = ($p.ExitCode -eq 4)
+}
 $medicion.segundos_totales = [math]::Round($reloj.Elapsed.TotalSeconds, 1)
 
 # --- Si lo que se instaló es Open Ultron, comprobar lo que Manu va a ver: que abra, que el
@@ -123,7 +128,7 @@ $ou = Join-Path $env:LOCALAPPDATA "OpenUltron"
 if (Test-Path $ou) {
     # Si el instalador se cerro por la clave, se abre la app igual: hay que ver que dice
     # sin clave (mensaje claro), no que se quede en blanco.
-    if ($medicion.codigo_salida -eq 3) {
+    if ($medicion.codigo_salida -eq 4) {
         $pw = Join-Path $ou "pythonw.exe"
         if (Test-Path $pw) {
             try {
@@ -148,6 +153,8 @@ if (Test-Path $ou) {
         servidor_contesta = $false
         segundos_hasta_servidor = -1
         estado_http = -1
+        frases_aprobacion = ""
+        ingles_que_quedan = @()
         pagina_carga = $false
         bytes_pagina = 0
         tiene_root = $false
@@ -263,6 +270,22 @@ if (Test-Path $ou) {
     }
     $log = Join-Path $ou "instalacion.log"
     if (Test-Path $log) { $ultron['log'] = @(Get-Content $log -Tail 400 -ErrorAction SilentlyContinue) }
+    # Lo que el producto instalado dice de verdad: la lista de frases de aprobacion del
+    # paquete espanol y si quedo algun mensaje en ingles en el cerebro.
+    $esPack = Get-ChildItem -Path $ou -Filter "es.json" -Recurse -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -match "languages" } | Select-Object -First 1
+    if ($esPack) {
+        try {
+            $pack = Get-Content $esPack.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+            $ultron['frases_aprobacion'] = [string]$pack.yes
+        } catch { $ultron['frases_aprobacion'] = "no se pudo leer es.json" }
+    }
+    $cerebro = Get-ChildItem -Path $ou -Filter "ultron_brain.py" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cerebro) {
+        $texto = Get-Content $cerebro.FullName -Raw -Encoding UTF8
+        $marcas = @("I can't reach", "My offline model", "Ollama isn", "AI brain", "My AI provider", "Check your internet")
+        $ultron['ingles_que_quedan'] = @($marcas | Where-Object { $texto.Contains($_) })
+    }
     $medicion['ultron'] = $ultron
 }
 
